@@ -117,6 +117,7 @@ typedef enum {
     STMT_STATIC_ASSERT,
     STMT_IMPORT,
     STMT_THROW,
+    STMT_PROVIDE,
     STMT_WHILE,
     STMT_DO_WHILE,
     STMT_FOR,
@@ -160,6 +161,7 @@ struct Stmt {
         struct { char *name; char **field_names; TypeKind *field_types; size_t count; } struct_decl; /* STMT_STRUCT */
         struct { TypeKind type; char *name; } typedef_decl; /* STMT_TYPEDEF */
         struct { Expr *value; } throw_stmt; /* STMT_THROW */
+        struct { char *name; Expr *value; } provide; /* STMT_PROVIDE */
         struct { Expr *cond; char *msg; } static_assert_stmt; /* STMT_STATIC_ASSERT */
         struct { char *path; } import_stmt; /* STMT_IMPORT */
         struct { Expr *cond; Stmt *body; } while_stmt;
@@ -173,6 +175,8 @@ struct Stmt {
             Param *params;
             size_t param_count;
             Stmt *body;      /* block */
+            char **needs;     /* services from `needs A, B` (NULL if none) */
+            size_t need_count;
             char **fails;     /* effect kinds from `fails E1, E2` (NULL if none) */
             size_t fail_count;
         } func;

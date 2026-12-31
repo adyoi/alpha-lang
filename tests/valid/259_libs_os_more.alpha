@@ -15,6 +15,6 @@ println(path_join("dir", "sub/x.txt"));
 println(path_join("dir/", "x.txt"));
 println(path_normalize("a/./b/../c"));
 println(path_normalize("/a//b/"));
-println(env_has("TEMP"));
+println(env_has("PATH"));
 println(env_get("ALPHA_NOPE_XYZ", "fb"));
 println(now_seconds() > 0);

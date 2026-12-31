@@ -6,6 +6,29 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.1.252] - 2027-01-01
+
+Typed effects, part 2: `needs`/`provide` service injection. **Backward compatible.**
+Completes the Blood-inspired effects direction.
+
+### Added
+
+- **`provide Name = expr;`** registers a service (a function or value) in a
+  global registry; re-providing rebinds it. (`src/parser.c`, `src/interp.c`)
+- **`needs A, B` clause** on functions and methods declares required
+  services; at call time each is resolved from the registry and injected
+  into the call scope, or a runtime error names the missing service.
+- Test **269_needs_provide** + invalid **54_needs_unprovided**;
+  `examples/services.alpha`. LANGUAGE.md "Typed effects" extended.
+
+### Notes
+
+- Enforcement is interpreter-only (the VM/AOT treat `needs`/`provide` as
+  metadata and fall back as usual).
+- Next: **WASM target** (v0.1.253), then PQC bindings.
+
+---
+
 ## [0.1.251] - 2027-01-01
 
 Typed effects release on top of v0.1.250. **Backward compatible.**

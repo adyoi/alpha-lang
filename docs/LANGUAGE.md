@@ -1,4 +1,4 @@
-# The Alpha Language Reference (v0.1.251)
+# The Alpha Language Reference (v0.1.252)
 
 Alpha is a **C-like** language. Programs are sequences of statements; functions
 are declared with C-style signatures. This document describes the implemented
@@ -309,10 +309,30 @@ on the caller)
 `effects(read_config)` prints `["ConfigError", "IoError"]`; a function
 with no `fails` clause returns `[]`.
 
-**Limits (v0.1.251)**: enforcement is interpreter-only (the VM/AOT treat
-`fails` as metadata and fall back as usual); error kinds are bare
-identifiers (no declared error types yet); `needs`/`provide` service
-injection is planned for v0.1.252.
+**Service injection (`needs`/`provide`, v0.1.252).** A function declares
+the services it uses with a `needs` clause; `provide` binds an
+implementation:
+
+```alpha
+provide greeter = func(string name) { return "Hello, " + name + "!"; };
+
+string report(string name) needs greeter {
+    return greeter(name);
+}
+
+println(report("Alpha"));   // Hello, Alpha!
+
+provide greeter = func(string name) { return "[test] " + name; };
+println(report("Alpha"));   // [test] Alpha
+```
+
+At call time each needed service is resolved from the registry and injected
+into the call scope; a missing service is a runtime error (`service 'x' is
+not provided`). Re-providing rebinds it.
+
+**Limits (v0.1.252)**: enforcement is interpreter-only (the VM/AOT treat
+`fails`/`needs`/`provide` as metadata and fall back as usual); error kinds
+and service names are bare identifiers (no declared types yet).
 
 ## 6. Built-in functions
 

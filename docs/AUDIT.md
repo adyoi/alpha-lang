@@ -373,3 +373,18 @@ linking (Phase 4), JIT (Phase 5).
 - `needs`/`provide` (service injection) = **v0.1.252**.
 - Version **0.1.251**; suite **287** tests (264 valid incl. 43 VM, 23
   invalid).
+
+## 13. Increment v0.1.252 (needs/provide service injection)
+
+- **`provide Name = expr;`** registers a service in a global registry
+  (re-providing rebinds); **`needs A, B` clause** on functions/methods
+  declares required services. At call time each is resolved and injected
+  into the call scope, or a runtime error names the missing service.
+  (`src/lexer.c`, `src/parser.c`, `src/ast.h`, `src/value.h`, `src/interp.c`)
+- Completes the Blood-inspired typed-effects direction (`fails` in
+  v0.1.251 plus `needs`/`provide` here).
+- Tests **269_needs_provide** + invalid **54_needs_unprovided**;
+  `examples/services.alpha`. LANGUAGE.md "Typed effects" extended.
+- Interpreter-only enforcement (VM/AOT treat the clauses as metadata).
+- Version **0.1.252**; suite **289** tests (265 valid incl. 43 VM, 24
+  invalid).

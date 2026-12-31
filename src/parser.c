@@ -98,15 +98,14 @@ static void vec_push(Parser *p, PtrVec *v, void *item) {
     v->items[v->count++] = item;
 }
 
-/* Parse an optional "fails E1, E2" effect clause (Blood-style typed
- * effects). Returns the kind names (PtrVec-owned) and count; NULL/0 if
- * the clause is absent. */
-static char **parse_fails_clause(Parser *p, size_t *count) {
+/* Parse an optional "kw I1, I2" clause (needs/fails). Returns the names
+ * (PtrVec-owned) and count; NULL/0 if the clause is absent. */
+static char **parse_kind_clause(Parser *p, TokenKind kw, size_t *count) {
     *count = 0;
-    if (!match(p, TK_KW_FAILS)) return NULL;
+    if (!match(p, kw)) return NULL;
     PtrVec names = {0};
     do {
-        if (!check(p, TK_IDENT)) parse_error(p, p->cur.line, p->cur.col, "expected an error kind identifier after 'fails'");
+        if (!check(p, TK_IDENT)) parse_error(p, p->cur.line, p->cur.col, "expected an identifier in the clause");
         vec_push(p, &names, p->cur.text);
         advance(p);
     } while (match(p, TK_COMMA));
@@ -986,6 +985,19 @@ static Stmt *parse_statement(Parser *p) {
         return s;
     }
 
+    /* provide Name = expr; */
+    if (match(p, TK_KW_PROVIDE)) {
+        if (!check(p, TK_IDENT)) parse_error(p, p->cur.line, p->cur.col, "expected a service name after 'provide'");
+        char *svc = p->cur.text;
+        advance(p);
+        expect(p, TK_ASSIGN, "expected '=' after the service name in 'provide'");
+        Stmt *s = new_stmt(p, STMT_PROVIDE, line);
+        s->as.provide.name = svc;
+        s->as.provide.value = parse_expression(p);
+        expect(p, TK_SEMI, "expected ';' after provide");
+        return s;
+    }
+
     if (match(p, TK_KW_FOR)) {
         expect(p, TK_LPAREN, "expected '(' after 'for'");
 
@@ -1204,8 +1216,10 @@ static Stmt *parse_statement(Parser *p) {
             }
             expect(p, TK_RPAREN, "expected ')' after parameters");
             TypeKind rtype = parse_type(p);
+            size_t mneed_count = 0;
+            char **mneeds = parse_kind_clause(p, TK_KW_NEEDS, &mneed_count);
             size_t mfail_count = 0;
-            char **mfails = parse_fails_clause(p, &mfail_count);
+            char **mfails = parse_kind_clause(p, TK_KW_FAILS, &mfail_count);
             if (!check(p, TK_LBRACE)) parse_error(p, p->cur.line, p->cur.col, "expected '{' for method body");
             Stmt *body = parse_block(p);
             size_t ta = strlen(recv_type_name), tb = strlen(method_name);
@@ -1226,6 +1240,8 @@ static Stmt *parse_statement(Parser *p) {
             s->as.func.param_count = params.count + 1;
             s->as.func.params = all;
             s->as.func.body = body;
+            s->as.func.needs = mneeds;
+            s->as.func.need_count = mneed_count;
             s->as.func.fails = mfails;
             s->as.func.fail_count = mfail_count;
             return s;
@@ -1326,14 +1342,18 @@ static Stmt *parse_statement(Parser *p) {
                 } while (match(p, TK_COMMA));
             }
             expect(p, TK_RPAREN, "expected ')' after parameters");
+            size_t need_count = 0;
+            char **needs = parse_kind_clause(p, TK_KW_NEEDS, &need_count);
             size_t fail_count = 0;
-            char **fails = parse_fails_clause(p, &fail_count);
+            char **fails = parse_kind_clause(p, TK_KW_FAILS, &fail_count);
             if (!check(p, TK_LBRACE)) parse_error(p, p->cur.line, p->cur.col, "expected '{' for function body");
             Stmt *body = parse_block(p);
             Stmt *s = new_stmt(p, STMT_FUNC, dline);
             s->as.func.return_type = type;
             s->as.func.name = name;
             s->as.func.param_count = params.count;
+            s->as.func.needs = needs;
+            s->as.func.need_count = need_count;
             s->as.func.fails = fails;
             s->as.func.fail_count = fail_count;
             Param *parr = (Param *)arena_alloc_zero(p->arena, sizeof(Param) * (params.count ? params.count : 1));

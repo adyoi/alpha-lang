@@ -1,0 +1,18 @@
+// services.alpha - provide/needs demo (v0.1.252): typed dependency injection.
+//
+// A function declares the service it needs with `needs`; `provide` binds an
+// implementation. Swap the service to change behaviour without touching the
+// function (the test can inject a fake).
+
+provide greeter = func(string name) { return "Hello, " + name + "!"; };
+
+// report uses whichever greeter is currently provided.
+string report(string name) needs greeter {
+    return greeter(name);
+}
+
+println(report("Alpha"));
+
+// Swap the implementation (e.g. for a test); report is unchanged.
+provide greeter = func(string name) { return "[test] " + name; };
+println(report("Alpha"));

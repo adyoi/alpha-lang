@@ -115,9 +115,8 @@ new-year pushes are **WebAssembly** and **post-quantum crypto**:
 6. **Structured concurrency**: tasks and scopes, the Go edge.
 7. **Never add LLVM or cargo**: zero dependencies is the moat no rival has.
 
-**Typed effects shipped in v0.1.251**: the `fails` clause (error kinds a
-function raises) with handled-or-propagated enforcement and an
-`effects(f)` introspection builtin. **`needs`/`provide`** (service
-injection, the other half of Blood's effects) is **v0.1.252**. After
-that: WASM target, PQC bindings, ADT + pattern matching, structured
-concurrency, property-test verification.
+**Typed effects shipped**: `fails` (error kinds, handled-or-propagated
+enforcement, `effects(f)`) in v0.1.251, and **`needs`/`provide`** (service
+injection, the other half) in v0.1.252. Next: **WASM target** (v0.1.253),
+then PQC bindings, ADT + pattern matching, structured concurrency,
+property-test verification.

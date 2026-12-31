@@ -1,0 +1,13 @@
+// 269_needs_provide.alpha - typed effects part 2: provide/needs injection.
+// provide binds a service; a needs-function gets it injected at call time;
+// re-providing rebinds it (dependency injection, Blood-style).
+provide greeter = func(string n) { return "hey " + n; };
+
+string hello(string name) needs greeter {
+    return greeter(name);
+}
+
+println(hello("bob"));
+
+provide greeter = func(string n) { return "yo " + n; };
+println(hello("alice"));

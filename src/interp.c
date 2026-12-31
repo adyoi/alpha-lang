@@ -179,6 +179,31 @@ static char *fails_join(char **names, size_t n) {
     return sb.buf ? sb.buf : arena_strdup(g_arena, "");
 }
 
+/* service registry for `provide` / `needs` (typed dependency injection) */
+typedef struct { char *name; Value val; } Service;
+static Service *g_services = NULL;
+static size_t g_services_count = 0, g_services_cap = 0;
+
+static void svc_register(const char *name, Value v) {
+    for (size_t i = 0; i < g_services_count; i++) {
+        if (strcmp(g_services[i].name, name) == 0) { g_services[i].val = v; return; }
+    }
+    if (g_services_count >= g_services_cap) {
+        g_services_cap = g_services_cap ? g_services_cap * 2 : 4;
+        g_services = (Service *)realloc(g_services, g_services_cap * sizeof(Service));
+    }
+    g_services[g_services_count].name = arena_strdup(g_arena, name);
+    g_services[g_services_count].val = v;
+    g_services_count++;
+}
+
+static Value *svc_find(const char *name) {
+    for (size_t i = 0; i < g_services_count; i++) {
+        if (strcmp(g_services[i].name, name) == 0) return &g_services[i].val;
+    }
+    return NULL;
+}
+
 /* ---------- value -> JSON ---------- */
 static void json_to_sb(StrBuf *sb, Value v);
 static void json_to_sb(StrBuf *sb, Value v) {
@@ -3058,6 +3083,14 @@ static Value call_func(Func *fn, Value *args, size_t nargs, int line) {
     env_define(call_env, "__FUNCTION__", make_string(fn->name), TYPE_STRING, 1); /* GCC compat */
     env_define(call_env, "__PRETTY_FUNCTION__", make_string(fn->name), TYPE_STRING, 1); /* GCC compat */
 
+    /* needs: resolve each required service from the registry and inject it
+     * into the call scope, so the body can use it by name */
+    for (size_t i = 0; i < fn->need_count; i++) {
+        Value *sv = svc_find(fn->needs[i]);
+        if (!sv) rt_error(line, "service '%s' is not provided (add: provide %s = ...)", fn->needs[i], fn->needs[i]);
+        env_define(call_env, fn->needs[i], *sv, TYPE_ANY, 0);
+    }
+
     for (size_t i = 0; i < fn->param_count; i++) {
         char what[256];
         snprintf(what, sizeof(what), "argument '%s' of %s", fn->params[i].name, fn->name);
@@ -3707,7 +3740,7 @@ static Value eval(Env *env, Expr *e) {
             if (obj.kind == VAL_ARRAY) {
                 size_t cap = 0;
                 if (step > 0) cap = (size_t)((end - start + step - 1) / step);
-                else cap = (size_t)((start - end + (-step) - 1) / (-step));
+                else cap = (size_t)((start - end + (-step) - 1) / (-step)); // cppcheck-suppress zerodivcond (step != 0)
                 Array *out = (Array *)arena_alloc_zero(g_arena, sizeof(Array));
                 out->cap = cap ? cap : 1; out->len = 0;
                 out->items = (Value *)arena_alloc(g_arena, out->cap * sizeof(Value));
@@ -3722,7 +3755,7 @@ static Value eval(Env *env, Expr *e) {
             } else {
                 size_t cap = 0;
                 if (step > 0) cap = (size_t)((end - start + step - 1) / step);
-                else cap = (size_t)((start - end + (-step) - 1) / (-step));
+                else cap = (size_t)((start - end + (-step) - 1) / (-step)); // cppcheck-suppress zerodivcond (step != 0)
                 char *buf = (char *)arena_alloc(g_arena, cap + 1);
                 size_t n = 0;
                 if (step > 0) {
@@ -3930,6 +3963,8 @@ static void hoist_declares(Env *env, Program *prog) {
         fn->param_count = s->as.func.param_count;
         fn->return_type = s->as.func.return_type;
         fn->body = s->as.func.body;
+        fn->needs = s->as.func.needs;
+        fn->need_count = s->as.func.need_count;
         fn->fails = s->as.func.fails;
         fn->fail_count = s->as.func.fail_count;
         fn->is_builtin = false;
@@ -4318,6 +4353,11 @@ static Signal exec_stmt(Env *env, Stmt *s, Value *ret) {
             rt_error(s->line, "%s", msg);
         }
 
+        case STMT_PROVIDE: {
+            svc_register(s->as.provide.name, eval(env, s->as.provide.value));
+            return SIG_NONE;
+        }
+
         case STMT_SWITCH: {
             Value cond = eval(env, s->as.switch_stmt.cond);
             size_t ncases = s->as.switch_stmt.case_count;
@@ -4459,6 +4499,8 @@ static Signal exec_stmt(Env *env, Stmt *s, Value *ret) {
             fn->return_type = s->as.func.return_type;
             fn->body = s->as.func.body;
             fn->is_builtin = false;
+            fn->needs = s->as.func.needs;
+            fn->need_count = s->as.func.need_count;
             fn->fails = s->as.func.fails;
             fn->fail_count = s->as.func.fail_count;
             fn->captured = env; /* nested named function: closure */

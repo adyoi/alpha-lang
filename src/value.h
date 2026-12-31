@@ -40,6 +40,8 @@ typedef struct Func {
     bool is_builtin;
     int builtin_id;
     struct Env *captured;   /* closure: defining env (NULL = globals) */
+    char **needs;           /* services declared via `needs` (NULL if none) */
+    size_t need_count;
     char **fails;           /* effect kinds declared via `fails` (NULL if none) */
     size_t fail_count;
 } Func;

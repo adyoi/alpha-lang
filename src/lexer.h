@@ -29,6 +29,8 @@ typedef enum {
     TK_KW_THROW,
     TK_KW_FINALLY,
     TK_KW_FAILS,
+    TK_KW_NEEDS,
+    TK_KW_PROVIDE,
     TK_KW_IN,
     TK_KW_CASE,
     TK_KW_DEFAULT,

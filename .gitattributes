@@ -1,0 +1,5 @@
+# Line endings: git stores LF and checks out LF on every platform, so CI
+# (ubuntu + windows) and local agree on multiline strings, cat output, and
+# fixtures. Binary files are auto-detected.
+* text=auto eol=lf
+*.bat text eol=crlf
