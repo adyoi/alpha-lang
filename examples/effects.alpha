@@ -1,0 +1,27 @@
+// effects.alpha - typed effects demo (v0.1.251).
+//
+// A function declares the errors it can raise with `fails`. A call to it must
+// then be either handled (inside try/catch) or propagated (the caller declares
+// the same effects). effects(f) lists a function's declared kinds.
+
+int read_config(string path) fails ConfigError, IoError {
+    if (!starts_with(path, "cfg:")) { throw "ConfigError: bad path"; }
+    return 42;
+}
+
+// propagate: load declares the same effects, so it can call read_config bare
+int load(string path) fails ConfigError, IoError {
+    return read_config(path);
+}
+
+// handle at the call site
+try { println("config: " + to_string(read_config("cfg:main"))); }
+catch (e) { println("caught: " + e); }
+try { println("load: " + to_string(load("cfg:app"))); }
+catch (e) { println("caught: " + e); }
+try { println("bad: " + to_string(load("nope"))); }
+catch (e) { println("caught: " + e); }
+
+// introspect the declared effects
+println("read_config effects: " + to_string(effects(read_config)));
+println("load effects: " + to_string(effects(load)));

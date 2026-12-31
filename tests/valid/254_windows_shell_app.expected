@@ -11,7 +11,7 @@ Commands:
   ls                   Show directory listing (TODO binding)
   exit                 Exit
 true
-AlphaShell on 0.1.250
+AlphaShell on 0.1.251
 true
 a b
 true

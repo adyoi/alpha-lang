@@ -1,6 +1,6 @@
 # Alpha Builtins
 
-Reference generated from the builtin table in `src/interp.c` (203 distinct builtins, 259 names including aliases).
+Reference generated from the builtin table in `src/interp.c` (204 distinct builtins, 260 names including aliases).
 
 Arity is the number of arguments; **variadic** means the builtin accepts a variable count.
 
@@ -40,6 +40,7 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 | `cwd` |  | 0 |
 | `drop` |  | 2 |
 | `drop_while` |  | 2 |
+| `effects` |  | 1 |
 | `ends_with` | endswith | 2 |
 | `enumerate` |  | 1 |
 | `eprint` |  | variadic |

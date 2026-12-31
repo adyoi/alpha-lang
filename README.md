@@ -1,5 +1,7 @@
 # Alpha
 
+> 🎉 Happy New Year 2027 🥳
+
 **Alpha** is a small, C-like programming language with a tree-walking
 interpreter written in **C11**. It is a working prototype meant to explore a
 tiny, safe, predictable language core: C-familiar syntax with automatic memory,

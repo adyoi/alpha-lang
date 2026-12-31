@@ -159,6 +159,26 @@ static void sb_append(StrBuf *sb, const char *s) { sb_append_n(sb, s, strlen(s))
 
 static void sb_append_char(StrBuf *sb, char c) { sb_reserve(sb, 1); sb->buf[sb->len++] = c; sb->buf[sb->len] = '\0'; }
 
+/* typed effects: the fails set of the function currently executing, used
+ * to check "handled or propagated" at call sites (see EXPR_CALL). */
+static char **g_cur_fails = NULL;
+static size_t g_cur_fails_count = 0;
+
+static int fails_subset(char **needle, size_t nn, char **hay, size_t nh) {
+    for (size_t i = 0; i < nn; i++) {
+        int found = 0;
+        for (size_t j = 0; j < nh; j++) { if (strcmp(needle[i], hay[j]) == 0) { found = 1; break; } }
+        if (!found) return 0;
+    }
+    return 1;
+}
+
+static char *fails_join(char **names, size_t n) {
+    StrBuf sb; sb_init(&sb);
+    for (size_t i = 0; i < n; i++) { if (i) sb_append(&sb, ", "); sb_append(&sb, names[i]); }
+    return sb.buf ? sb.buf : arena_strdup(g_arena, "");
+}
+
 /* ---------- value -> JSON ---------- */
 static void json_to_sb(StrBuf *sb, Value v);
 static void json_to_sb(StrBuf *sb, Value v) {
@@ -451,6 +471,7 @@ typedef enum {
     B_ABS, B_MIN, B_MAX, B_CLAMP, B_LERP, B_SQRT, B_POW, B_FLOOR, B_CEIL, B_ROUND,
     B_ISQRT, B_CBRT, B_HYPOT, B_FMOD, B_EXP, B_LOG, B_LOG2, B_LOG10,
     B_SIN, B_COS, B_TAN, B_ASIN, B_ACOS, B_ATAN, B_ATAN2, B_SINH, B_COSH, B_TANH,
+    B_EFFECTS,
     B_ASSERT, B_ASSERT_EQ, B_PANIC,
     B_READ_LINE, B_EXIT, B_ARGS, B_READ_FILE, B_WRITE_FILE, B_APPEND_FILE, B_FILE_EXISTS, B_READ_LINES, B_GETENV,
     B_WIN32_MSGBOX, B_WIN32_SHELL_OPEN, B_CWD,
@@ -703,6 +724,7 @@ static const BuiltinDef BUILTINS[] = {
     {"sinh", B_SINH, 1},
     {"cosh", B_COSH, 1},
     {"tanh", B_TANH, 1},
+    {"effects", B_EFFECTS, 1},
     {"assert", B_ASSERT, -1},
     {"panic", B_PANIC, 1},
     {"assert_eq", B_ASSERT_EQ, 2},
@@ -1891,6 +1913,14 @@ static Value call_builtin(Func *fn, Value *args, size_t n, int line) {
             if (!is_numeric(args[0])) rt_error(line, "tanh expects a number");
             return make_float(tanh(as_double(args[0])));
         }
+        case B_EFFECTS: {
+            check_arity(fn->name, 1, n, line);
+            if (args[0].kind != VAL_FUNC) rt_error(line, "effects expects a function");
+            Func *f = args[0].as.func;
+            Array *out = array_new(f->fail_count ? f->fail_count : 1);
+            for (size_t i = 0; i < f->fail_count; i++) array_push(out, make_string(f->fails[i]));
+            Value v; v.kind = VAL_ARRAY; v.as.array = out; return v;
+        }
         case B_RAND: {
             check_arity(fn->name, 0, n, line);
             ensure_rand_seeded();
@@ -3041,8 +3071,18 @@ static Value call_func(Func *fn, Value *args, size_t nargs, int line) {
         env_define(call_env, fn->params[i].name, v, fn->params[i].type, 0);
     }
 
+    /* effects: track this function's fails set so nested calls can check
+     * handled-or-propagated. A longjmp out of a caught error leaves it
+     * stale, but calls inside the catching try are covered by g_err_top. */
+    char **saved_fails = g_cur_fails;
+    size_t saved_fails_n = g_cur_fails_count;
+    g_cur_fails = fn->fails;
+    g_cur_fails_count = fn->fail_count;
+
     Value ret = make_nil();
     Signal sig = exec_stmt(call_env, fn->body, &ret);
+    g_cur_fails = saved_fails;
+    g_cur_fails_count = saved_fails_n;
     /* body is a block; any SIG_RETURN carries value in ret */
 
     if (sig == SIG_BREAK || sig == SIG_CONTINUE) {
@@ -3582,6 +3622,17 @@ static Value eval(Env *env, Expr *e) {
             }
             if (callee.kind != VAL_FUNC)
                 rt_error(e->line, "cannot call %s", value_kind_name(callee.kind));
+            /* typed effects: a call to a `fails` function must be handled
+             * (inside a try) or propagated (the caller declares the same
+             * effects). Builtins carry no fails set. */
+            if (callee.as.func->fail_count > 0 && !callee.as.func->is_builtin) {
+                int covered = (g_err_top > 1) /* base frame is 1; > 1 means inside a user try */
+                    || fails_subset(callee.as.func->fails, callee.as.func->fail_count, g_cur_fails, g_cur_fails_count);
+                if (!covered) {
+                    rt_error(e->line, "unhandled effect: %s may fail with %s (call it inside try, or declare the same fails on the caller)",
+                             callee.as.func->name, fails_join(callee.as.func->fails, callee.as.func->fail_count));
+                }
+            }
             size_t n = e->as.call.arg_count;
             size_t cap = n + (has_recv ? 1 : 0);
             if (!cap) cap = 1;
@@ -3879,6 +3930,8 @@ static void hoist_declares(Env *env, Program *prog) {
         fn->param_count = s->as.func.param_count;
         fn->return_type = s->as.func.return_type;
         fn->body = s->as.func.body;
+        fn->fails = s->as.func.fails;
+        fn->fail_count = s->as.func.fail_count;
         fn->is_builtin = false;
         Value v; v.kind = VAL_FUNC; v.as.func = fn;
         env_define(env, s->as.func.name, v, TYPE_ANY, 0);
@@ -4406,6 +4459,8 @@ static Signal exec_stmt(Env *env, Stmt *s, Value *ret) {
             fn->return_type = s->as.func.return_type;
             fn->body = s->as.func.body;
             fn->is_builtin = false;
+            fn->fails = s->as.func.fails;
+            fn->fail_count = s->as.func.fail_count;
             fn->captured = env; /* nested named function: closure */
             Value v; v.kind = VAL_FUNC; v.as.func = fn;
             env_define(env, s->as.func.name, v, TYPE_ANY, 0);

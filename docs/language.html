@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Language Reference · Alpha 0.1.250</title>
-<meta name="description" content="Language Reference · Alpha language docs (v0.1.250)">
+<title>Language Reference · Alpha 0.1.251</title>
+<meta name="description" content="Language Reference · Alpha language docs (v0.1.251)">
 <meta name="color-scheme" content="dark light">
 <script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <link rel="stylesheet" href="style.css">
@@ -14,7 +14,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">&#9776;</span></button>
-  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.250</span></a>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.251</span></a>
   <span class="spacer"></span>
   <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button>
 </header>
@@ -80,6 +80,7 @@
         <li><a class="lv3" href="#import-v01137">import (v0.1.137)</a></li>
         <li><a class="lv2" href="#5-functions">5. Functions</a></li>
         <li><a class="lv2" href="#structs-and-methods-v01248">Structs and methods (v0.1.248)</a></li>
+        <li><a class="lv2" href="#typed-effects-v01251">Typed effects (v0.1.251)</a></li>
         <li><a class="lv2" href="#6-built-in-functions">6. Built-in functions</a></li>
         <li><a class="lv2" href="#7-memory-safety">7. Memory & safety</a></li>
         <li><a class="lv2" href="#8-errors">8. Errors</a></li>
@@ -92,7 +93,7 @@
   <div class="scrim" id="scrim" aria-hidden="true"></div>
   <main class="content" id="main">
     <article class="doc">
-<h1 id="the-alpha-language-reference-v01250">The Alpha Language Reference (v0.1.250)</h1>
+<h1 id="the-alpha-language-reference-v01251">The Alpha Language Reference (v0.1.251)</h1>
 <p>Alpha is a <strong>C-like</strong> language. Programs are sequences of statements; functions are declared with C-style signatures. This document describes the implemented <strong>subset</strong> precisely. Anything not listed here is not implemented (see <em>Limitations</em> in <code>ASSUMPTIONS.md</code>).</p>
 <hr>
 <h2 id="1-lexical-structure">1. Lexical structure</h2>
@@ -265,6 +266,28 @@ import "utils/math.alpha";
 <li><strong>Rendering</strong>: <code>println(p)</code> → <code>Point{x: 1, y: 2}</code>; <code>to_json(p)</code> → <code>{"x":1,"y":2}</code>; <code>type(p)</code> → <code>"struct"</code>; <code>is_struct(p)</code> → <code>true</code>; <code>sizeof</code>/<code>_Alignof</code> report the host <code>StructValue</code> size.</li>
 <li><strong>Methods</strong>: Go-style receiver syntax,  <code>func (p Point) sum() int { return p.x + p.y; }</code>, desugars at parse time to a plain function whose <strong>first parameter is the receiver</strong>, registered under the joined name <code>"Point.sum"</code>. Call it <code>p.sum()</code> (receiver prepended) or as a value (<code>var m = p.sum; m(p)</code>). A func-typed field of the same name wins over the method. Receivers are <strong>passed by value</strong> (mutations inside a method do not stick; mutate through fields on the caller's variable).</li>
 <li><strong>Limits (v0.1.248)</strong>: <code>TYPE_STRUCT</code> checks accept any struct (field types are checked, the struct identity is not); the bytecode VM/AOT fall back to the interpreter for struct literals, field access, and method calls (enum <code>Name.MEMBER</code> access still compiles); no pointers/receivers-by-reference; recursive struct fields are allowed but zero-initialize to <code>nil</code> (no cycles).</li></ul>
+<h2 id="typed-effects-v01251">Typed effects (v0.1.251)</h2>
+<p>A function can declare the error kinds it raises with a <code>fails</code> clause:</p>
+<pre class="code"><code class="lang-alpha">int read_config(string path) fails ConfigError, IoError {
+    if (!starts_with(path, "cfg:")) { throw "ConfigError: bad path"; }
+    return 42;
+}
+</code></pre>
+<p>The clause is documentation the runtime enforces. A call to a <code>fails</code> function must be <strong>handled</strong> or <strong>propagated</strong>:</p>
+<ul>
+<li><strong>Handled</strong>: the call is inside a <code>try</code> (the <code>try/catch</code> catches it).</li>
+<li><strong>Propagated</strong>: the calling function declares the same effects, passing them up:</li></ul>
+<pre class="code"><code class="lang-alpha">int load(string path) fails ConfigError, IoError {
+    return read_config(path);   // covered: load declares the same effects
+}
+</code></pre>
+<p>An uncovered call is a runtime error naming the effect:</p>
+<pre class="code"><code class="lang-text">alpha: runtime error at line N: unhandled effect: read_config may fail
+with ConfigError, IoError (call it inside try, or declare the same fails
+on the caller)
+</code></pre>
+<p><code>effects(f)</code> returns a function's declared kinds as an array: <code>effects(read_config)</code> prints <code>["ConfigError", "IoError"]</code>; a function with no <code>fails</code> clause returns <code>[]</code>.</p>
+<p><strong>Limits (v0.1.251)</strong>: enforcement is interpreter-only (the VM/AOT treat <code>fails</code> as metadata and fall back as usual); error kinds are bare identifiers (no declared error types yet); <code>needs</code>/<code>provide</code> service injection is planned for v0.1.252.</p>
 <h2 id="6-built-in-functions">6. Built-in functions</h2>
 <p>Variadic where noted. (All are predefined; cannot be shadowed usefully.)</p>
 <table>
@@ -492,7 +515,7 @@ primary      = INT | FLOAT | STRING | "true" | "false" | IDENT
 
     <footer class="pagefoot">
       <p>Generated from <code>LANGUAGE.md</code></p>
-      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.250</p>
+      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.251</p>
     </footer>
   </main>
 </div>

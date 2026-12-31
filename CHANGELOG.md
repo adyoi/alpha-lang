@@ -6,6 +6,36 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.1.251] - 2027-01-01
+
+Typed effects release on top of v0.1.250. **Backward compatible.**
+The first piece of the Blood-inspired direction.
+
+### Added
+
+- **`fails` clause** (typed effects): `int f(int n) fails ParseError,
+  IoError { ... }` declares the error kinds a function can raise. Works
+  on plain functions and methods. (`src/lexer.c`, `src/lexer.h`,
+  `src/parser.c`, `src/ast.h`, `src/value.h`, `src/interp.c`)
+- **Handled-or-propagated enforcement**: a call to a `fails` function must
+  be inside a `try` (handled) or made by a caller declaring the same
+  effects (propagated); otherwise a runtime error names the unhandled
+  effect. (`src/interp.c`: EXPR_CALL check + effect tracking in call_func)
+- **`effects(f)` builtin**: a function's declared effect kinds as an
+  array (`effects(read_config)` → `["ConfigError", "IoError"]`). Builtin
+  count 203 → **204** distinct (260 names).
+- Tests **268_effects** + invalid **53_unhandled_effect**;
+  `examples/effects.alpha`.
+
+### Changed
+
+- Enforcement is interpreter-only for now; the VM/AOT compile `fails`
+  functions (the clause is metadata they ignore) and a `--vm` program
+  using them falls back as usual.
+- **`needs`/`provide`** (service injection) is **v0.1.252**.
+
+---
+
 ## [0.1.250] - 2026-12-31
 
 Math completion release on top of v0.1.249. **Backward compatible.**

@@ -24,6 +24,7 @@ static const Keyword KEYWORDS[] = {
     {"catch", TK_KW_CATCH},
     {"finally", TK_KW_FINALLY},
     {"throw", TK_KW_THROW},
+    {"fails", TK_KW_FAILS},
     {"in", TK_KW_IN},
     {"case", TK_KW_CASE},
     {"default", TK_KW_DEFAULT},
@@ -749,6 +750,7 @@ const char *token_kind_name(TokenKind k) {
         case TK_KW_TRY: return "'try'";
         case TK_KW_CATCH: return "'catch'";
         case TK_KW_THROW: return "'throw'";
+        case TK_KW_FAILS: return "'fails'";
         case TK_KW_FINALLY: return "'finally'";
         case TK_KW_IN: return "'in'";
         case TK_KW_CASE: return "'case'";

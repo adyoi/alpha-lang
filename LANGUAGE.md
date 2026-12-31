@@ -1,4 +1,4 @@
-# The Alpha Language Reference (v0.1.250)
+# The Alpha Language Reference (v0.1.251)
 
 Alpha is a **C-like** language. Programs are sequences of statements; functions
 are declared with C-style signatures. This document describes the implemented
@@ -272,6 +272,47 @@ struct Point { int x; int y; }
   method calls (enum `Name.MEMBER` access still compiles); no
   pointers/receivers-by-reference; recursive struct fields are allowed
   but zero-initialize to `nil` (no cycles).
+
+## Typed effects (v0.1.251)
+
+A function can declare the error kinds it raises with a `fails` clause:
+
+```alpha
+int read_config(string path) fails ConfigError, IoError {
+    if (!starts_with(path, "cfg:")) { throw "ConfigError: bad path"; }
+    return 42;
+}
+```
+
+The clause is documentation the runtime enforces. A call to a `fails`
+function must be **handled** or **propagated**:
+
+- **Handled**: the call is inside a `try` (the `try/catch` catches it).
+- **Propagated**: the calling function declares the same effects, passing
+  them up:
+
+```alpha
+int load(string path) fails ConfigError, IoError {
+    return read_config(path);   // covered: load declares the same effects
+}
+```
+
+An uncovered call is a runtime error naming the effect:
+
+```text
+alpha: runtime error at line N: unhandled effect: read_config may fail
+with ConfigError, IoError (call it inside try, or declare the same fails
+on the caller)
+```
+
+`effects(f)` returns a function's declared kinds as an array:
+`effects(read_config)` prints `["ConfigError", "IoError"]`; a function
+with no `fails` clause returns `[]`.
+
+**Limits (v0.1.251)**: enforcement is interpreter-only (the VM/AOT treat
+`fails` as metadata and fall back as usual); error kinds are bare
+identifiers (no declared error types yet); `needs`/`provide` service
+injection is planned for v0.1.252.
 
 ## 6. Built-in functions
 

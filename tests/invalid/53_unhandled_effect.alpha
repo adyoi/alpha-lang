@@ -1,0 +1,5 @@
+// A fails function called at the top level with no try and no fails on the
+// caller: the effect is unhandled.
+int need_io() fails IoError { return 1; }
+int x = need_io();
+println(to_string(x));

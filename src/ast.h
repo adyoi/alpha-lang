@@ -173,6 +173,8 @@ struct Stmt {
             Param *params;
             size_t param_count;
             Stmt *body;      /* block */
+            char **fails;     /* effect kinds from `fails E1, E2` (NULL if none) */
+            size_t fail_count;
         } func;
         struct { TypeKind type; char **names; size_t count; Expr *init; bool is_const; char *rest_name; int rest_index; } destruct; /* STMT_DESTRUCT_ARRAY */
     } as;

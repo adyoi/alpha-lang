@@ -354,3 +354,22 @@ linking (Phase 4), JIT (Phase 5).
 - **Typed effects** re-locked as **v0.1.251**.
 - Version **0.1.250**; suite **285** tests (263 valid incl. 43 VM, 22
   invalid).
+
+## 12. Increment v0.1.251 (typed effects)
+
+- **`fails` clause** (typed effects, Blood-inspired): `func f(...) fails
+  E1, E2` declares error kinds; new keyword + parser clause + AST/Func
+  fields; works on functions and methods.
+- **Enforcement (handled-or-propagated)**: a call to a `fails` function
+  must be inside a `try` (`g_err_top > 1`; the base frame is 1) or the
+  caller declares the same effects (`fails_subset` over the executing
+  function's `fails`, tracked via `g_cur_fails` in call_func); otherwise
+  a runtime error names the unhandled effect. Fixed a first-cut bug where
+  the base frame made `g_err_top > 0` always true.
+- **`effects(f)` builtin** (204 distinct / 260 names): declared kinds as
+  an array; `[]` for a function without effects.
+- Tests **268_effects** + invalid **53_unhandled_effect**;
+  `examples/effects.alpha`. LANGUAGE.md gains a "Typed effects" section.
+- `needs`/`provide` (service injection) = **v0.1.252**.
+- Version **0.1.251**; suite **287** tests (264 valid incl. 43 VM, 23
+  invalid).

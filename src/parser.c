@@ -98,6 +98,22 @@ static void vec_push(Parser *p, PtrVec *v, void *item) {
     v->items[v->count++] = item;
 }
 
+/* Parse an optional "fails E1, E2" effect clause (Blood-style typed
+ * effects). Returns the kind names (PtrVec-owned) and count; NULL/0 if
+ * the clause is absent. */
+static char **parse_fails_clause(Parser *p, size_t *count) {
+    *count = 0;
+    if (!match(p, TK_KW_FAILS)) return NULL;
+    PtrVec names = {0};
+    do {
+        if (!check(p, TK_IDENT)) parse_error(p, p->cur.line, p->cur.col, "expected an error kind identifier after 'fails'");
+        vec_push(p, &names, p->cur.text);
+        advance(p);
+    } while (match(p, TK_COMMA));
+    *count = names.count;
+    return (char **)names.items;
+}
+
 /* ---------- forward decls ---------- */
 
 static Expr *parse_primary(Parser *p);
@@ -1188,6 +1204,8 @@ static Stmt *parse_statement(Parser *p) {
             }
             expect(p, TK_RPAREN, "expected ')' after parameters");
             TypeKind rtype = parse_type(p);
+            size_t mfail_count = 0;
+            char **mfails = parse_fails_clause(p, &mfail_count);
             if (!check(p, TK_LBRACE)) parse_error(p, p->cur.line, p->cur.col, "expected '{' for method body");
             Stmt *body = parse_block(p);
             size_t ta = strlen(recv_type_name), tb = strlen(method_name);
@@ -1208,6 +1226,8 @@ static Stmt *parse_statement(Parser *p) {
             s->as.func.param_count = params.count + 1;
             s->as.func.params = all;
             s->as.func.body = body;
+            s->as.func.fails = mfails;
+            s->as.func.fail_count = mfail_count;
             return s;
         }
     }
@@ -1306,12 +1326,16 @@ static Stmt *parse_statement(Parser *p) {
                 } while (match(p, TK_COMMA));
             }
             expect(p, TK_RPAREN, "expected ')' after parameters");
+            size_t fail_count = 0;
+            char **fails = parse_fails_clause(p, &fail_count);
             if (!check(p, TK_LBRACE)) parse_error(p, p->cur.line, p->cur.col, "expected '{' for function body");
             Stmt *body = parse_block(p);
             Stmt *s = new_stmt(p, STMT_FUNC, dline);
             s->as.func.return_type = type;
             s->as.func.name = name;
             s->as.func.param_count = params.count;
+            s->as.func.fails = fails;
+            s->as.func.fail_count = fail_count;
             Param *parr = (Param *)arena_alloc_zero(p->arena, sizeof(Param) * (params.count ? params.count : 1));
             for (size_t i = 0; i < params.count; i++) parr[i] = *(Param *)params.items[i];
             s->as.func.params = parr;

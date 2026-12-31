@@ -1,0 +1,26 @@
+// 268_effects.alpha - typed effects (v0.1.251): the `fails` clause, the
+// handled-or-propagated enforcement, and effects() introspection.
+int parse_port(string s) fails ParseError {
+    int n = to_int(s);
+    if (n < 0) { throw "ParseError: negative"; }
+    return n;
+}
+
+// propagation: this caller declares the same effect, so parse_port is covered
+int wrapper(string s) fails ParseError {
+    return parse_port(s);
+}
+
+// handled: a call inside try is covered
+try { println("ok: " + to_string(parse_port("8080"))); }
+catch (e) { println("caught: " + e); }
+try { println("boom: " + to_string(parse_port("-1"))); }
+catch (e) { println("caught: " + e); }
+try { println("propagated: " + to_string(wrapper("9090"))); }
+catch (e) { println("caught: " + e); }
+
+// introspection: the declared effect kinds
+println(to_string(effects(parse_port)));
+println(to_string(effects(wrapper)));
+int plain(int x) { return x + 1; }
+println(to_string(effects(plain)));
