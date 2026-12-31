@@ -1,0 +1,10 @@
+// 267_math.alpha - v0.1.250 math builtins: isqrt + the completion set.
+// Deterministic values; to_string trims floats, so the goldens are stable.
+println(to_string(isqrt(16)) + " " + to_string(isqrt(2)) + " " + to_string(isqrt(0)));
+println(to_string(isqrt(999888777666)));
+println(to_string(cbrt(27)) + " " + to_string(cbrt(-8)));
+println(to_string(hypot(3, 4)) + " " + to_string(fmod(5.5, 2)) + " " + to_string(fmod(-5.5, 2)));
+println(to_string(exp(0)) + " " + to_string(log(1)) + " " + to_string(log2(8)) + " " + to_string(log10(1000)));
+println(to_string(sin(0)) + " " + to_string(cos(0)) + " " + to_string(tan(0)));
+println(to_string(asin(0)) + " " + to_string(acos(1)) + " " + to_string(atan(0)) + " " + to_string(atan2(1, 1)));
+println(to_string(sinh(0)) + " " + to_string(cosh(0)) + " " + to_string(tanh(0)));

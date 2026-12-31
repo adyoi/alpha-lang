@@ -1,4 +1,4 @@
-# The Alpha Language Reference (v0.1.249 prototype)
+# The Alpha Language Reference (v0.1.250)
 
 Alpha is a **C-like** language. Programs are sequences of statements; functions
 are declared with C-style signatures. This document describes the implemented

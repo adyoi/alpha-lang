@@ -6,6 +6,28 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.1.250] - 2026-12-31
+
+Math completion release on top of v0.1.249. **Backward compatible.**
+
+### Added
+
+- **18 math builtins**, completing the C math.h surface: `isqrt` (integer
+  square root, with float-rounding correction), `cbrt`, `hypot`, `fmod`,
+  `exp`, `log`, `log2`, `log10`, `sin`, `cos`, `tan`, `asin`, `acos`,
+  `atan`, `atan2`, `sinh`, `cosh`, `tanh`. Builtin count 185 → **203**
+  distinct (259 names). (`src/interp.c`, `BUILTINS.md`)
+- Test **267_math** (deterministic goldens for the new set); the primes
+  sample, home hero, and Samples docs now use `isqrt(n)` directly.
+
+### Changed
+
+- The VM does not carry the new builtins natively yet; `--vm` programs
+  using them fall back to the interpreter (verified: correct output).
+- **Typed effects** moves to **v0.1.251** (the math set took v0.1.250).
+
+---
+
 ## [0.1.249] - 2026-12-31
 
 Professionalization release on top of v0.1.248. **Backward compatible.**

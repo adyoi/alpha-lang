@@ -13,7 +13,7 @@ square root bounds the divisor loop, so the check stays cheap.</p>
     if (n &lt;= 1) { return false; }
     if (n == 2) { return true; }
     if (n % 2 == 0) { return false; }
-    for (var i in range(3, to_int(sqrt(n)) + 1, 2)) {
+    for (var i in range(3, isqrt(n) + 1, 2)) {
         if (n % i == 0) { return false; }
     }
     return true;
@@ -41,9 +41,8 @@ Apakah PRIMA? false</code></pre>
 
 <h3 id="primes-notes">Notes</h3>
 <ul>
-  <li>Alpha has no <code>isqrt</code> builtin; <code>to_int(sqrt(n))</code>
-    gives the integer square root, because <code>sqrt</code> returns a
-    float.</li>
+  <li><code>isqrt(n)</code> gives the integer square root, corrected for
+    float rounding; <code>sqrt</code> alone returns a float.</li>
   <li><code>range(3, n, 2)</code> steps by 2, and
     <code>for (var i in ...)</code> iterates the range directly.</li>
   <li><code>push(arr, v)</code> appends to an array; arrays are

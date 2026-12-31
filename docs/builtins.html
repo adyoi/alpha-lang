@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Builtins · Alpha 0.1.249</title>
-<meta name="description" content="Builtins · Alpha language docs (v0.1.249)">
+<title>Builtins · Alpha 0.1.250</title>
+<meta name="description" content="Builtins · Alpha language docs (v0.1.250)">
 <meta name="color-scheme" content="dark light">
 <script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <link rel="stylesheet" href="style.css">
@@ -14,7 +14,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">&#9776;</span></button>
-  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.249</span></a>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.250</span></a>
   <span class="spacer"></span>
   <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button>
 </header>
@@ -66,7 +66,7 @@
   <main class="content" id="main">
     <article class="doc">
 <h1 id="alpha-builtins">Alpha Builtins</h1>
-<p>Reference generated from the builtin table in <code>src/interp.c</code> (185 distinct builtins, 241 names including aliases).</p>
+<p>Reference generated from the builtin table in <code>src/interp.c</code> (203 distinct builtins, 259 names including aliases).</p>
 <p>Arity is the number of arguments; <strong>variadic</strong> means the builtin accepts a variable count.</p>
 <table>
 <thead>
@@ -75,16 +75,21 @@
 </thead>
 <tbody>
 <tr><td><code>abs</code></td><td></td><td>1</td></tr>
+<tr><td><code>acos</code></td><td></td><td>1</td></tr>
 <tr><td><code>all</code></td><td>every</td><td>2</td></tr>
 <tr><td><code>any</code></td><td>some</td><td>2</td></tr>
 <tr><td><code>append_file</code></td><td></td><td>2</td></tr>
 <tr><td><code>apply</code></td><td></td><td>2</td></tr>
 <tr><td><code>args</code></td><td></td><td>0</td></tr>
+<tr><td><code>asin</code></td><td></td><td>1</td></tr>
 <tr><td><code>assert</code></td><td></td><td>variadic</td></tr>
 <tr><td><code>assert_eq</code></td><td></td><td>2</td></tr>
+<tr><td><code>atan</code></td><td></td><td>1</td></tr>
+<tr><td><code>atan2</code></td><td></td><td>2</td></tr>
 <tr><td><code>average</code></td><td>avg</td><td>1</td></tr>
 <tr><td><code>capitalize</code></td><td></td><td>1</td></tr>
 <tr><td><code>cartesian</code></td><td></td><td>2</td></tr>
+<tr><td><code>cbrt</code></td><td></td><td>1</td></tr>
 <tr><td><code>ceil</code></td><td></td><td>1</td></tr>
 <tr><td><code>chars</code></td><td></td><td>1</td></tr>
 <tr><td><code>chr</code></td><td></td><td>1</td></tr>
@@ -95,6 +100,8 @@
 <tr><td><code>compact</code></td><td></td><td>1</td></tr>
 <tr><td><code>concat</code></td><td></td><td>2</td></tr>
 <tr><td><code>contains</code></td><td>has</td><td>2</td></tr>
+<tr><td><code>cos</code></td><td></td><td>1</td></tr>
+<tr><td><code>cosh</code></td><td></td><td>1</td></tr>
 <tr><td><code>count</code></td><td></td><td>2</td></tr>
 <tr><td><code>count_by</code></td><td></td><td>2</td></tr>
 <tr><td><code>count_if</code></td><td></td><td>2</td></tr>
@@ -106,6 +113,7 @@
 <tr><td><code>eprint</code></td><td></td><td>variadic</td></tr>
 <tr><td><code>eprintln</code></td><td>warn</td><td>variadic</td></tr>
 <tr><td><code>exit</code></td><td></td><td>1</td></tr>
+<tr><td><code>exp</code></td><td></td><td>1</td></tr>
 <tr><td><code>file_exists</code></td><td></td><td>1</td></tr>
 <tr><td><code>filter</code></td><td></td><td>2</td></tr>
 <tr><td><code>find</code></td><td></td><td>2</td></tr>
@@ -115,6 +123,7 @@
 <tr><td><code>flatten</code></td><td></td><td>1</td></tr>
 <tr><td><code>flatten_deep</code></td><td></td><td>1</td></tr>
 <tr><td><code>floor</code></td><td></td><td>1</td></tr>
+<tr><td><code>fmod</code></td><td></td><td>2</td></tr>
 <tr><td><code>for_each</code></td><td></td><td>2</td></tr>
 <tr><td><code>format</code></td><td></td><td>variadic</td></tr>
 <tr><td><code>frequencies</code></td><td></td><td>1</td></tr>
@@ -126,6 +135,7 @@
 <tr><td><code>getenv</code></td><td>get_env</td><td>1</td></tr>
 <tr><td><code>group_by</code></td><td></td><td>2</td></tr>
 <tr><td><code>has_key</code></td><td>contains_key</td><td>2</td></tr>
+<tr><td><code>hypot</code></td><td></td><td>2</td></tr>
 <tr><td><code>identity</code></td><td></td><td>1</td></tr>
 <tr><td><code>includes</code></td><td></td><td>2</td></tr>
 <tr><td><code>index_of</code></td><td>index</td><td>2</td></tr>
@@ -155,6 +165,7 @@
 <tr><td><code>is_struct</code></td><td></td><td>1</td></tr>
 <tr><td><code>is_upper</code></td><td></td><td>1</td></tr>
 <tr><td><code>is_zero</code></td><td></td><td>1</td></tr>
+<tr><td><code>isqrt</code></td><td></td><td>1</td></tr>
 <tr><td><code>join</code></td><td></td><td>2</td></tr>
 <tr><td><code>keys</code></td><td></td><td>1</td></tr>
 <tr><td><code>last</code></td><td></td><td>1</td></tr>
@@ -163,6 +174,9 @@
 <tr><td><code>len</code></td><td>size, strlen</td><td>1</td></tr>
 <tr><td><code>lerp</code></td><td></td><td>3</td></tr>
 <tr><td><code>lines</code></td><td></td><td>1</td></tr>
+<tr><td><code>log</code></td><td></td><td>1</td></tr>
+<tr><td><code>log10</code></td><td></td><td>1</td></tr>
+<tr><td><code>log2</code></td><td></td><td>1</td></tr>
 <tr><td><code>lookup</code></td><td></td><td>2</td></tr>
 <tr><td><code>lower</code></td><td>lowercase, to_lower</td><td>1</td></tr>
 <tr><td><code>map</code></td><td></td><td>2</td></tr>
@@ -174,8 +188,8 @@
 <tr><td><code>mode</code></td><td></td><td>1</td></tr>
 <tr><td><code>none</code></td><td></td><td>2</td></tr>
 <tr><td><code>normalize</code></td><td></td><td>1</td></tr>
-<tr><td><code>nth</code></td><td></td><td>2</td></tr>
 <tr><td><code>now</code></td><td></td><td>0</td></tr>
+<tr><td><code>nth</code></td><td></td><td>2</td></tr>
 <tr><td><code>ord</code></td><td>ascii</td><td>1</td></tr>
 <tr><td><code>pad_left</code></td><td></td><td>3</td></tr>
 <tr><td><code>pad_right</code></td><td></td><td>3</td></tr>
@@ -213,6 +227,8 @@
 <tr><td><code>shift</code></td><td></td><td>1</td></tr>
 <tr><td><code>shuffle</code></td><td></td><td>1</td></tr>
 <tr><td><code>sign</code></td><td></td><td>1</td></tr>
+<tr><td><code>sin</code></td><td></td><td>1</td></tr>
+<tr><td><code>sinh</code></td><td></td><td>1</td></tr>
 <tr><td><code>slice</code></td><td></td><td>3</td></tr>
 <tr><td><code>sort</code></td><td>sorted</td><td>1</td></tr>
 <tr><td><code>sort_by</code></td><td></td><td>2</td></tr>
@@ -228,6 +244,8 @@
 <tr><td><code>swapcase</code></td><td></td><td>1</td></tr>
 <tr><td><code>take</code></td><td></td><td>2</td></tr>
 <tr><td><code>take_while</code></td><td></td><td>2</td></tr>
+<tr><td><code>tan</code></td><td></td><td>1</td></tr>
+<tr><td><code>tanh</code></td><td></td><td>1</td></tr>
 <tr><td><code>title</code></td><td></td><td>1</td></tr>
 <tr><td><code>to_base</code></td><td></td><td>2</td></tr>
 <tr><td><code>to_bin</code></td><td>bin</td><td>1</td></tr>
@@ -271,7 +289,7 @@
 
     <footer class="pagefoot">
       <p>Generated from <code>BUILTINS.md</code></p>
-      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.249</p>
+      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.250</p>
     </footer>
   </main>
 </div>

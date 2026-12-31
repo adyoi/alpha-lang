@@ -8,7 +8,7 @@
   </p>
   <div class="badges">
     <span class="badge">C11 · zero deps</span>
-    <span class="badge">284 golden tests</span>
+    <span class="badge">285 golden tests</span>
     <span class="badge">interp · VM · AOT-C · JIT</span>
     <span class="badge">structs · methods · closures</span>
   </div>
@@ -18,7 +18,7 @@
     if (n &lt;= 1) { return false; }
     if (n == 2) { return true; }
     if (n % 2 == 0) { return false; }
-    for (var i in range(3, to_int(sqrt(n)) + 1, 2)) {
+    for (var i in range(3, isqrt(n) + 1, 2)) {
         if (n % i == 0) { return false; }
     }
     return true;
@@ -48,7 +48,7 @@ println("Bukan prima:    " + to_string(bukan_prima));</code></pre>
 
 <h2 class="section-head" id="reference">Reference</h2>
 <ul class="ref-list">
-  <li><a class="ref-name" href="builtins.html">Builtins</a><span class="ref-desc">185 builtins, 241 names. Strings, arrays, math, statistics, JSON, file I/O.</span></li>
+  <li><a class="ref-name" href="builtins.html">Builtins</a><span class="ref-desc">203 builtins, 259 names. Strings, arrays, math, statistics, JSON, file I/O.</span></li>
   <li><a class="ref-name" href="libraries.html">Libraries</a><span class="ref-desc">Pure-Alpha modules: result, logging, paths, env, middleware, forms, DNS, events.</span></li>
  <li><a class="ref-name" href="cli.html">CLI Reference</a><span class="ref-desc">Every flag, execution mode, and exit code of the alpha binary.</span></li>
   <li><a class="ref-name" href="testing.html">Testing</a><span class="ref-desc">The golden suite: 284 tests, conventions, and how to add one.</span></li>

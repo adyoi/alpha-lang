@@ -334,8 +334,23 @@ linking (Phase 4), JIT (Phase 5).
   removed.
 - **Positioning**: `COMPILER_VM_ROADMAP.md` and `ASSUMPTIONS.md` gain an
   Alpha-vs-Go/Rust/Blood comparison and the "one step ahead" direction.
-  **Typed effects locked as v0.1.250.**
+  **Typed effects locked as v0.1.251.**
 - **Fix**: `array_push` self-recursion from the dedup sweep (the grow-and-push
   body restored).
 - Version **0.1.249**; suite **284** tests (262 valid incl. 43 VM, 22
+  invalid).
+
+## 11. Increment v0.1.250 (math completion)
+
+- **18 math builtins** completing the C math.h surface in `call_builtin`:
+  `isqrt` (integer square root, with float-rounding correction), `cbrt`,
+  `hypot`, `fmod`, `exp`, `log`, `log2`, `log10`, `sin`, `cos`, `tan`,
+  `asin`, `acos`, `atan`, `atan2`, `sinh`, `cosh`, `tanh`. Builtin count
+  185 → 203 distinct (259 names); BUILTINS.md regenerated (alphabetical).
+- Test **267_math**; the primes sample, home hero, and Samples docs now use
+  `isqrt(n)` directly.
+- VM: the new builtins are not native yet; `--vm` falls back to the
+  interpreter (verified: correct output). VM-native math is a follow-up.
+- **Typed effects** re-locked as **v0.1.251**.
+- Version **0.1.250**; suite **285** tests (263 valid incl. 43 VM, 22
   invalid).

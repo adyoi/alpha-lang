@@ -1,22 +1,27 @@
 # Alpha Builtins
 
-Reference generated from the builtin table in `src/interp.c` (185 distinct builtins, 241 names including aliases).
+Reference generated from the builtin table in `src/interp.c` (203 distinct builtins, 259 names including aliases).
 
 Arity is the number of arguments; **variadic** means the builtin accepts a variable count.
 
 | Builtin | Aliases | Arity |
 |---|---|---|
 | `abs` |  | 1 |
+| `acos` |  | 1 |
 | `all` | every | 2 |
 | `any` | some | 2 |
 | `append_file` |  | 2 |
 | `apply` |  | 2 |
 | `args` |  | 0 |
+| `asin` |  | 1 |
 | `assert` |  | variadic |
 | `assert_eq` |  | 2 |
+| `atan` |  | 1 |
+| `atan2` |  | 2 |
 | `average` | avg | 1 |
 | `capitalize` |  | 1 |
 | `cartesian` |  | 2 |
+| `cbrt` |  | 1 |
 | `ceil` |  | 1 |
 | `chars` |  | 1 |
 | `chr` |  | 1 |
@@ -27,6 +32,8 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 | `compact` |  | 1 |
 | `concat` |  | 2 |
 | `contains` | has | 2 |
+| `cos` |  | 1 |
+| `cosh` |  | 1 |
 | `count` |  | 2 |
 | `count_by` |  | 2 |
 | `count_if` |  | 2 |
@@ -38,6 +45,7 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 | `eprint` |  | variadic |
 | `eprintln` | warn | variadic |
 | `exit` |  | 1 |
+| `exp` |  | 1 |
 | `file_exists` |  | 1 |
 | `filter` |  | 2 |
 | `find` |  | 2 |
@@ -47,6 +55,7 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 | `flatten` |  | 1 |
 | `flatten_deep` |  | 1 |
 | `floor` |  | 1 |
+| `fmod` |  | 2 |
 | `for_each` |  | 2 |
 | `format` |  | variadic |
 | `frequencies` |  | 1 |
@@ -58,6 +67,7 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 | `getenv` | get_env | 1 |
 | `group_by` |  | 2 |
 | `has_key` | contains_key | 2 |
+| `hypot` |  | 2 |
 | `identity` |  | 1 |
 | `includes` |  | 2 |
 | `index_of` | index | 2 |
@@ -87,6 +97,7 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 | `is_struct` |  | 1 |
 | `is_upper` |  | 1 |
 | `is_zero` |  | 1 |
+| `isqrt` |  | 1 |
 | `join` |  | 2 |
 | `keys` |  | 1 |
 | `last` |  | 1 |
@@ -95,6 +106,9 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 | `len` | size, strlen | 1 |
 | `lerp` |  | 3 |
 | `lines` |  | 1 |
+| `log` |  | 1 |
+| `log10` |  | 1 |
+| `log2` |  | 1 |
 | `lookup` |  | 2 |
 | `lower` | lowercase, to_lower | 1 |
 | `map` |  | 2 |
@@ -106,8 +120,8 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 | `mode` |  | 1 |
 | `none` |  | 2 |
 | `normalize` |  | 1 |
-| `nth` |  | 2 |
 | `now` |  | 0 |
+| `nth` |  | 2 |
 | `ord` | ascii | 1 |
 | `pad_left` |  | 3 |
 | `pad_right` |  | 3 |
@@ -145,6 +159,8 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 | `shift` |  | 1 |
 | `shuffle` |  | 1 |
 | `sign` |  | 1 |
+| `sin` |  | 1 |
+| `sinh` |  | 1 |
 | `slice` |  | 3 |
 | `sort` | sorted | 1 |
 | `sort_by` |  | 2 |
@@ -160,6 +176,8 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 | `swapcase` |  | 1 |
 | `take` |  | 2 |
 | `take_while` |  | 2 |
+| `tan` |  | 1 |
+| `tanh` |  | 1 |
 | `title` |  | 1 |
 | `to_base` |  | 2 |
 | `to_bin` | bin | 1 |
@@ -193,3 +211,4 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 | `zscore` |  | 1 |
 
 Platform builtins: `win32_msgbox` and `win32_shell_open` are available on Windows builds only. `cwd()` and `now()` work on all platforms (`getcwd`/`_getcwd`, `time`). `rand()` is seeded from the clock on first use unless `srand()` was called.
+

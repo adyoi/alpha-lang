@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audit · Alpha 0.1.249</title>
-<meta name="description" content="Audit · Alpha language docs (v0.1.249)">
+<title>Audit · Alpha 0.1.250</title>
+<meta name="description" content="Audit · Alpha language docs (v0.1.250)">
 <meta name="color-scheme" content="dark light">
 <script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <link rel="stylesheet" href="style.css">
@@ -14,7 +14,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">&#9776;</span></button>
-  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.249</span></a>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.250</span></a>
   <span class="spacer"></span>
   <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button>
 </header>
@@ -78,6 +78,7 @@
         <li><a class="lv2" href="#8-increment-v01247-closures-full-parity">8. Increment v0.1.247 (closures + full parity)</a></li>
         <li><a class="lv2" href="#9-increment-v01248-structs-documentation-site">9. Increment v0.1.248 (structs + documentation site)</a></li>
         <li><a class="lv2" href="#10-increment-v01249-professionalization-docs-restructure">10. Increment v0.1.249 (professionalization + docs restructure)</a></li>
+        <li><a class="lv2" href="#11-increment-v01250-math-completion">11. Increment v0.1.250 (math completion)</a></li>
       </ul>
     </section>
 
@@ -242,12 +243,19 @@
 <p><strong>Next increment</strong> (post-248): structs in VM/AOT (field opcode), helper-error dispatch in AOT, IR CFG-backed plus superinstruction (Phase 3), AOT native linking (Phase 4), JIT (Phase 5).</p>
 <h2 id="10-increment-v01249-professionalization-docs-restructure">10. Increment v0.1.249 (professionalization + docs restructure)</h2>
 <ul>
-<li><strong>Repo infra</strong>: <code>LICENSE</code> (MIT), <code>CONTRIBUTING.md</code> (golden-suite gate, version+changelog+tag rule, docs regenerate rule), and <code>.github/workflows/ci.yml</code> (Ubuntu + Windows build/test matrix).</li>
+<li><strong>Repo infrastructure</strong>: <code>LICENSE</code> (MIT), <code>CONTRIBUTING.md</code> (golden-suite gate, version+changelog+tag rule, docs regenerate rule), and <code>.github/workflows/ci.yml</code> (Ubuntu + Windows build/test matrix).</li>
 <li>**<code>src/interp.c</code> dedup**: <code>array_new()</code>/<code>array_push()</code> replace the alloc/grow/push triplet inlined across the builtins; <code>hoist_declares()</code>, <code>infer_decl_type()</code>, and <code>args_push()</code>/<code>args_push_spread()</code> replace repeated hoist / type-inference / arg-build blocks. Build 0 error 0 warning.</li>
 <li><strong>Docs restructure</strong>: the generator emits to the <code>docs/</code> root (GitHub Pages serves <code>docs/</code> directly); semantic HTML (landmarks, grouped <code>&lt;ul&gt;</code> nav with <code>aria-current</code>, skip link, <code>aria-live</code> search, focus-visible, 44px targets, reduced-motion); AA-verified contrast; the home page restructured (2 primary cards plus flat lists, the redundant site map dropped). <code>docs/site/</code> removed.</li>
-<li><strong>Positioning</strong>: <code>COMPILER_VM_ROADMAP.md</code> and <code>ASSUMPTIONS.md</code> gain an Alpha-vs-Go/Rust/Blood comparison and the "one step ahead" direction. <strong>Typed effects locked as v0.1.250.</strong></li>
+<li><strong>Positioning</strong>: <code>COMPILER_VM_ROADMAP.md</code> and <code>ASSUMPTIONS.md</code> gain an Alpha-vs-Go/Rust/Blood comparison and the "one step ahead" direction. <strong>Typed effects locked as v0.1.251.</strong></li>
 <li><strong>Fix</strong>: <code>array_push</code> self-recursion from the dedup sweep (the grow-and-push body restored).</li>
 <li>Version <strong>0.1.249</strong>; suite <strong>284</strong> tests (262 valid incl. 43 VM, 22 invalid).</li></ul>
+<h2 id="11-increment-v01250-math-completion">11. Increment v0.1.250 (math completion)</h2>
+<ul>
+<li><strong>18 math builtins</strong> completing the C math.h surface in <code>call_builtin</code>: <code>isqrt</code> (integer square root, with float-rounding correction), <code>cbrt</code>, <code>hypot</code>, <code>fmod</code>, <code>exp</code>, <code>log</code>, <code>log2</code>, <code>log10</code>, <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>atan2</code>, <code>sinh</code>, <code>cosh</code>, <code>tanh</code>. Builtin count 185 → 203 distinct (259 names); BUILTINS.md regenerated (alphabetical).</li>
+<li>Test <strong>267_math</strong>; the primes sample, home hero, and Samples docs now use <code>isqrt(n)</code> directly.</li>
+<li>VM: the new builtins are not native yet; <code>--vm</code> falls back to the interpreter (verified: correct output). VM-native math is a follow-up.</li>
+<li><strong>Typed effects</strong> re-locked as <strong>v0.1.251</strong>.</li>
+<li>Version <strong>0.1.250</strong>; suite <strong>285</strong> tests (263 valid incl. 43 VM, 22 invalid).</li></ul>
 
     </article>
     <nav class="prevnext" aria-label="Page pagination">
@@ -257,7 +265,7 @@
 
     <footer class="pagefoot">
       <p>Generated from <code>AUDIT.md</code></p>
-      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.249</p>
+      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.250</p>
     </footer>
   </main>
 </div>

@@ -115,7 +115,7 @@ new-year pushes are **WebAssembly** and **post-quantum crypto**:
 6. **Structured concurrency**: tasks and scopes, the Go edge.
 7. **Never add LLVM or cargo**: zero dependencies is the moat no rival has.
 
-Next increment (**v0.1.250**): **typed effects**, the Blood idea Alpha
+Next increment (**v0.1.251**): **typed effects**, the Blood idea Alpha
 can adopt at low cost. A function declares the services it uses and the
 errors it raises; the caller chooses implementations, resolved at
 compile time. Errors become structural instead of incidental, and tests

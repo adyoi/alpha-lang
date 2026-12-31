@@ -449,6 +449,8 @@ typedef enum {
     B_IS_UPPER, B_IS_LOWER,
     B_CHARS, B_IS_NUMERIC, B_LAST_INDEX_OF, B_SWAPCASE, B_IS_POSITIVE, B_IS_NEGATIVE, B_IS_ZERO, B_IS_NUMBER,
     B_ABS, B_MIN, B_MAX, B_CLAMP, B_LERP, B_SQRT, B_POW, B_FLOOR, B_CEIL, B_ROUND,
+    B_ISQRT, B_CBRT, B_HYPOT, B_FMOD, B_EXP, B_LOG, B_LOG2, B_LOG10,
+    B_SIN, B_COS, B_TAN, B_ASIN, B_ACOS, B_ATAN, B_ATAN2, B_SINH, B_COSH, B_TANH,
     B_ASSERT, B_ASSERT_EQ, B_PANIC,
     B_READ_LINE, B_EXIT, B_ARGS, B_READ_FILE, B_WRITE_FILE, B_APPEND_FILE, B_FILE_EXISTS, B_READ_LINES, B_GETENV,
     B_WIN32_MSGBOX, B_WIN32_SHELL_OPEN, B_CWD,
@@ -683,6 +685,24 @@ static const BuiltinDef BUILTINS[] = {
     {"sign", B_SIGN, 1},
     {"gcd", B_GCD, 2},
     {"lcm", B_LCM, 2},
+    {"isqrt", B_ISQRT, 1},
+    {"cbrt", B_CBRT, 1},
+    {"hypot", B_HYPOT, 2},
+    {"fmod", B_FMOD, 2},
+    {"exp", B_EXP, 1},
+    {"log", B_LOG, 1},
+    {"log2", B_LOG2, 1},
+    {"log10", B_LOG10, 1},
+    {"sin", B_SIN, 1},
+    {"cos", B_COS, 1},
+    {"tan", B_TAN, 1},
+    {"asin", B_ASIN, 1},
+    {"acos", B_ACOS, 1},
+    {"atan", B_ATAN, 1},
+    {"atan2", B_ATAN2, 2},
+    {"sinh", B_SINH, 1},
+    {"cosh", B_COSH, 1},
+    {"tanh", B_TANH, 1},
     {"assert", B_ASSERT, -1},
     {"panic", B_PANIC, 1},
     {"assert_eq", B_ASSERT_EQ, 2},
@@ -1775,6 +1795,101 @@ static Value call_builtin(Func *fn, Value *args, size_t n, int line) {
             check_arity(fn->name, 1, n, line);
             if (!is_numeric(args[0])) rt_error(line, "trunc expects a number");
             return make_float(trunc(as_double(args[0])));
+        }
+        case B_ISQRT: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "isqrt expects a number");
+            double x = as_double(args[0]);
+            if (x < 0) rt_error(line, "isqrt of negative number");
+            long long r = (long long)sqrt(x);
+            while (r > 0 && r * r > x) r--;       /* correct float rounding */
+            while ((r + 1) * (r + 1) <= x) r++;
+            return make_int(r);
+        }
+        case B_CBRT: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "cbrt expects a number");
+            return make_float(cbrt(as_double(args[0])));
+        }
+        case B_HYPOT: {
+            check_arity(fn->name, 2, n, line);
+            if (!is_numeric(args[0]) || !is_numeric(args[1])) rt_error(line, "hypot expects numbers");
+            return make_float(hypot(as_double(args[0]), as_double(args[1])));
+        }
+        case B_FMOD: {
+            check_arity(fn->name, 2, n, line);
+            if (!is_numeric(args[0]) || !is_numeric(args[1])) rt_error(line, "fmod expects numbers");
+            return make_float(fmod(as_double(args[0]), as_double(args[1])));
+        }
+        case B_EXP: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "exp expects a number");
+            return make_float(exp(as_double(args[0])));
+        }
+        case B_LOG: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "log expects a number");
+            return make_float(log(as_double(args[0])));
+        }
+        case B_LOG2: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "log2 expects a number");
+            return make_float(log2(as_double(args[0])));
+        }
+        case B_LOG10: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "log10 expects a number");
+            return make_float(log10(as_double(args[0])));
+        }
+        case B_SIN: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "sin expects a number");
+            return make_float(sin(as_double(args[0])));
+        }
+        case B_COS: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "cos expects a number");
+            return make_float(cos(as_double(args[0])));
+        }
+        case B_TAN: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "tan expects a number");
+            return make_float(tan(as_double(args[0])));
+        }
+        case B_ASIN: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "asin expects a number");
+            return make_float(asin(as_double(args[0])));
+        }
+        case B_ACOS: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "acos expects a number");
+            return make_float(acos(as_double(args[0])));
+        }
+        case B_ATAN: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "atan expects a number");
+            return make_float(atan(as_double(args[0])));
+        }
+        case B_ATAN2: {
+            check_arity(fn->name, 2, n, line);
+            if (!is_numeric(args[0]) || !is_numeric(args[1])) rt_error(line, "atan2 expects numbers");
+            return make_float(atan2(as_double(args[0]), as_double(args[1])));
+        }
+        case B_SINH: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "sinh expects a number");
+            return make_float(sinh(as_double(args[0])));
+        }
+        case B_COSH: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "cosh expects a number");
+            return make_float(cosh(as_double(args[0])));
+        }
+        case B_TANH: {
+            check_arity(fn->name, 1, n, line);
+            if (!is_numeric(args[0])) rt_error(line, "tanh expects a number");
+            return make_float(tanh(as_double(args[0])));
         }
         case B_RAND: {
             check_arity(fn->name, 0, n, line);
