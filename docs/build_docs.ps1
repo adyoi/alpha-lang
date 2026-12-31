@@ -300,10 +300,10 @@ $shellTemplate = @'
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
-  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">&#9776;</span></button>
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">__VERSION__</span></a>
   <span class="spacer"></span>
-  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5v2.6M12 19.9v2.6M1.5 12h2.6M19.9 12h2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button>
 </header>
 <div class="layout">
   <nav class="sidebar" id="sidebar" aria-label="Documentation">
@@ -406,6 +406,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 }
 .icon-btn:hover { background: var(--bg3); }
 .icon-btn:active { background: var(--border); }
+.icon-btn svg { width: 20px; height: 20px; display: block; }
 .menu-btn { display: none; }
 
 /* layout */
@@ -567,12 +568,14 @@ $appJs = @'
   var menu = document.querySelector('.menu-btn');
   var scrim = document.getElementById('scrim');
 
+  var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5v2.6M12 19.9v2.6M1.5 12h2.6M19.9 12h2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8z"/></svg>';
   function current() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
   function apply(t) {
     root.setAttribute('data-theme', t);
     try { localStorage.setItem('alpha-theme', t); } catch (e) {}
     if (btn) {
-      btn.innerHTML = '<span aria-hidden="true">' + (t === 'dark' ? '&#9728;' : '&#127769;') + '</span>';
+      btn.innerHTML = (t === 'dark' ? SUN : MOON);
       btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     }
   }

@@ -70,6 +70,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 }
 .icon-btn:hover { background: var(--bg3); }
 .icon-btn:active { background: var(--border); }
+.icon-btn svg { width: 20px; height: 20px; display: block; }
 .menu-btn { display: none; }
 
 /* layout */
