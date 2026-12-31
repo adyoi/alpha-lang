@@ -81,6 +81,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   padding: 14px 12px 40px; position: sticky; top: 56px;
   height: calc(100vh - 56px); overflow-y: auto;
 }
+/* sidebar scrollbar: thin, transparent rail, subtle rounded thumb */
+.sidebar { scrollbar-width: thin; scrollbar-color: var(--fg3) transparent; }
+.sidebar::-webkit-scrollbar { width: 10px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--fg3); border-radius: 999px; border: 3px solid var(--bg2); }
+.sidebar::-webkit-scrollbar-thumb:hover { background: var(--fg2); }
 .content { flex: 1; min-width: 0; padding: 28px 40px 60px; }
 .doc { max-width: 860px; margin: 0 auto; }
 
