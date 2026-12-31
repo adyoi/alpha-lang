@@ -1,0 +1,11 @@
+enum Color {
+    Red,
+    Green,
+    Blue,
+}
+println(Red);
+println(Green);
+println(Blue);
+enum X { A = 10, B, };
+println(A);
+println(B);

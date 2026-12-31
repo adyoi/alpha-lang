@@ -1,0 +1,6 @@
+string p = "tests/fixtures/io.txt";
+println(file_exists(p));
+println(file_exists("tests/fixtures/nope.txt"));
+println(len(read_file(p)) > 0);
+println(read_lines(p));
+println(len(read_lines(p)));

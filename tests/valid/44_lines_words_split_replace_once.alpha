@@ -1,0 +1,4 @@
+println(lines("a\nb\nc")); println(lines("a\nb\r\nc")); println(lines("a\n")); println(lines("")); println(lines("a")); println(lines("a\n\nb"));
+println(words("  hello   world  foo ")); println(words("")); println(words("a\tb\nc"));
+println(split_once("key=value=x", "=")); println(split_once("nosep", "=")); println(split_once("=v", "="));
+println(replace_once("a a a", "a", "x")); println(replace_once("aaa", "a", "x")); println(replace_once("x", "y", "z")); println(replace_once("hello world", "o", "0"));

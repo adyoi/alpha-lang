@@ -1,0 +1,38 @@
+int x = 2;
+switch (x) {
+  case 1..=3:
+    println("1-3");
+    break;
+  default:
+    println("other");
+}
+
+x = 5;
+switch (x) {
+  case 1..3:
+    println("1-2");
+    break;
+  case 4, 5, 6:
+    println("4-6");
+    break;
+  default:
+    println("other");
+}
+
+x = 0;
+switch (x) {
+  case 1..3:
+    println("1-2");
+    break;
+  default:
+    println("other");
+}
+
+string s = "b";
+switch (s) {
+  case ["a", "b", "c"]:
+    println("abc");
+    break;
+  default:
+    println("no");
+}

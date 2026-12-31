@@ -1,0 +1,20 @@
+int a = 1, b = 2, c = 3;
+println(a);
+println(b);
+println(c);
+
+int x, y = 10, z;
+println(x);
+println(y);
+println(z);
+
+const int p = 7, q = 8;
+println(p);
+println(q);
+
+for (int i = 0, j = 3; i < j; i = i + 1) {
+    println("${i}:${j}");
+}
+
+var m = 1, n = 2;
+println(m + n);

@@ -1,0 +1,4 @@
+restrict int x = 5;
+println(x);
+restrict int y = 2;
+println(x + y);

@@ -1,0 +1,4 @@
+println(index("hello", "ll"));
+println(index("hello", "z"));
+println(index([10, 20, 30], 20));
+println(index_of([1, 2], 2));

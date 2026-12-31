@@ -1,0 +1,7 @@
+println(typeof(1));
+println(typeof(1.5));
+println(typeof("hi"));
+println(typeof(true));
+println(typeof(null));
+println(typeof([1, 2]));
+println(type(42));

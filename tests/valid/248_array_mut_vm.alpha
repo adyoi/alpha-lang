@@ -1,0 +1,15 @@
+var a = [1, 3];
+insert(a, 1, 2);
+println(a);
+insert(a, -1, 9);
+println(a);
+insert(a, 100, 7);
+println(a);
+println(remove(a, 0));
+println(a);
+println(remove(a, -1));
+println(a);
+swap(a, 0, 1);
+println(a);
+swap(a, -1, 0);
+println(a);

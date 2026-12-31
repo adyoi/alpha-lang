@@ -1,0 +1,9 @@
+bool pos(int x) { return x > 0; }
+bool isbig(int x) { return x > 3; }
+println(find([1, 2, 3, 4], isbig));      // 4
+println(find([1, 2], isbig));            // null
+println(find_index([1, 2, 3, 4], isbig)); // 3
+println(find_index([1, 2], isbig));       // -1
+println(any([1, 2, 3], pos)); println(any([-1, -2], pos)); println(any([], pos));
+println(all([1, 2, 3], pos)); println(all([1, -2, 3], pos)); println(all([], pos));
+println(identity(42)); println(identity("x")); println(map([1, 2], identity));

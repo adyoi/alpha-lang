@@ -1,0 +1,10 @@
+import "../../libs/web/app.alpha";
+
+array hello(array req) {
+    return http_ok("hello " + req[2]);
+}
+
+var app = web_app_new();
+web_app_get(app, "/hi", hello);
+println(web_app_handle(app, http_request("GET", "/hi", [], "")));
+println(web_app_handle(app, http_request("GET", "/nope", [], "")));

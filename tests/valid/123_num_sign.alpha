@@ -1,0 +1,9 @@
+println(is_positive(1));
+println(is_positive(-1));
+println(is_positive(0));
+println(is_negative(-2));
+println(is_negative(3));
+println(is_zero(0));
+println(is_zero(0.0));
+println(is_positive(1.5));
+println(is_negative(-0.5));

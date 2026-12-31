@@ -1,0 +1,6 @@
+try {
+    panic("boom");
+} catch (e) {
+    println(e);
+}
+println("ok");

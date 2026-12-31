@@ -1,0 +1,6 @@
+int i = 0;;
+while (i < 3) { i++; ; }
+; println(i);
+if (i == 3) { ; println("ok"); }
+for (int k = 0; k < 1; k++) { ; }
+println("done");

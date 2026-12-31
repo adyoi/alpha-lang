@@ -1,0 +1,3 @@
+string f = __FILE__;
+println(contains(f, "93_file.alpha"));
+println(len(f) > 0);

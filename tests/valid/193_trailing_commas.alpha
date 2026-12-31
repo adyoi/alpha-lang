@@ -1,0 +1,13 @@
+var a = [1, 2, 3,];
+println(a);
+
+int add(int a, int b,) { return a + b; }
+println(add(10, 20,));
+
+var [x, y,] = [7, 8,];
+println(x);
+println(y);
+
+[x, y,] = [9, 10,];
+println(x);
+println(y);

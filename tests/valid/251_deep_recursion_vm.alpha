@@ -1,0 +1,10 @@
+int down(int n) {
+    if (n == 0) { return 0; }
+    return 1 + down(n - 1);
+}
+println(down(300));
+int sumdown(int n) {
+    if (n == 0) { return 0; }
+    return n + sumdown(n - 1);
+}
+println(sumdown(200));

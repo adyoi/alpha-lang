@@ -1,0 +1,90 @@
+// Alpha Windows Shell (console app demo)
+// Run:
+//   build\alpha.exe apps\windows_shell.alpha help
+//   build\alpha.exe apps\windows_shell.alpha echo hello world
+//   build\alpha.exe apps\windows_shell.alpha pwd
+//   build\alpha.exe apps\windows_shell.alpha env PATH
+//   build\alpha.exe apps\windows_shell.alpha cat README.md
+//   build\alpha.exe apps\windows_shell.alpha version
+
+void shell_help() {
+    println("AlphaShell (Windows console demo)");
+    println("Commands:");
+    println("  help                 Show this help");
+    println("  version              Show Alpha version");
+    println("  pwd                  Show current directory");
+    println("  echo <text...>       Print text");
+    println("  env [NAME]           Show env var or common env vars");
+    println("  cat <file>           Print file contents");
+    println("  ls                   Show directory listing (TODO binding)");
+    println("  exit                 Exit");
+}
+
+string join_from(array arr, int start, string sep) {
+    if (start >= len(arr)) { return ""; }
+    var out = to_string(arr[start]);
+    for (var i = start + 1; i < len(arr); i = i + 1) {
+        out = out + sep + to_string(arr[i]);
+    }
+    return out;
+}
+
+int cmd_env(array argv) {
+    if (len(argv) >= 2) {
+        var name = argv[1];
+        var v = getenv(name);
+        if (v == nil) { println(name + "="); } else { println(name + "=" + v); }
+        return 0;
+    }
+    var names = ["USERNAME", "USERPROFILE", "ComSpec", "PATH", "OS"];
+    for (n in names) {
+        var v = getenv(n);
+        if (v != nil) {
+            println(n + "=" + v);
+        }
+    }
+    return 0;
+}
+
+int cmd_cat(array argv) {
+    if (len(argv) < 2) {
+        println("cat: missing file path");
+        return 1;
+    }
+    var path = argv[1];
+    if (!file_exists(path)) {
+        println("cat: file not found: " + path);
+        return 1;
+    }
+    print(read_file(path));
+    return 0;
+}
+
+int run_command(array argv) {
+    if (len(argv) < 1) {
+        println("AlphaShell (Windows console demo)");
+        println("Type: alpha apps/windows_shell.alpha help");
+        return 0;
+    }
+
+    var cmd = argv[0];
+    if (cmd == "help") { shell_help(); return 0; }
+    if (cmd == "version") { println("AlphaShell on " + __VERSION__); return 0; }
+    if (cmd == "pwd") { println(cwd()); return 0; }
+    if (cmd == "echo") { println(join_from(argv, 1, " ")); return 0; }
+    if (cmd == "env") { return cmd_env(argv); }
+    if (cmd == "cat") { return cmd_cat(argv); }
+    if (cmd == "ls") {
+        println("ls: directory listing requires runtime OS binding (TODO)");
+        println("cwd: " + cwd());
+        return 0;
+    }
+    if (cmd == "exit") { println("bye"); return 0; }
+
+    println("Unknown command: " + cmd);
+    println("Use 'help' for commands.");
+    return 1;
+}
+
+var rc = run_command(args());
+if (rc != 0) { exit(rc); }

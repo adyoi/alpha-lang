@@ -1,0 +1,7 @@
+_Bool a = true;
+_Bool b = false;
+println(a);
+println(b);
+_Bool f(_Bool x) { return x; }
+println(f(true));
+println(sizeof(_Bool));

@@ -1,0 +1,3 @@
+println(get_env("ALPHA_DEFINITELY_NOT_SET_XYZ") == null);
+println(getenv("ALPHA_DEFINITELY_NOT_SET_XYZ") == get_env("ALPHA_DEFINITELY_NOT_SET_XYZ"));
+println(type(get_env("PATH")) == "string" or get_env("PATH") == null);

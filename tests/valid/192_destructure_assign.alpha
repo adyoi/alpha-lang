@@ -1,0 +1,24 @@
+int a = 1;
+int b = 2;
+[a, b] = [b, a];
+println(a);
+println(b);
+
+var x = 10;
+var y = 20;
+var z = 30;
+[x, y, z] = [z, x, y];
+println(x);
+println(y);
+println(z);
+
+var first = 0;
+array rest = [];
+[first, ...rest] = [5, 6, 7];
+println(first);
+println(rest);
+
+var p = 0;
+var q = 0;
+[p, q] = [100, 200];
+println(p + q);

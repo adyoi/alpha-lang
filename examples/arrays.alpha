@@ -1,0 +1,26 @@
+array nums = [3, 1, 4, 1, 5, 9, 2, 6];
+println("array: " + to_string(nums));
+println("length: " + to_string(len(nums)));
+
+// sum
+int sum = 0;
+for (int i = 0; i < len(nums); i = i + 1) { sum = sum + nums[i]; }
+println("sum: " + to_string(sum));
+
+// find max
+int max = nums[0];
+for (int i = 1; i < len(nums); i = i + 1) {
+    if (nums[i] > max) { max = nums[i]; }
+}
+println("max: " + to_string(max));
+
+// build a new array with push
+array evens = [];
+for (int i = 0; i < len(nums); i = i + 1) {
+    if (nums[i] % 2 == 0) { push(evens, nums[i]); }
+}
+println("evens: " + to_string(evens));
+
+// nested
+array matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+println("matrix[1][1]: " + to_string(matrix[1][1]));

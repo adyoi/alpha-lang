@@ -1,0 +1,9 @@
+enum Color { RED, GREEN, BLUE }
+println(RED); println(GREEN); println(BLUE);
+enum Code { OK = 0, ERR = 5, WARN = 6, FATAL }
+println(OK); println(ERR); println(WARN); println(FATAL);
+enum Neg { A = -1, B, C }
+println(A); println(B); println(C);
+if (GREEN == 1) { println("green is 1"); }
+int x = FATAL + OK; println(x);
+println(type(RED));

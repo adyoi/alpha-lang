@@ -1,0 +1,6 @@
+println(startswith("hello", "he"));
+println(startswith("hello", "no"));
+println(endswith("hello", "lo"));
+println(endswith("hello", "x"));
+println(starts_with("abc", "a"));
+println(ends_with("abc", "c"));

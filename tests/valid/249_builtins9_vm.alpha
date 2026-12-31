@@ -1,0 +1,13 @@
+println(is_empty(nil));
+println(is_empty(""));
+println(is_empty([]));
+println(is_empty("x"));
+println(is_empty([1]));
+println(is_empty(0));
+println(coalesce(nil, nil, 3, 4));
+println(coalesce(nil));
+println(compact([1, nil, 2, nil]));
+println(compact([]));
+assert(true);
+assert(1 == 1, "math works");
+println("asserts ok");

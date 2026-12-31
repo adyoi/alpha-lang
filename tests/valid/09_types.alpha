@@ -1,0 +1,18 @@
+float f = 1;        // int widens to float
+println(f);
+println(to_float(3));
+println(to_int(3.9));
+println(to_int("42"));
+println(to_int(true));
+println(to_float("2.5"));
+println(to_bool(0));
+println(to_bool(1));
+println(to_bool("x"));
+println(to_bool(""));
+println(to_string(7));
+println(type(1));
+println(type(1.0));
+println(type("s"));
+println(type(true));
+println(type([]));
+println(type(println));

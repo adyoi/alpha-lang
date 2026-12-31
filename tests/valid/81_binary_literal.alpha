@@ -1,0 +1,7 @@
+println(0b101);
+println(0B1111);
+println(0b0);
+println(0b1);
+println(0b1010 + 0b0101);
+println(0b101u);
+println(0b11111111);

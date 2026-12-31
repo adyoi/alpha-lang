@@ -1,0 +1,6 @@
+println(+5);
+println(+3.14);
+int x = 5;
+println(+x);
+println(+ -1);
+println(+(2 + 3));

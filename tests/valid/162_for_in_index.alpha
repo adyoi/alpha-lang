@@ -1,0 +1,20 @@
+array a = [10, 20, 30];
+for (i, v in a) {
+    println(to_str(i) + "=" + to_str(v));
+}
+
+for (int idx, string s in ["x", "y"]) {
+    println(to_str(idx) + ":" + s);
+}
+
+int sum = 0;
+for (i, v in [5, 6, 7]) {
+    sum = sum + i + v;
+}
+println(sum);
+
+for (i, v in [1, 2, 3, 4]) {
+    if (i == 2) { continue; }
+    if (v == 4) { break; }
+    println(to_str(i) + ":" + to_str(v));
+}

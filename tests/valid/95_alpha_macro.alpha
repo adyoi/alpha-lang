@@ -1,0 +1,3 @@
+println(__ALPHA__);
+println(__ALPHA__ == 1);
+_static_assert(__ALPHA__ == 1, "alpha");

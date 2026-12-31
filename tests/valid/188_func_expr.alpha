@@ -1,0 +1,19 @@
+var dbl = func(int x) { return x * 2; };
+println(dbl(5));
+
+println(map([1, 2, 3], func(int x) { return x + 10; }));
+println(filter([1, 2, 3, 4, 5], func(int x) { return x % 2 == 1; }));
+
+int apply(func f, int x) { return f(x); }
+println(apply(func(int x) { return x * x; }, 7));
+
+func makeAdder(int n) {
+    // no closures; returns uses only param in this scope via top-level style not possible
+    // so just return a function value example using literal
+    return func(int x) { return x; };
+}
+var id = makeAdder(5);
+println(id(42));
+
+var add = func(int a, int b) { return a + b; };
+println(add(2, 3));

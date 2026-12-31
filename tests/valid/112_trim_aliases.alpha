@@ -1,0 +1,4 @@
+println(ltrim("  hi"));
+println(rtrim("hi  "));
+println(ltrim("  hi  "));
+println(rtrim("  hi  "));

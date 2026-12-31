@@ -1,0 +1,41 @@
+// Query/form helpers (pure Alpha).
+// Pair lists use the same [key, value] shape as from_json objects.
+
+array parse_query(string qs) {
+    var out = [];
+    if (len(qs) == 0) { return out; }
+    string s = qs;
+    if (starts_with(s, "?")) { s = substring(s, 1, len(s) - 1); }
+    var parts = split(s, "&");
+    for (p in parts) {
+        if (len(p) == 0) { continue; }
+        var kv = split_once(p, "=");
+        if (len(kv) == 1) { push(out, [kv[0], ""]); }
+        else { push(out, [kv[0], kv[1]]); }
+    }
+    return out;
+}
+
+string query_get(array pairs, string key, string fallback) {
+    var v = lookup(pairs, key);
+    if (v == nil) { return fallback; }
+    return v;
+}
+
+void query_set(array pairs, string key, string value) {
+    for (var i = 0; i < len(pairs); i = i + 1) {
+        var p = pairs[i];
+        if (p[0] == key) { p[1] = value; return; }
+    }
+    push(pairs, [key, value]);
+}
+
+// Percent-encoding is a TODO(binding); values are joined raw.
+string form_encode(array pairs) {
+    var out = "";
+    for (p in pairs) {
+        if (len(out) > 0) { out = out + "&"; }
+        out = out + p[0] + "=" + p[1];
+    }
+    return out;
+}

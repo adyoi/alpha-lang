@@ -1,0 +1,4 @@
+println(avg([1, 2, 3]));
+println(avg([2, 4]));
+println(average([10, 20]));
+println(avg([-1, 1]));

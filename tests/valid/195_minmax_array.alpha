@@ -1,0 +1,6 @@
+println(min([3, 1, 2]));
+println(max([3, 1, 2]));
+println(min(5, 2, 8));
+println(max(5, 2, 8));
+println(min([-5, -2, -8]));
+println(max([1.5, 2.5, 0.5]));

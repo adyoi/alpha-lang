@@ -1,0 +1,18 @@
+// Network socket scaffold (requires runtime bindings)
+// No real sockets in current interpreter.
+
+array tcp_endpoint(string host, int port) {
+    return ["tcp_endpoint", host, port];
+}
+
+array udp_endpoint(string host, int port) {
+    return ["udp_endpoint", host, port];
+}
+
+// TODO(binding): tcp_connect/tcp_listen/tcp_accept/tcp_send/tcp_recv/close
+// TODO(binding): udp_bind/udp_send_to/udp_recv_from
+// TODO(binding): DNS resolve, timeouts, non-blocking IO / event loop
+
+array net_not_implemented(string name) {
+    return [false, "network binding not implemented: " + name];
+}

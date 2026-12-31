@@ -1,0 +1,7 @@
+void foo() {
+    println(__FUNCTION__);
+    println(__PRETTY_FUNCTION__);
+}
+foo();
+int bar() { return len(__FUNCTION__); }
+println(bar());

@@ -1,0 +1,4 @@
+println(stringify(123));
+println(stringify(true));
+println(stringify(null));
+println(stringify([1, 2]));

@@ -1,0 +1,3 @@
+struct P { int x; }
+var p = P{1};
+println(p.z);

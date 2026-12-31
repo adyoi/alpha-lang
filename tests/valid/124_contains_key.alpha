@@ -1,0 +1,4 @@
+array p = [["a", 1], ["b", 2]];
+println(contains_key(p, "a"));
+println(contains_key(p, "z"));
+println(has_key(p, "b"));

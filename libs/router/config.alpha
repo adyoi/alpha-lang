@@ -1,0 +1,26 @@
+// Router application scaffold (requires privileged network bindings)
+
+array route_entry(string dest, int prefix_len, string next_hop, string iface) {
+    return ["route", dest, prefix_len, next_hop, iface];
+}
+
+array firewall_rule(string action, string proto, string src, string dst, int port) {
+    return ["fw_rule", action, proto, src, dst, port];
+}
+
+array nat_rule(string kind, string internal_addr, string external_addr, int port) {
+    return ["nat_rule", kind, internal_addr, external_addr, port];
+}
+
+array router_config_new() {
+    return ["router_config", [], [], []];
+}
+
+array router_add_route(array cfg, array r) { push(cfg[1], r); return cfg; }
+array router_add_firewall(array cfg, array r) { push(cfg[2], r); return cfg; }
+array router_add_nat(array cfg, array r) { push(cfg[3], r); return cfg; }
+
+// TODO(binding): apply config to OS/router dataplane (Linux/netlink, nftables/iptables, BSD, vendor APIs)
+array router_apply(array _cfg) {
+    return [false, "TODO(binding): privileged router control plane"];
+}

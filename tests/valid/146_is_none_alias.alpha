@@ -1,0 +1,5 @@
+println(is_none(null));
+println(is_none(nil));
+println(is_none(0));
+println(is_none(""));
+println(is_null(null));

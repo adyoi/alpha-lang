@@ -1,0 +1,37 @@
+// Logging scaffold (pure Alpha): levelled messages.
+// Levels: 0 debug, 1 info, 2 warn, 3 error (lower = more output).
+// debug/info go to stdout; warn/error go to stderr.
+
+int log_level = 1;
+
+void log_set_level(int level) {
+    if (level < 0) { level = 0; }
+    if (level > 3) { level = 3; }
+    log_level = level;
+}
+
+int log_get_level() {
+    return log_level;
+}
+
+void log_debug(string msg) {
+    if (log_level <= 0) { println("[debug] " + msg); }
+}
+
+void log_info(string msg) {
+    if (log_level <= 1) { println("[info] " + msg); }
+}
+
+void log_warn(string msg) {
+    if (log_level <= 2) { eprintln("[warn] " + msg); }
+}
+
+void log_error(string msg) {
+    eprintln("[error] " + msg);
+}
+
+void log_kv(string key, string value) {
+    log_info(key + "=" + value);
+}
+
+// TODO(binding): file sinks, timestamps, structured fields.

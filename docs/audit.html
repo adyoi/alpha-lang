@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit · Alpha 0.1.249</title>
+<meta name="description" content="Audit · Alpha language docs (v0.1.249)">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>%CE%B1</text></svg>">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.249</span></a>
+  <span class="spacer"></span>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Documentation">
+    <div class="search">
+      <label class="sr-only" for="search-box">Search the docs</label>
+      <input id="search-box" type="search" placeholder="Search docs" autocomplete="off">
+      <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
+    </div>
+    <ul class="nav-list">
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-home">Home</p>
+        <ul class="nav-items" aria-labelledby="navgroup-home">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-start">Start</p>
+        <ul class="nav-items" aria-labelledby="navgroup-start">
+          <li><a class="nav-link" href="getting-started.html">Getting Started</a></li>
+          <li><a class="nav-link" href="cli.html">CLI Reference</a></li>
+          <li><a class="nav-link" href="samples.html">Samples</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-language">Language</p>
+        <ul class="nav-items" aria-labelledby="navgroup-language">
+          <li><a class="nav-link" href="language.html">Language Reference</a></li>
+          <li><a class="nav-link" href="builtins.html">Builtins</a></li>
+          <li><a class="nav-link" href="libraries.html">Libraries</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-project">Project</p>
+        <ul class="nav-items" aria-labelledby="navgroup-project">
+          <li><a class="nav-link" href="roadmap.html">Roadmap</a></li>
+          <li><a class="nav-link" href="testing.html">Testing</a></li>
+          <li><a class="nav-link" href="audit.html" aria-current="page">Audit</a></li>
+          <li><a class="nav-link" href="assumptions.html">Assumptions</a></li>
+          <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <section class="toc" aria-labelledby="tochead">
+      <p class="nav-head" id="tochead">On this page</p>
+      <ul>
+        <li><a class="lv2" href="#1-summary">1. Summary</a></li>
+        <li><a class="lv2" href="#2-architecture-pipeline">2. Architecture & Pipeline</a></li>
+        <li><a class="lv2" href="#3-inventory-verification">3. Inventory & Verification</a></li>
+        <li><a class="lv3" href="#31-execution-verification-done-during-the-audit">3.1 Execution verification (done during the audit)</a></li>
+        <li><a class="lv3" href="#32-file-inventory">3.2 File inventory</a></li>
+        <li><a class="lv2" href="#4-findings">4. Findings</a></li>
+        <li><a class="lv3" href="#a-broken-stale-fix-first">A. Broken / stale (fix first)</a></li>
+        <li><a class="lv3" href="#b-code-semantic-debt-src">B. Code & semantic debt (src)</a></li>
+        <li><a class="lv3" href="#c-what-is-already-good-leave-alone">C. What is already good (leave alone)</a></li>
+        <li><a class="lv2" href="#5-recommendations-priority-order">5. Recommendations (priority order)</a></li>
+        <li><a class="lv2" href="#6-key-numbers">6. Key numbers</a></li>
+        <li><a class="lv2" href="#7-remediation-log-v01246-2026-12-31">7. Remediation log (v0.1.246, 2026-12-31)</a></li>
+        <li><a class="lv2" href="#8-increment-v01247-closures-full-parity">8. Increment v0.1.247 (closures + full parity)</a></li>
+        <li><a class="lv2" href="#9-increment-v01248-structs-documentation-site">9. Increment v0.1.248 (structs + documentation site)</a></li>
+        <li><a class="lv2" href="#10-increment-v01249-professionalization-docs-restructure">10. Increment v0.1.249 (professionalization + docs restructure)</a></li>
+      </ul>
+    </section>
+
+  </nav>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <main class="content" id="main">
+    <article class="doc">
+<h1 id="full-audit-alpha-language-v01245">Full audit, Alpha-Language (v0.1.245)</h1>
+<p>Audit date: 2026-12-31. Scope: <strong>every file</strong> (docs, build, src, tests, examples, libs, apps, benchmarks). Findings verified by execution, not just reading.</p>
+<hr>
+<h2 id="1-summary">1. Summary</h2>
+<p>Alpha is a small C-like language with a tree-walking interpreter in <strong>C11</strong> (~9,700 lines), plus three alternate execution paths: a bytecode VM (<code>--vm</code>), an AOT C emitter (<code>--aot-c</code>), and a JIT scaffold (<code>--jit</code>, inert). Active version <strong>0.1.245</strong> (246 releases in CHANGELOG, all on 2026-12-09). The project was <strong>not a git repo</strong> (<code>.gitignore</code> present but aspirational).</p>
+<p>Overall health: <strong>healthy</strong>. The CMake build and the full gcc command in the README succeed; <strong>272/272 tests pass</strong>; 8/8 examples run; every CLI path (interpreter, VM, AOT+gcc, disasm, verify, check, <code>-e</code>, REPL, jit) smoke-tests OK. The problems found are <em>stale artifacts</em> (build scripts, 2 old Alpha files, document mojibake) and code <em>debt</em> (monolith switch, VM/interp semantic duplication), not functional bugs in the main paths.</p>
+<hr>
+<h2 id="2-architecture-pipeline">2. Architecture &amp; Pipeline</h2>
+<pre class="code"><code>source.alpha
+  → lexer.c   (tokenizer, 807 lines; ~70 C-style alias keywords, ${} interpolation,
+              raw strings, char literals, hex/bin/oct, digit separators, __COUNTER__ etc.)
+  → parser.c  (recursive descent, 1,249 lines; setjmp errors; precedence table;
+              backtracking for for-in &amp; destructuring; global typedef registry)
+  → ast.h     (tagged-union AST; Expr/Stmt/Program; TYPE_INFER/TYPE_ANY)
+  ├── interp.c (4,324 lines), tree-walking: Env linked-list, 182 builtins
+  │     (238 names), arena allocator, try/catch via jmp stack, import loader,
+  │     hoisting, main() auto-call → exit code
+  ├── compiler_bc.c (806) → bytecode.c (191; chunk + const pool + disasm)
+  │     → ir.c (650; 8-pass chunk-backed optimizer, length-preserving NOP)
+  │     → vm.c (1,552; stack VM, 47 opcodes, 83 native builtins, quickening)
+  │     → aot.c (147; emits C containing bytecode + a mini-VM loop, NOT native codegen)
+  │     → jit.c (3 lines; stub, jit_available()=0 → --jit ≡ --vm)
+  └── main.c (242; CLI: 10 modes, whole-program VM→interp fallback)
+</code></pre>
+<p>Value model: tagged struct (<code>value.h</code>); strings = arena-immutable <code>char*</code>; arrays = reference-shared; <strong>no map/dict</strong> (objects = arrays of <code>[key,value]</code> pairs); <strong>no closures</strong> (functions see globals + parameters); memory = bump arena, freed once at exit (leak-by-design).</p>
+<hr>
+<h2 id="3-inventory-verification">3. Inventory &amp; Verification</h2>
+<h3 id="31-execution-verification-done-during-the-audit">3.1 Execution verification (done during the audit)</h3>
+<table>
+<thead>
+<tr><th>Check</th><th>Result</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>build/alpha.exe</code> vs latest src</td><td>up to date (exe 23:01 &gt; src 23:00), <code>Alpha 0.1.245</code></td></tr>
+<tr><td>Full README gcc command (11 files + <code>-lm -luser32 -lshell32</code>)</td><td><strong>exit 0</strong></td></tr>
+<tr><td><code>build.bat</code> / <code>build.sh</code> / <code>Makefile</code> (5 files only)</td><td><strong>link FAIL</strong> (undefined refs: <code>bc_compile_program</code>, <code>ir_*</code>, <code>vm_run_chunk</code>, <code>jit_available</code>, <code>chunk_free</code>, …)</td></tr>
+<tr><td>Test suite (<code>run_tests.ps1</code>)</td><td><strong>272/272 pass</strong> (251 valid + 21 invalid; 39 <code>*_vm</code> tests <code>--verify</code>-checked first)</td></tr>
+<tr><td>8 example <code>.alpha</code> files</td><td>all exit 0, correct output</td></tr>
+<tr><td><code>--aot-c</code> + gcc → run</td><td>correct (factorial 0..10)</td></tr>
+<tr><td><code>--vm</code>, <code>--jit</code>, <code>--disasm</code>, <code>--verify</code>, <code>--check</code>, <code>-e</code>, <code>--repl</code></td><td>all OK (REPL has history/clear)</td></tr>
+<tr><td>Benchmark (median 3 runs, this machine)</td><td>fib: interp 160 ms / vm 71 / aot 54; loop_sum: 293/135/221; strings: 160/135/160; startup 79 ms</td></tr>
+</tbody>
+</table>
+<p>Benchmark note: the VM is consistently ~2× faster than the interpreter. "AOT" only wins on fib, because AOT output is actually <strong>bytecode plus a mini-VM switch in C</strong> (not real native code), so loop_sum/strings can be slower than the VM.</p>
+<h3 id="32-file-inventory">3.2 File inventory</h3>
+<ul>
+<li><strong>src/</strong>, 11 <code>.c</code> (9,044 lines) + 12 <code>.h</code> (672 lines). Largest: <code>interp.c</code> 4,324; <code>vm.c</code> 1,552; <code>parser.c</code> 1,249; <code>compiler_bc.c</code> 806; <code>lexer.c</code> 807; <code>ir.c</code> 650; <code>aot.c</code> 147; <code>jit.c</code> 3.</li>
+<li><strong>tests/</strong>, 251 valid + 21 invalid golden pairs, 39 of them VM tests, <code>.ps1</code> + <code>.sh</code> runners, the <code>io.txt</code> fixture, <code>modules/</code> (import &amp; cycle).</li>
+<li><strong>examples/</strong> 9 files; <strong>libs/</strong> 10 <code>.alpha</code> + README (API contract scaffolds); <strong>apps/</strong> 1 (<code>windows_shell.alpha</code>); <strong>benchmarks/</strong> 3 + runner + README.</li>
+<li><strong>docs/</strong>, README, LANGUAGE (510 lines), BUILTINS, ASSUMPTIONS, LIBRARIES, COMPILER_VM_ROADMAP, CHANGELOG (4,491 lines, 246 releases).</li>
+<li><strong>build/</strong>, CMake/Ninja artifacts (gitignored).</li></ul>
+<p>Documentation accuracy: <strong>BUILTINS.md verified exact</strong> (182 distinct builtins / 238 names including aliases, matching the <code>BUILTINS[]</code> table in <code>interp.c</code>).</p>
+<hr>
+<h2 id="4-findings">4. Findings</h2>
+<h3 id="a-broken-stale-fix-first">A. Broken / stale (fix first)</h3>
+<ol>
+<li>**<code>build.bat</code>, <code>build.sh</code>, <code>Makefile</code> broken.** All three compile only 5 of the 11 sources (<code>main, lexer, parser, interp, arena</code>) → the link fails because <code>main.c</code> references VM/IR/AOT/JIT symbols. The README documents the correct full gcc command; only CMake and the README work. (Verified: 8 undefined-symbol link errors.)</li>
+<li>**<code>apps/windows_shell.alpha</code> does not parse.** Added in v0.1.175, the app assumes syntax that does not exist: untyped parameters (<code>func join_from(arr, start, sep)</code> → parse error line 23), <code>__VERSION__</code> (not in the lexer), and <code>cwd()</code> (not a builtin; only the internal helper <code>get_cwd_arena</code>). No test runs it → a bug latent since birth.</li>
+<li>**<code>libs/os/process.alpha</code> potentially broken**: <code>os_cwd()</code> calls <code>cwd()</code> which is not a builtin → runtime error when called. Not covered by tests (only <code>libs/os/fs.alpha</code> is, via <code>232_os_fs_lib</code>).</li>
+<li><strong>CHANGELOG.md mojibake</strong>: 219 of 4,491 lines (old entries, from line 260) have UTF-8→CP1252 double-encoding (<code>â€"</code>, <code>Â£?</code> and similar; 2,791 lines are fine). New entries (0.1.239+) are clean. <strong>ASSUMPTIONS.md line 102</strong> too (<code>â€"</code>).</li>
+<li><strong>LANGUAGE.md stale header</strong>: says "v0.1.204 prototype" while the project is v0.1.245 (the builtin table is mostly current).</li>
+<li><strong>ASSUMPTIONS.md stale</strong>: claims "there is no REPL" (line 144), but <code>--repl</code> exists and works (interp.c:4247).</li>
+<li><strong>Test numbering collides</strong>: <code>219/220/221</code> each used twice (e.g. <code>219_ir_optimizer_vm</code> and <code>219_strings_vm</code>); invalid jumps 17 → 48. Cosmetic, but confusing.</li></ol>
+<h3 id="b-code-semantic-debt-src">B. Code &amp; semantic debt (src)</h3>
+<ol>
+<li><strong>Monolith switch</strong>: <code>call_builtin</code> (interp.c:806–2840, ~2,035 lines, 47% of the file) and <code>vm_builtin</code> (vm.c:181–1303, 1,124 lines, 73% of the file). A function-pointer table would cut this drastically.</li>
+<li><strong>interp ↔ VM semantic duplication</strong> (divergence risk): the VM has no try/catch/throw (any program using them falls back whole-program); the VM **drops <code>main()</code>'s exit code**; the VM does not coerce typed for-in variables; user functions named <code>print</code>/<code>println</code> are shadowed by opcodes; VM <code>GET_GLOBAL</code> before <code>DEFINE_GLOBAL</code> errors while the interpreter is eager.</li>
+<li>**<code>rand()</code>/<code>shuffle()</code>/<code>pick()</code> not seeded by default**, deterministic per process unless <code>srand()</code> is called. (BUILTINS.md only says "C PRNG".)</li>
+<li><strong>Self-referential array</strong> (<code>a[0] = a</code> via <code>set_index</code>) → infinite recursion in <code>value_equals</code>, <code>json_to_sb</code>, <code>value_to_sb</code>.</li>
+<li><strong>Performance</strong>: <code>sort</code>/<code>sort_by</code> are insertion sort O(n²); Env lookup is a linear strcmp per binding (238 builtin names piled at the head of globals → a miss scans all of them); <code>from_base</code> has a dead assignment (interp.c:1089).</li>
+<li><strong>Memory</strong>: the arena is never reset (the REPL grows monotonically); StrBuf doubling leaves orphan buffers; <strong>the VM mallocs per-op with no GC</strong> (unlike the arena interpreter), leaking until process exit; a VM stack-overflow calls <code>exit(1)</code> directly, bypassing the fallback design.</li>
+<li><strong>Silent static compiler limits</strong>: 64 funcs, 256 locals, 64 loops, 256 break/continue per loop, 64 switch cases × 16 labels, 256 globals, u16 jump offsets <strong>clamped</strong> (a long loop → wrong jump, not an error); AOT: <code>code[] = {}</code> empty array (GNU extension), dead <code>G.def</code>, a float index on a string GET_INDEX silently reads index 0, CLI args lost.</li>
+<li>**<code>main()</code> called twice** when the program also calls it explicitly (auto-call interp.c:4160 without a guard).</li>
+<li><strong>REPL always exits 0</strong> (<code>repl_exec</code>'s error return ignored, interp.c:4302).</li>
+<li>**<code>--jit</code> dead path**: <code>jit_available()</code> hard-0; the "JIT unavailable" branch in main.c is empty → <code>--jit</code> ≡ <code>--vm</code> with no warning. <em>(Fixed v0.1.246: now prints a fallback notice.)</em></li>
+<li>**<code>--disasm</code> vs <code>--verify</code>**: verify failure = warning + exit 0, while <code>--verify</code> failure = exit 2. (Correction: <code>--disasm</code> actually disassembles the <strong>optimized</strong> chunk; <code>ir_optimize</code> rewrites the shared Chunk in place.) **<code>--aot-c</code>**: an <code>fopen</code> failure → exit 2 with no message. <em>(Fixed v0.1.246: the message is now printed.)</em></li>
+<li>**<code>token_kind_name</code> (lexer.c:714)** incomplete, ~11 kinds fall through to <code>"?"</code> (<code>AMP_ASSIGN</code>, <code>PIPE_GT</code>, <code>DOTDOT</code>, <code>ELLIPSIS</code>, etc.) → unhelpful "(found ?)" error messages.</li>
+<li>**<code>sizeof</code>/<code>_Alignof</code> report the C host type**, not the Alpha type (<code>sizeof(string)</code> = <code>sizeof(char*)</code> = 8).</li>
+<li>**Shallow <code>const</code>**: elements of a const array are still mutable via <code>set_index</code> (documented as "shallow", but untested).</li>
+<li>**Static global <code>typedef</code> registry** (parser.c:116–118) never reset between <code>parse_program</code> calls (leaks across REPL/import sessions; names of 64+ characters silently truncated; cap 256).</li>
+<li>**<code>??=</code>** desugars to <code>a ?? (a = b)</code> → the target is evaluated twice (inconsistent with the "target evaluated once" principle of <code>++</code>/compound assign).</li>
+<li><strong>Duplicated patterns in interp.c</strong>: spread expansion ×3, TYPE_INFER switch ×2, hoisting pre-pass ×3, the "alloc array + copy" idiom ~30×.</li>
+<li>No TODO/FIXME in src (grep-verified); hidden debt lives in roadmap comments, not code markers.</li></ol>
+<h3 id="c-what-is-already-good-leave-alone">C. What is already good (leave alone)</h3>
+<ul>
+<li>Substantial golden tests (272) plus a stack-balance verifier for VM tests; equivalent PS1 and sh runners.</li>
+<li>Clean, well-commented lexer/parser/arena, with <code>file:line:col</code> errors.</li>
+<li>The simple, robust whole-program VM→interpreter fallback design.</li>
+<li>The length-preserving (NOP padding) IR optimizer plus <code>ir_verify</code>: a good idea, tidily implemented.</li>
+<li>Extraordinary CHANGELOG discipline (246 releases, all backward-compatible, recording the test count per release).</li>
+<li>BUILTINS.md and LANGUAGE.md accurate against the code (except the version header).</li></ul>
+<hr>
+<h2 id="5-recommendations-priority-order">5. Recommendations (priority order)</h2>
+<p><strong>P1, fix what is broken:</strong></p>
+<ol>
+<li><code>build.bat</code>/<code>build.sh</code>/<code>Makefile</code>: add the 6 missing sources (<code>bytecode.c vm.c compiler_bc.c ir.c aot.c jit.c</code> plus <code>-luser32 -lshell32</code> on Windows), matching README/CMake; or drop all three and point at CMake.</li>
+<li><code>apps/windows_shell.alpha</code>: type the parameters, replace <code>__VERSION__</code> and <code>cwd()</code> (or add a <code>cwd()</code> builtin and a <code>__VERSION__</code> macro), then smoke-run. <code>libs/os/process.alpha</code>: same for <code>os_cwd()</code>. Add tests so it does not go stale again.</li></ol>
+<p><strong>P2, docs:</strong></p>
+<ol>
+<li>Repair the CHANGELOG mojibake (re-encode 219 old lines) and ASSUMPTIONS.md:102.</li>
+<li>Update the LANGUAGE.md header to v0.1.245; remove the "no REPL" claim in ASSUMPTIONS.md; note that "AOT" means bytecode-in-C, not native codegen.</li></ol>
+<p><strong>P3, code (optional, low regression risk once the 272 tests are the net):</strong></p>
+<ol>
+<li>Seed <code>rand</code> with <code>time(NULL)</code> at startup unless <code>srand</code> is called.</li>
+<li>Split <code>call_builtin</code>/<code>vm_builtin</code> into a dispatch table.</li>
+<li>Align VM and interp semantics: <code>main()</code> exit code, VM try/catch, <code>print</code>/<code>println</code> shadowing.</li>
+<li>Clean up test numbering (219/220/221 duplicates); <code>git init</code> plus a first commit (<code>.gitignore</code> is ready).</li></ol>
+<hr>
+<h2 id="6-key-numbers">6. Key numbers</h2>
+<table>
+<thead>
+<tr><th>Metric</th><th>Value</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td>Version</td><td>0.1.246 (247 releases; audit snapshot v0.1.245)</td></tr>
+<tr><td>C lines (src)</td><td>~9,900 (11 .c + 13 .h)</td></tr>
+<tr><td>Tests</td><td>279/279 pass (258 valid incl. 41 VM, 21 invalid)</td></tr>
+<tr><td>Builtins</td><td>184 distinct / 240 names (interpreter) / 83 (VM)</td></tr>
+<tr><td>VM opcodes</td><td>53 (47 + 6 try/catch/exit in v0.1.246)</td></tr>
+<tr><td>Examples / libs / apps</td><td>9 / 16 .alpha / 1</td></tr>
+<tr><td>Benchmark (this machine)</td><td>VM ~2× interp; AOT wins only on fib (not native)</td></tr>
+</tbody>
+</table>
+<hr>
+<h2 id="7-remediation-log-v01246-2026-12-31">7. Remediation log (v0.1.246, 2026-12-31)</h2>
+<p>All P1/P2 findings fixed, plus the safe P3 items, in release v0.1.246:</p>
+<ul>
+<li><strong>Build</strong>: <code>build.bat</code> / <code>build.sh</code> / <code>Makefile</code> now compile 11 sources (verified: the full README gcc command exits 0; CMake unchanged).</li>
+<li>**<code>apps/windows_shell.alpha</code>**: typed parameters, command-index off-by-one fixed, <code>exit(rc)</code>, <code>cwd()</code>/<code>__VERSION__</code>; covered by test 254.</li>
+<li>**<code>libs/os/process.alpha</code>**: <code>os_getenv</code> nil-safe; <code>os_cwd()</code> via the new <code>cwd()</code> builtin; covered by test 253.</li>
+<li><strong>New builtins</strong>: <code>cwd()</code>, <code>now()</code>; the <code>__VERSION__</code> macro; <code>src/version.h</code> as the single source of version (used by <code>--version</code>, the lexer, CMake).</li>
+<li><strong>VM parity (roadmap Phase 2 COMPLETE)</strong>: <code>try</code>/<code>catch</code>/<code>finally</code> in the VM and AOT (<code>PUSH_HANDLER</code>/<code>THROW</code>/<code>POP_HANDLER</code>/<code>POP_HANDLERS</code>/<code>FIN_DONE</code>/ <code>EXIT_MAIN</code>); runtime-error and <code>throw</code> dispatch to handlers; pending-return resumed at <code>FIN_DONE</code>; handler delta for <code>break</code>/<code>continue</code>; <code>main()</code> exit code in the VM; <code>print</code>/<code>println</code> no longer shadow user functions. Tests 255/256 plus an AOT smoke (gcc) identical to the interpreter.</li>
+<li>**<code>rand()</code>/<code>rand_int()</code>/<code>shuffle()</code>/<code>pick()</code>**: seeded from the clock on first use unless <code>srand()</code> is called.</li>
+<li><strong>Misc</strong>: <code>token_kind_name</code> completed (11 kinds); the <code>from_base</code> dead assignment removed; <code>--jit</code> reports the fallback; <code>--aot-c</code> reports the failed write path; usage documents <code>-h</code>/<code>-v</code>/<code>--eval</code>.</li>
+<li><strong>Docs</strong>: CHANGELOG mojibake (219 lines) and ASSUMPTIONS repaired; LANGUAGE.md header/keyword/macro/<code>cwd</code>/<code>now</code> synced; BUILTINS.md 184/240; ROADMAP Phase 2/4 updated; LIBRARIES.md and libs/README structure/status updated; the ASSUMPTIONS "no REPL" claim corrected.</li>
+<li><strong>Tests</strong>: numbering collisions 219/220/221 → 260/261/262; suite = <strong>279</strong> (258 valid incl. 41 VM, 21 invalid), all pass.</li></ul>
+<p><strong>Next increment</strong> (not done in v0.1.246): IR CFG-backed plus superinstruction (Phase 3), AOT native linking / ABI shim (Phase 4), JIT (Phase 5), closures/structs in the core language, try/catch parity for <code>vm_builtin</code> (builtin errors still fall back, not dispatch).</p>
+<hr>
+<h2 id="8-increment-v01247-closures-full-parity">8. Increment v0.1.247 (closures + full parity)</h2>
+<ul>
+<li><strong>Closures</strong>: <code>Func.captured</code> (<code>value.h</code>); anonymous and nested named functions capture their defining env; <code>call_func</code> runs in a child of the captured env; hoisted top-level functions stay globals-only. Test <strong>263</strong> (factory closures, captured mutable state, per-iteration capture, recursion, nested named functions, captured <code>filter</code>).</li>
+<li><strong>VM builtin-error parity</strong>: ~178 <code>fprintf</code>+<code>return -1</code> sites → <code>VM_BUILTIN_FAIL</code> (dispatchable); <code>BC_OP_BUILTIN</code> dispatches to the handler. Test <strong>264</strong> (VM output equals interpreter output, identical messages).</li>
+<li><strong>VM/AOT message and negative-index parity</strong>: index/remove/swap/len/ index-assign messages aligned with the interpreter; <code>GET_INDEX</code>/<code>SET_INDEX</code> in VM and AOT now wrap negative indices (test <strong>265</strong>); AOT <code>ATHROW</code> variadic plus builtin-error dispatch (limitation: errors in the median/var/split/sort helpers still terminate the program).</li>
+<li>Version <strong>0.1.247</strong>; suite <strong>282</strong> tests (261 valid incl. 43 VM, 21 invalid).</li></ul>
+<p><strong>Next increment</strong> (post-247): IR CFG-backed plus superinstruction (Phase 3), AOT native linking / ABI shim (Phase 4), JIT (Phase 5), structs/user types, helper-error dispatch in AOT.</p>
+<hr>
+<h2 id="9-increment-v01248-structs-documentation-site">9. Increment v0.1.248 (structs + documentation site)</h2>
+<ul>
+<li><strong>Structs and methods</strong> (the largest gap vs Go/Rust): <code>struct Name { ... }</code> with positional/keyed literals, zero-init, field read/write/compound/incdec, nesting, structural equality, <code>Point{x: 1}</code> rendering, JSON, clone, and struct params/returns. <strong>Methods</strong>: Go-style receivers desugar at parse time into a first-param function named <code>"Type.method"</code>; calling <code>p.m()</code> prepends the receiver; methods work as values; a func-typed field wins. Reference- shared like arrays; <code>TYPE_STRUCT</code> loose (documented). VM/AOT fall back for literal/field/method (enum <code>Name.MEMBER</code> still compiles via a joined GET_GLOBAL). Test <strong>266</strong> plus invalid <strong>52</strong> plus <code>examples/structs.alpha</code>.</li>
+<li>**<code>is_struct()</code> builtin** (185/241); <code>sizeof</code>/<code>_Alignof</code> TYPE_STRUCT.</li>
+<li><strong>Documentation site</strong> (<code>docs/</code>): a GitBook-style generator (<code>docs/build_docs.ps1</code>, zero-dep PowerShell) → <code>docs/site/</code>, with sidebar, anchors, search, and a <strong>dark/light</strong> theme (persist + prefers-color-scheme).</li>
+<li>Version <strong>0.1.248</strong>; suite <strong>284</strong> tests (262 valid incl. 43 VM, 22 invalid).</li></ul>
+<p><strong>Next increment</strong> (post-248): structs in VM/AOT (field opcode), helper-error dispatch in AOT, IR CFG-backed plus superinstruction (Phase 3), AOT native linking (Phase 4), JIT (Phase 5).</p>
+<h2 id="10-increment-v01249-professionalization-docs-restructure">10. Increment v0.1.249 (professionalization + docs restructure)</h2>
+<ul>
+<li><strong>Repo infra</strong>: <code>LICENSE</code> (MIT), <code>CONTRIBUTING.md</code> (golden-suite gate, version+changelog+tag rule, docs regenerate rule), and <code>.github/workflows/ci.yml</code> (Ubuntu + Windows build/test matrix).</li>
+<li>**<code>src/interp.c</code> dedup**: <code>array_new()</code>/<code>array_push()</code> replace the alloc/grow/push triplet inlined across the builtins; <code>hoist_declares()</code>, <code>infer_decl_type()</code>, and <code>args_push()</code>/<code>args_push_spread()</code> replace repeated hoist / type-inference / arg-build blocks. Build 0 error 0 warning.</li>
+<li><strong>Docs restructure</strong>: the generator emits to the <code>docs/</code> root (GitHub Pages serves <code>docs/</code> directly); semantic HTML (landmarks, grouped <code>&lt;ul&gt;</code> nav with <code>aria-current</code>, skip link, <code>aria-live</code> search, focus-visible, 44px targets, reduced-motion); AA-verified contrast; the home page restructured (2 primary cards plus flat lists, the redundant site map dropped). <code>docs/site/</code> removed.</li>
+<li><strong>Positioning</strong>: <code>COMPILER_VM_ROADMAP.md</code> and <code>ASSUMPTIONS.md</code> gain an Alpha-vs-Go/Rust/Blood comparison and the "one step ahead" direction. <strong>Typed effects locked as v0.1.250.</strong></li>
+<li><strong>Fix</strong>: <code>array_push</code> self-recursion from the dedup sweep (the grow-and-push body restored).</li>
+<li>Version <strong>0.1.249</strong>; suite <strong>284</strong> tests (262 valid incl. 43 VM, 22 invalid).</li></ul>
+
+    </article>
+    <nav class="prevnext" aria-label="Page pagination">
+      <a href="testing.html" rel="prev"><span class="pn-label">Previous</span>Testing</a>
+      <a class="next" href="assumptions.html" rel="next"><span class="pn-label">Next</span>Assumptions</a>
+    </nav>
+
+    <footer class="pagefoot">
+      <p>Generated from <code>AUDIT.md</code></p>
+      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.249</p>
+    </footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

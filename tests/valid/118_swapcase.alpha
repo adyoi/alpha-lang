@@ -1,0 +1,4 @@
+println(swapcase("AbC"));
+println(swapcase("hello WORLD"));
+println(swapcase("123"));
+println(swapcase(""));

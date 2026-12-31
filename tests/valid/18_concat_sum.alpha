@@ -1,0 +1,11 @@
+println(concat([1, 2], [3, 4]));
+println(concat([], [1]));
+println(concat([1], []));
+println(concat([], []));
+println(len(concat([1, 2], [3])));
+array left = [1]; array right = [2]; println(concat(left, right));
+println(left);   // originals unchanged
+println(sum([1, 2, 3, 4]));
+println(sum([1.5, 2, 3]));
+println(sum([]));
+println(sum([-1, 1, -2, 2]));

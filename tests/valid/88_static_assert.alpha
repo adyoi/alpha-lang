@@ -1,0 +1,4 @@
+_Static_assert(true, "ok");
+static_assert(1 == 1, "math");
+_Static_assert(sizeof(int) == 8, "int size");
+println("pass");

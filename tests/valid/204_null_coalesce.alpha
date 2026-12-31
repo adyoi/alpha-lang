@@ -1,0 +1,4 @@
+var a = nil ?? 5;
+var b = 2 ?? 9;
+println(a);
+println(b);

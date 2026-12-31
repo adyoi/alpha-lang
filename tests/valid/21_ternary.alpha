@@ -1,0 +1,18 @@
+println(1 > 0 ? "yes" : "no");
+println(5 ? 10 : 20);
+int x = 3;
+println(x == 3 ? "three" : "other");
+println(2 > 3 ? "a" : 2 > 1 ? "b" : "c");   // right-associative + nested
+
+// short-circuit: unchosen branch not evaluated
+bool called = false;
+println(false ? (called = true) : 0);
+println(called);
+println(true ? 1 : (called = true));
+println(called);
+
+int y;
+y = 1 ? 7 : 9;    // assignment has lower precedence
+println(y);
+println(to_string(1 ? 2 : 3));
+println(1 + (2 > 1 ? 10 : 20));

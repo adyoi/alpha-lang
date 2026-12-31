@@ -1,0 +1,10 @@
+println(zip([1, 2, 3], ["a", "b", "c"]));
+println(zip([1, 2], ["a", "b", "c"]));    // min len
+println(zip([1, 2, 3], ["a", "b"]));
+println(zip([], [1, 2]));
+println(enumerate(["x", "y", "z"]));
+println(enumerate([]));
+println(frequencies([1, 2, 1, 3, 1, 2]));
+println(frequencies(["a", "b", "a"]));
+println(frequencies([[1], [1], [2]]));
+println(frequencies([]));

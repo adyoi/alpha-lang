@@ -1,0 +1,25 @@
+AlphaShell (Windows console demo)
+Type: alpha apps/windows_shell.alpha help
+AlphaShell (Windows console demo)
+Commands:
+  help                 Show this help
+  version              Show Alpha version
+  pwd                  Show current directory
+  echo <text...>       Print text
+  env [NAME]           Show env var or common env vars
+  cat <file>           Print file contents
+  ls                   Show directory listing (TODO binding)
+  exit                 Exit
+true
+AlphaShell on 0.1.249
+true
+a b
+true
+line one
+line two
+line three
+
+true
+Unknown command: nope
+Use 'help' for commands.
+true

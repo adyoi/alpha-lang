@@ -1,0 +1,15 @@
+println(0..5);
+println(3..3);
+println(5..3);
+println(1+1..3+1);
+
+for (i in 0..4) { println(i); }
+
+var r = 2..6;
+println(len(r));
+println(r[0]);
+println(r[3]);
+
+int sum = 0;
+for (n in 1..6) { sum = sum + n; }
+println(sum);

@@ -1,0 +1,10 @@
+# build artifacts
+build/
+alpha
+alpha.exe
+*.o
+*.obj
+*.exe
+
+# temp
+*.tmp

@@ -1,0 +1,21 @@
+import "../../libs/web/middleware.alpha";
+import "../../libs/web/form.alpha";
+
+var pairs = parse_query("?a=1&b=two&flag");
+println(pairs);
+println(query_get(pairs, "a", "?"));
+println(query_get(pairs, "zz", "fb"));
+query_set(pairs, "a", "9");
+println(query_get(pairs, "a", "?"));
+query_set(pairs, "new", "x");
+println(form_encode(pairs));
+
+var mw = mw_new();
+mw_use(mw, "tag", func(array req) {
+    req[3] = req[3] + " (mw)";
+    return mw_continue(req);
+});
+var req = ["request", "GET", "/x", "body", ""];
+var out = mw_run(mw, req);
+println(out[0]);
+println(out[1][3]);

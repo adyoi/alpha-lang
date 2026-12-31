@@ -1,0 +1,44 @@
+int factorial(int n) {
+    if (n <= 1) { return 1; }
+    return n * factorial(n - 1);
+}
+println(factorial(5));
+
+int fib(int n) {
+    if (n < 2) { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+println(fib(10));
+
+// forward reference: main calls helper defined later is allowed (hoisting)
+int add(int a, int b) { return a + b; }
+println(add(3, 4));
+
+// void function
+void greet(string name) { println("hi " + name); }
+greet("Alpha");
+
+// functions see globals
+int base = 100;
+int add_base(int x) { return x + base; }
+println(add_base(5));
+
+// local shadowing does not leak
+int shadow() {
+    int base = 1;
+    return base;
+}
+println(shadow());
+println(base);
+
+// arrays are passed by reference
+void append_one(array a) { push(a, 1); }
+array arr = [];
+append_one(arr);
+println(len(arr));
+
+// mutual recursion
+int is_even(int n) { if (n == 0) { return 1; } return is_odd(n - 1); }
+int is_odd(int n) { if (n == 0) { return 0; } return is_even(n - 1); }
+println(is_even(10));
+println(is_odd(7));

@@ -1,0 +1,10 @@
+import "../../libs/os/fs.alpha";
+
+var path = getenv("TEMP") + "/alpha_fs_lib_test.txt";
+var w = fs_write_text(path, "hello fs");
+println(w[0]);
+println(fs_exists(path));
+var r = fs_read_text(path);
+println(r[0]);
+println(r[1]);
+println(fs_exists(path + ".nope"));

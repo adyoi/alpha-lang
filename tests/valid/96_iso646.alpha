@@ -1,0 +1,7 @@
+println(true and false);
+println(true or false);
+println(not true);
+println(not false and true);
+bool a = true;
+bool b = false;
+println(a and not b);

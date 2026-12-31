@@ -1,0 +1,5 @@
+println(variance([1, 2, 3, 4, 5])); println(sample_variance([1, 2, 3, 4, 5]));
+println(stdev([1, 2, 3, 4, 5])); println(sample_stdev([1, 2, 3, 4, 5]));
+array a = [1, 2, 3, 4];
+println(percentile(a, 0)); println(percentile(a, 25)); println(percentile(a, 50)); println(percentile(a, 75)); println(percentile(a, 100));
+println(percentile([1, 2, 3], 50)); println(percentile([5], 33));

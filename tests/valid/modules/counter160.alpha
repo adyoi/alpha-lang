@@ -1,0 +1,3 @@
+int IMPORT_COUNTER = 0;
+IMPORT_COUNTER = IMPORT_COUNTER + 1;
+int get_import_counter() { return IMPORT_COUNTER; }

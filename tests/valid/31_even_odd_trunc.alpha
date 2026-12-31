@@ -1,0 +1,2 @@
+println(is_even(4)); println(is_odd(4)); println(is_even(0)); println(is_odd(7)); println(is_even(-3));
+println(trunc(2.9)); println(trunc(-2.9)); println(trunc(3.0)); println(trunc(0.5));

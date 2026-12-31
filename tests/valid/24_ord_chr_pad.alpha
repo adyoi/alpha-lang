@@ -1,0 +1,11 @@
+println(ord("A"));
+println(ord("hello"));
+println(ord("\n"));
+println(chr(65));
+println(chr(97));
+println(ord(chr(65)));
+println(pad_left("5", 3, "0"));
+println(pad_right("hi", 5, "-"));
+println(pad_left("hello", 3, "*"));
+println(pad_left("x", 4, "ab"));
+println(pad_right("x", 4, "ab"));

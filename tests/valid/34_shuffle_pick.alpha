@@ -1,0 +1,8 @@
+array a = [1, 2, 3, 4, 5];
+srand(5); array sh = shuffle(a); println(sort(sh)); println(a); println(len(sh));
+srand(5); array s1 = shuffle(a); srand(5); array s2 = shuffle(a); println(s1 == s2);
+bool ok = true; srand(1);
+for (int i = 0; i < 20; i = i + 1) { int v = pick(a); if (v < 1 || v > 5) { ok = false; } }
+println(ok);
+println(pick([99]));
+println(sort(shuffle([3,1,2,5,4])));

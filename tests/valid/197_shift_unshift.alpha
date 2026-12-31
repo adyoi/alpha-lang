@@ -1,0 +1,13 @@
+var a = [1, 2, 3];
+println(shift(a));
+println(a);
+
+unshift(a, 9, 8);
+println(a);
+
+var b = [];
+unshift(b, 1);
+push(b, 2);
+println(b);
+println(shift(b));
+println(b);

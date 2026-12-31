@@ -1,0 +1,6 @@
+// Command-line arguments after the file are exposed via args().
+array a = args();
+println("got " + to_string(len(a)) + " arg(s)");
+for (int i = 0; i < len(a); i = i + 1) {
+    println(to_string(i) + ": " + a[i]);
+}

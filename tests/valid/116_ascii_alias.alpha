@@ -1,0 +1,4 @@
+println(ascii("A"));
+println(ascii("a"));
+println(chr(65));
+println(ascii("0"));

@@ -1,0 +1,5 @@
+println(strlen("hello"));
+println(strlen(""));
+println(strlen("ab"));
+println(len("ok"));
+println(size([1, 2]));

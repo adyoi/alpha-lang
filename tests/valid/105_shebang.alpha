@@ -1,0 +1,3 @@
+#!/usr/bin/env alpha
+println(42);
+println("ok");

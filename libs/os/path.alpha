@@ -1,0 +1,75 @@
+// Path helpers (pure Alpha string work; no bindings required).
+// '/' is the canonical separator; Windows '\' is accepted as input and
+// normalized. Drive letters ("C:") count as absolute.
+
+bool path_is_absolute(string p) {
+    if (len(p) == 0) { return false; }
+    var c = p[0];
+    if (c == "/" || c == "\\") { return true; }
+    return len(p) >= 2 && p[1] == ":" && is_alpha(c);
+}
+
+int path_last_sep(string p) {
+    int i = last_index_of(p, "/");
+    int j = last_index_of(p, "\\");
+    if (j > i) { return j; }
+    return i;
+}
+
+string path_dirname(string p) {
+    int i = path_last_sep(p);
+    if (i < 0) { return "."; }
+    if (i == 0) { return substring(p, 0, 1); }
+    return substring(p, 0, i);
+}
+
+string path_basename(string p) {
+    int i = path_last_sep(p);
+    return substring(p, i + 1, len(p) - i - 1);
+}
+
+string path_ext(string p) {
+    string b = path_basename(p);
+    int i = last_index_of(b, ".");
+    if (i < 0) { return ""; }
+    return substring(b, i, len(b) - i);
+}
+
+string path_stem(string p) {
+    string b = path_basename(p);
+    int i = last_index_of(b, ".");
+    if (i < 0) { return b; }
+    return substring(b, 0, i);
+}
+
+string path_join(string a, string b) {
+    if (len(a) == 0) { return b; }
+    if (len(b) == 0) { return a; }
+    if (path_is_absolute(b)) { return b; }
+    var last = a[len(a) - 1];
+    if (last == "/" || last == "\\") { return a + b; }
+    return a + "/" + b;
+}
+
+string path_normalize(string p) {
+    string t = replace(p, "\\", "/");
+    bool unix_abs = starts_with(t, "/");
+    var parts = split(t, "/");
+    var out = [];
+    for (seg in parts) {
+        if (len(seg) == 0 || seg == ".") { continue; }
+        if (seg == "..") {
+            if (len(out) > 0 && out[len(out) - 1] != "..") {
+                remove(out, len(out) - 1);
+            } else {
+                push(out, "..");
+            }
+            continue;
+        }
+        push(out, seg);
+    }
+    string res = join(out, "/");
+    if (unix_abs && !starts_with(res, "/")) { res = "/" + res; }
+    if (len(res) == 0) { return unix_abs ? "/" : "."; }
+    return res;
+}

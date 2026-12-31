@@ -1,0 +1,1 @@
+println(from_json("[1,2"));

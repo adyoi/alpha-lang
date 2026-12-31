@@ -1,0 +1,3 @@
+echo("hello");
+echo(42);
+echo(true);

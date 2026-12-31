@@ -1,0 +1,7 @@
+array a = [1];
+push(a, NULL);
+println(len(a));
+println(a[1]);
+println(NULL);
+println(a[0] ?? NULL);
+println(a[1] ?? 7);

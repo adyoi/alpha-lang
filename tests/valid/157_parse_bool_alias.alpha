@@ -1,0 +1,6 @@
+println(parse_bool("true"));
+println(parse_bool("false"));
+println(parse_bool(""));
+println(parse_bool(0));
+println(parse_bool(1));
+println(to_bool("true"));

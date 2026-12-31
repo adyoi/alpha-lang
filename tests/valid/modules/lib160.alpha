@@ -1,0 +1,2 @@
+int IMPORT_LIB_X = 7;
+int imported_add(int a, int b) { return a + b; }

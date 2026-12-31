@@ -1,0 +1,5 @@
+extern int x;
+x = 5;
+println(x);
+extern int y = 2;
+println(x + y);

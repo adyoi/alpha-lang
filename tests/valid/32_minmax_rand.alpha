@@ -1,0 +1,7 @@
+println(min(3, 1, 2)); println(max(3, 1, 2)); println(min(5)); println(max(-1, 0, 1, 2));
+println(min(1.5, 2, 0.5)); println(max(1, 2.5, 3));
+println(min(3, 7)); println(max(3, 7));   // 2-arg still works
+// rand / srand determinism
+srand(42); int a = rand_int(0, 100); srand(42); int b = rand_int(0, 100); println(a == b); println(a >= 0 && a < 100);
+srand(7); float x = rand(); srand(7); float y = rand(); println(x == y);
+println(rand() >= 0.0 && rand() < 1.0);

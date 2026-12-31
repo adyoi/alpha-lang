@@ -1,0 +1,37 @@
+int x = 2;
+switch (x) {
+    case 1: println("one"); break;
+    case 2: println("two"); break;
+    case 3: println("three"); break;
+    default: println("other"); break;
+}
+
+// no match -> default
+switch (99) { case 1: println("x"); default: println("def"); }
+
+// C-style fallthrough unless break
+switch (1) {
+    case 1: println("a");
+    case 2: println("b");
+    case 3: println("c"); break;
+    case 4: println("d");
+}
+
+// shared body via consecutive cases
+switch (2) { case 1: case 2: case 3: println("small"); break; default: println("big"); }
+
+// string matching
+string s = "b";
+switch (s) { case "a": println("A"); break; case "b": println("B"); break; default: println("?"); }
+
+// break ends only the switch, not an enclosing loop
+for (int i = 0; i < 3; i = i + 1) { switch (i) { case 1: break; default: println(i); } }
+
+// continue inside switch targets the enclosing loop
+for (int i = 0; i < 5; i = i + 1) { switch (i) { case 2: continue; default: print(i); } }
+println("");
+
+int classify(int n) { switch (n) { case 0: return 100; case 1: return 101; default: return 999; } }
+println(classify(0));
+println(classify(1));
+println(classify(7));

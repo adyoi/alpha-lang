@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libraries · Alpha 0.1.249</title>
+<meta name="description" content="Libraries · Alpha language docs (v0.1.249)">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>%CE%B1</text></svg>">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.249</span></a>
+  <span class="spacer"></span>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Documentation">
+    <div class="search">
+      <label class="sr-only" for="search-box">Search the docs</label>
+      <input id="search-box" type="search" placeholder="Search docs" autocomplete="off">
+      <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
+    </div>
+    <ul class="nav-list">
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-home">Home</p>
+        <ul class="nav-items" aria-labelledby="navgroup-home">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-start">Start</p>
+        <ul class="nav-items" aria-labelledby="navgroup-start">
+          <li><a class="nav-link" href="getting-started.html">Getting Started</a></li>
+          <li><a class="nav-link" href="cli.html">CLI Reference</a></li>
+          <li><a class="nav-link" href="samples.html">Samples</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-language">Language</p>
+        <ul class="nav-items" aria-labelledby="navgroup-language">
+          <li><a class="nav-link" href="language.html">Language Reference</a></li>
+          <li><a class="nav-link" href="builtins.html">Builtins</a></li>
+          <li><a class="nav-link" href="libraries.html" aria-current="page">Libraries</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-project">Project</p>
+        <ul class="nav-items" aria-labelledby="navgroup-project">
+          <li><a class="nav-link" href="roadmap.html">Roadmap</a></li>
+          <li><a class="nav-link" href="testing.html">Testing</a></li>
+          <li><a class="nav-link" href="audit.html">Audit</a></li>
+          <li><a class="nav-link" href="assumptions.html">Assumptions</a></li>
+          <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <section class="toc" aria-labelledby="tochead">
+      <p class="nav-head" id="tochead">On this page</p>
+      <ul>
+        <li><a class="lv2" href="#security-constraints-must-follow">Security constraints (must follow)</a></li>
+        <li><a class="lv2" href="#structure">Structure</a></li>
+        <li><a class="lv2" href="#status">Status</a></li>
+        <li><a class="lv2" href="#suggested-implementation-order">Suggested implementation order</a></li>
+        <li><a class="lv2" href="#notes">Notes</a></li>
+      </ul>
+    </section>
+
+  </nav>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <main class="content" id="main">
+    <article class="doc">
+<h1 id="alpha-libraries-scaffold-roadmap">Alpha Libraries (Scaffold / Roadmap)</h1>
+<p>This folder prepares <strong>library scaffolding</strong> for building applications with Alpha. Current Alpha runtime is a small tree-walk interpreter (no OS/socket/GUI/syscall bindings yet), so most modules here are <strong>API contracts + pure-Alpha helpers</strong> and require future C/runtime bindings.</p>
+<h2 id="security-constraints-must-follow">Security constraints (must follow)</h2>
+<ul>
+<li><strong>No hand-rolled crypto.</strong></li>
+<li><ul>
+<li><strong>FIPS 203 (ML-KEM)</strong></li>
+<li><strong>FIPS 204 (ML-DSA)</strong></li>
+<li><strong>FIPS 205 (SLH-DSA)</strong></li></ul>
+</li>
+<li><code>rand()</code> in Alpha is <strong>not</strong> for security.</li>
+<li>Crypto/TLS should be provided by trusted external bindings (OS/lib), not implemented in Alpha.</li></ul>
+<h2 id="structure">Structure</h2>
+<ul>
+<li><code>libs/common/</code>, shared types/helpers (result, strings, logging)</li>
+<li><code>libs/web/</code>, web app scaffold (http, routing, middleware, form helpers)</li>
+<li><code>libs/desktop/</code>, desktop app scaffold (app/window/event/ui contracts)</li>
+<li><code>libs/network/</code>, network scaffold (tcp/udp/dns/http client contracts)</li>
+<li><code>libs/os/</code>, OS/service scaffold (fs/process/env/time/path)</li>
+<li><code>libs/router/</code>, router/network appliance scaffold (interfaces/routes/firewall/nat)</li></ul>
+<p>See <code>libs/README.md</code> for the per-module file list and status.</p>
+<h2 id="status">Status</h2>
+<ul>
+<li>✅ Pure-Alpha helpers: common (result/strings/log), os (fs/env/time/path), web (http/router/app/middleware/form), runnable today without bindings.</li>
+<li>✅ Scaffolded: remaining module files + API shape + TODOs</li>
+<li>⏳ Needed in runtime (C builtin/binding layer): sockets, TLS, filesystem/process APIs, timers/event loop, GUI bridge, packet/interface control</li>
+<li>⏳ Needed in language/tooling: package/module system improvements, FFI/binding mechanism</li></ul>
+<h2 id="suggested-implementation-order">Suggested implementation order</h2>
+<ol>
+<li><strong>Common + OS + Network primitives</strong> (fs, env, tcp/udp, DNS, timers)</li>
+<li><strong>Web</strong> (HTTP client/server, router, middleware)</li>
+<li><strong>Desktop</strong> (event loop + window/UI bridge)</li>
+<li><strong>Router</strong> (interface/route/firewall management bindings; privileged ops)</li>
+<li><strong>Security bindings</strong> (FIPS 203/204/205 via validated external libs; TLS integration)</li></ol>
+<h2 id="notes">Notes</h2>
+<ul>
+<li><code>.alpha</code> files in <code>libs/</code> are intentionally lightweight and safe (no native syscalls).</li>
+<li>Where runtime support is missing, functions return placeholder values or are documented as TODO/binding-required.</li></ul>
+<hr>
+<h1 id="libs">libs/</h1>
+<p>Alpha library scaffolds (contracts + pure-Alpha helpers).</p>
+<ul>
+<li>See <code>../LIBRARIES.md</code> for roadmap and security constraints.</li>
+<li>Pure-Alpha helpers are runnable today (common strings/result/log, os path/env/time, web middleware/form, ...); the rest are contracts/TODOs requiring C/runtime bindings (sockets, GUI, processes, crypto).</li>
+<li>Security note: no hand-rolled crypto. PQC must use validated FIPS 203/204/205 implementations via trusted bindings.</li></ul>
+
+    </article>
+    <nav class="prevnext" aria-label="Page pagination">
+      <a href="builtins.html" rel="prev"><span class="pn-label">Previous</span>Builtins</a>
+      <a class="next" href="roadmap.html" rel="next"><span class="pn-label">Next</span>Roadmap</a>
+    </nav>
+
+    <footer class="pagefoot">
+      <p>Generated from <code>LIBRARIES.md</code></p>
+      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.249</p>
+    </footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

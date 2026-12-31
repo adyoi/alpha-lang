@@ -1,0 +1,7 @@
+println(replace("a b a", "a", "x"));      // string replace still
+println(replace([1, 2, 1, 3, 1], 1, 9));  // array replace all
+println(replace(["a", "b", "a"], "a", "z"));
+println(replace([1, 2, 3], 9, 0));
+array a = [1, 2, 3]; set(a, 1, 99); println(a);
+array b = [1, 2, 1, 3, 1]; println(remove_value(b, 1)); println(b);   // removes first 1
+println(remove_value(b, 9)); println(b);

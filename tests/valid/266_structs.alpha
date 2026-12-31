@@ -1,0 +1,62 @@
+struct Point { int x; int y; }
+
+var p = Point{1, 2};
+var q = Point{x: 10, y: 20};
+println(p.x);
+println(p == q);
+println(p == Point{1, 2});
+println(type(p));
+println(is_struct(p));
+println(p);
+println(to_json(p));
+
+// zero-valued declaration
+Point z;
+println(z);
+
+// field mutation: plain, compound, increment
+p.x = 5;
+p.y += 100;
+p.x++;
+println(p);
+
+// structs in arrays + for-in
+var pts = [Point{0, 0}, Point{3, 4}];
+println(len(pts));
+var total = 0;
+for (pt in pts) { total = total + pt.x + pt.y; }
+println(total);
+
+// nested structs
+struct Line { Point a; Point b; }
+var l = Line{Point{0,0}, Point{3,4}};
+println(l.b.y);
+
+// methods (receiver desugars to first param, "Point.sum")
+func (pt Point) sum() int { return pt.x + pt.y; }
+println(p.sum());
+var m = p.sum;
+println(m(p));
+
+// struct parameters + return values
+int dist_sq(Point a, Point b) {
+    int dx = b.x - a.x;
+    int dy = b.y - a.y;
+    return dx * dx + dy * dy;
+}
+println(dist_sq(Point{0, 0}, Point{3, 4}));
+
+// deep clone
+var c = clone(p);
+c.x = 999;
+println(p.x);
+println(c.x);
+
+// enums keep working through '.' access
+enum Color { RED, GREEN }
+println(Color.RED);
+println(Color.GREEN);
+
+// keyed subset leaves the rest zero-valued
+var k = Point{y: 5};
+println(k);

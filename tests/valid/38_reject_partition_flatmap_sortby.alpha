@@ -1,0 +1,11 @@
+bool pos(int x) { return x > 0; }
+int neg2(int x) { return -x; }
+int mod2(int x) { return x % 2; }
+array duparr(int x) { return [x, x]; }
+
+println(reject([1, -2, 3, -4], pos));      // [-2,-4]
+println(partition([1, -2, 3, -4], pos));   // [[1,3],[-2,-4]]
+println(flat_map([1, 2, 3], neg2));        // scalar results kept
+println(flat_map([1, 2, 3], duparr));      // array results flattened
+println(sort_by([1, 2, 3, 4], mod2));      // stable -> [2,4,1,3]
+println(sort_by(["a", "bb", "ccc"], len)); // by length

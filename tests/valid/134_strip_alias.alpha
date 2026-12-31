@@ -1,0 +1,3 @@
+println(strip("  hi  "));
+println(strip("x"));
+println(trim("  y  "));

@@ -1,0 +1,6 @@
+println("top-level runs first");
+
+int main() {
+    println("from main");
+    return 0;
+}

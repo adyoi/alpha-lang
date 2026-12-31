@@ -1,0 +1,11 @@
+var i = 0;
+println(i++);
+println(i);
+println(++i);
+println(i);
+var j = 3;
+println(j--);
+println(--j);
+for (var k = 0; k < 3; k++) {
+  println(k);
+}

@@ -1,0 +1,8 @@
+pop: pop from empty array
+sqrt: sqrt of negative number
+first: first: empty array
+last: last: empty array
+median: median: empty array
+remove: remove: index 5 out of bounds (length 1)
+assert: my msg
+done

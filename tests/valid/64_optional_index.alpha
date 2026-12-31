@@ -1,0 +1,4 @@
+array a = [1, 2, 3]; println(a?.[0]); println(a?.[1]);
+array n = [null]; println(n[0]?.[0]);
+println(n[0]?.[0] ?? 5);   // nil ?? 5 -> 5
+println(a?.[0] ?? 9);

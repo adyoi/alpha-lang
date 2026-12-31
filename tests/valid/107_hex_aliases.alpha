@@ -1,0 +1,7 @@
+println(hex(255));
+println(bin(10));
+println(oct(8));
+println(unhex("ff"));
+println(hex(0));
+println(bin(0));
+println(oct(0));

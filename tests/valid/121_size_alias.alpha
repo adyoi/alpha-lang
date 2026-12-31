@@ -1,0 +1,4 @@
+println(size([1, 2, 3]));
+println(size("hello"));
+println(size([]));
+println(len("ok"));

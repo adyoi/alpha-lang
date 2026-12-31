@@ -1,0 +1,4 @@
+println(chars("abc"));
+println(len(chars("hi")));
+println(join(chars("hello"), "-"));
+println(chars(""));

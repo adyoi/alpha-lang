@@ -1,0 +1,6 @@
+array p = [["a", 1], ["b", [2, 3]], ["c", "x"]];
+println(to_json_object(p)); println(to_json_object([]));
+println(lookup(p, "a")); println(lookup(p, "b")); println(lookup(p, "zz"));
+println(has_key(p, "a")); println(has_key(p, "zz"));
+println(keys(p)); println(values(p));
+string j = "{\"a\":1,\"b\":2}"; array o = from_json(j); println(lookup(o, "a")); println(to_json_object(o));

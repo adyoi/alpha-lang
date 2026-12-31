@@ -1,0 +1,9 @@
+// Network HTTP client scaffold (requires runtime bindings)
+
+array http_get(string url) {
+    return [false, "TODO(binding): HTTP GET " + url];
+}
+
+array http_post(string url, string body, string content_type) {
+    return [false, "TODO(binding): HTTP POST " + url];
+}

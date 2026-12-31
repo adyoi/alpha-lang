@@ -1,0 +1,4 @@
+println(rfind("abca", "a"));
+println(rfind("abca", "z"));
+println(last_index_of("hello", "l"));
+println(rfind("hello", "l"));

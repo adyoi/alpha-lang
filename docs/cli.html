@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI Reference · Alpha 0.1.249</title>
+<meta name="description" content="CLI Reference · Alpha language docs (v0.1.249)">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>%CE%B1</text></svg>">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.249</span></a>
+  <span class="spacer"></span>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Documentation">
+    <div class="search">
+      <label class="sr-only" for="search-box">Search the docs</label>
+      <input id="search-box" type="search" placeholder="Search docs" autocomplete="off">
+      <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
+    </div>
+    <ul class="nav-list">
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-home">Home</p>
+        <ul class="nav-items" aria-labelledby="navgroup-home">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-start">Start</p>
+        <ul class="nav-items" aria-labelledby="navgroup-start">
+          <li><a class="nav-link" href="getting-started.html">Getting Started</a></li>
+          <li><a class="nav-link" href="cli.html" aria-current="page">CLI Reference</a></li>
+          <li><a class="nav-link" href="samples.html">Samples</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-language">Language</p>
+        <ul class="nav-items" aria-labelledby="navgroup-language">
+          <li><a class="nav-link" href="language.html">Language Reference</a></li>
+          <li><a class="nav-link" href="builtins.html">Builtins</a></li>
+          <li><a class="nav-link" href="libraries.html">Libraries</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-project">Project</p>
+        <ul class="nav-items" aria-labelledby="navgroup-project">
+          <li><a class="nav-link" href="roadmap.html">Roadmap</a></li>
+          <li><a class="nav-link" href="testing.html">Testing</a></li>
+          <li><a class="nav-link" href="audit.html">Audit</a></li>
+          <li><a class="nav-link" href="assumptions.html">Assumptions</a></li>
+          <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <section class="toc" aria-labelledby="tochead">
+      <p class="nav-head" id="tochead">On this page</p>
+      <ul>
+        <li><a class="lv2" href="#modes">Execution modes</a></li>
+        <li><a class="lv2" href="#exit-codes">Exit codes</a></li>
+        <li><a class="lv2" href="#examples">Examples</a></li>
+        <li><a class="lv2" href="#platform">Platform notes</a></li>
+        <li><a class="lv2" href="#fallback">Fallback behaviour</a></li>
+      </ul>
+    </section>
+
+  </nav>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <main class="content" id="main">
+    <article class="doc">
+<h1>CLI Reference</h1>
+<p>Complete command-line surface of the <code>alpha</code> binary
+(v0.1.249). Flags are <strong>mutually exclusive</strong>: only the
+first argument is a mode flag; everything after the program file (or
+output path) is passed to the program and exposed via
+<code>args()</code>.</p>
+
+<h2 id="modes">Execution modes</h2>
+<table>
+<thead>
+<tr><th>Command</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>alpha &lt;file.alpha&gt; [args...]</code></td><td>Run via the tree-walking interpreter (default).</td></tr>
+<tr><td><code>alpha --vm &lt;file.alpha&gt; [args...]</code></td><td>Bytecode VM (supported subset; falls back to the interpreter).</td></tr>
+<tr><td><code>alpha --jit &lt;file.alpha&gt;</code></td><td>JIT scaffold: reports unavailability, runs the VM.</td></tr>
+<tr><td><code>alpha --aot-c &lt;file.alpha&gt; &lt;out.c&gt;</code></td><td>Emit self-contained C for the VM subset (compile it yourself with gcc/cc).</td></tr>
+<tr><td><code>alpha --disasm &lt;file.alpha&gt;</code></td><td>Disassemble the (IR-optimized) bytecode subset.</td></tr>
+<tr><td><code>alpha --verify &lt;file.alpha&gt;</code></td><td>Verify bytecode stack balance (abstract interpretation).</td></tr>
+<tr><td><code>alpha --check &lt;file.alpha&gt;</code></td><td>Parse only, prints <code>ok: &lt;file&gt;</code>.</td></tr>
+<tr><td><code>alpha -e (--eval) &lt;code&gt;</code></td><td>Evaluate source given on the command line.</td></tr>
+<tr><td><code>alpha --repl</code></td><td>Interactive REPL (interpreter) with <code>history</code>, <code>clear</code>, <code>exit</code>.</td></tr>
+<tr><td><code>alpha --version (-v)</code></td><td>Print <code>Alpha &lt;version&gt;</code>.</td></tr>
+<tr><td><code>alpha --help (-h)</code></td><td>Show usage.</td></tr>
+</tbody>
+</table>
+
+<h2 id="exit-codes">Exit codes</h2>
+<ul>
+  <li><code>0</code>: success, or the <code>int</code> returned by
+    <code>int main()</code> (auto-called after top-level code; the VM
+    propagates it too since v0.1.246).</li>
+  <li><code>1</code>: runtime error (message + line on stderr), or
+    <code>exit(code)</code> from the program.</li>
+  <li><code>2</code>: usage error, unreadable file, parse error,
+    VM/AOT verify failure, unwritable AOT output.</li>
+</ul>
+
+<h2 id="examples">Examples</h2>
+<pre class="code"><code>alpha examples/hello.alpha
+alpha examples/args.alpha foo bar        # args() inside the program
+alpha --vm examples/fizzbuzz.alpha
+alpha --aot-c examples/structs.alpha out.c
+alpha --disasm examples/hello.alpha
+alpha --verify tests/valid/255_try_catch_vm.alpha
+alpha -e 'println("hi " + to_string(6 * 7));'
+alpha --repl</code></pre>
+
+<h2 id="platform">Platform notes</h2>
+<ul>
+  <li>Windows binary name is <code>alpha.exe</code>; the CMake build
+    links <code>user32</code>/<code>shell32</code> for the
+    <code>win32_msgbox</code> / <code>win32_shell_open</code> builtins
+    (Windows-only; runtime error elsewhere).</li>
+  <li><code>cwd()</code> and <code>now()</code> work on all platforms.</li>
+  <li>POSIX build: <code>sh build.sh</code> (cc/gcc, <code>-lm</code>);
+    Windows direct build: <code>build.bat</code> (MinGW-w64).</li>
+</ul>
+
+<h2 id="fallback">Fallback behaviour</h2>
+<ul>
+  <li><code>--vm</code>/<code>--jit</code>: compile failure &rarr; the
+    whole program runs in the interpreter; verify failure &rarr;
+    interpreter (with a message); VM runtime error &rarr; interpreter
+    re-runs the program.</li>
+  <li><code>--jit</code>: the JIT is a scaffold
+    (<code>jit_available()</code> is always 0): a notice is printed
+    and the VM runs.</li>
+  <li><code>--aot-c</code>: unsupported subset &rarr; exit 2;
+    otherwise the emitted C is standalone (embeds the bytecode + a
+    mini-VM; no interpreter linkage yet).</li>
+</ul>
+    </article>
+    <nav class="prevnext" aria-label="Page pagination">
+      <a href="getting-started.html" rel="prev"><span class="pn-label">Previous</span>Getting Started</a>
+      <a class="next" href="samples.html" rel="next"><span class="pn-label">Next</span>Samples</a>
+    </nav>
+
+    <footer class="pagefoot">
+      <p>Handcrafted page (<code>docs/pages/cli.frag.html</>)</p>
+      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.249</p>
+    </footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

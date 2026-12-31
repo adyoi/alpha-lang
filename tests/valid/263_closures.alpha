@@ -1,0 +1,42 @@
+// closures (v0.1.247): function values capture their defining env
+var adder = func(int a) {
+    return func(int b) { return a + b; };
+};
+var add5 = adder(5);
+println(add5(3));
+
+// captured mutable state
+var total = 0;
+var bump = func(int n) { total = total + n; return total; };
+println(bump(2));
+println(bump(3));
+
+// per-iteration capture: each loop body gets a fresh env
+var fns = [];
+for (var k = 0; k < 3; k = k + 1) {
+    var j = k;
+    push(fns, func() { return j * 100; });
+}
+println(fns[0]());
+println(fns[1]());
+println(fns[2]());
+
+// recursion through a captured global
+var count = 0;
+var tick = func() {
+    count = count + 1;
+    if (count < 3) { return tick(); }
+    return count;
+};
+println(tick());
+
+// nested named function (closure over its defining scope)
+int outer_n(int seed) {
+    int inner() { return seed + 1; }
+    return inner();
+}
+println(outer_n(41));
+
+// map/filter with captured state
+var limit = 3;
+println(filter([1, 2, 3, 4], func(int x) { return x < limit; }));

@@ -1,0 +1,72 @@
+// Alpha language tour - run with: alpha examples/tour.alpha
+// (the bytecode VM/AOT cover a subset: alpha --vm examples/tour.alpha)
+
+// 1. Variables and types
+int count = 3;
+float ratio = 0.5;
+bool ready = true;
+string name = "Alpha";
+
+println("hello, " + name + "! count=" + to_string(count));
+
+// 2. Control flow
+if (count > 2) { println("big"); } else { println("small"); }
+for (var i = 0; i < 3; i = i + 1) { print(i); print(" "); }
+println("");
+var n = 0;
+while (n < 3) { n = n + 1; }
+println("while done n=" + to_string(n));
+
+// 3. switch with fallthrough-style cases
+switch (count) {
+    case 1: println("one"); break;
+    case 3: println("three"); break;
+    default: println("many");
+}
+
+// 4. Functions and recursion
+int fib(int k) {
+    if (k < 2) { return k; }
+    return fib(k - 1) + fib(k - 2);
+}
+println("fib(10)=" + to_string(fib(10)));
+
+// 5. Arrays and iteration
+var xs = [3, 1, 2];
+push(xs, 4);
+println(xs);
+println("sum=" + to_string(sum(xs)));
+println("sorted=" + to_string(sort(xs)));
+for (var x in xs) { print(x); print(","); }
+println("");
+for (var x, i in xs) { println(to_string(i) + ":" + to_string(x)); }
+
+// 6. Strings
+var s = "  Hello World  ";
+println("[" + trim(s) + "]");
+println(upper(s));
+println(split("a,b,c", ","));
+println(join(["a", "b"], "-"));
+
+// 7. Pipe operator and interpolation
+int inc(int v) { return v + 1; }
+println(5 |> inc);
+var who = "world";
+println("hi ${who}, 2+3=${2 + 3}");
+
+// 8. Ranges and collection helpers
+println(range(5));
+println(enumerate(["a", "b"]));
+println(flatten([[1, 2], [3]]));
+println(chunk([1, 2, 3, 4, 5], 2));
+
+// 9. Null coalescing and ternary
+var maybe = nil;
+println(maybe ?? "fallback");
+println(count > 2 ? "big" : "small");
+
+// 10. main() may return an exit code
+int main() {
+    println("main() ran, returning 0");
+    return 0;
+}

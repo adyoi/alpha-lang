@@ -1,0 +1,6 @@
+int foo() { println(__func__); return 1; }
+foo();
+void bar() { println(__func__); }
+bar();
+int add(int a, int b) { println(__func__); return a + b; }
+println(add(2, 3));

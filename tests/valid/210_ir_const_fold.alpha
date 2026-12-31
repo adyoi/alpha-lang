@@ -1,0 +1,6 @@
+println(1 + 2 * 3);
+println((10 - 4) / 2);
+println(7 % 4);
+var x = 2 + 3;
+println(x);
+if (2 < 3 && 5 > 4) { println("ok"); }

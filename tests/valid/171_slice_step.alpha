@@ -1,0 +1,14 @@
+array a = [1, 2, 3, 4, 5];
+println(a[::2]);
+println(a[1::2]);
+println(a[::1]);
+println(a[::-1]);
+println(a[4:1:-1]);
+
+string s = "hello";
+println(s[::2]);
+println(s[::-1]);
+println(s[1:4:2]);
+
+println([10,20,30,40][:3:2]);
+println("abcdef"[::3]);

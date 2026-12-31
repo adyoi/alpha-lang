@@ -1,0 +1,6 @@
+import "../../apps/windows_shell.alpha";
+println(run_command(["help"]) == 0);
+println(run_command(["version"]) == 0);
+println(run_command(["echo", "a", "b"]) == 0);
+println(run_command(["cat", "tests/fixtures/io.txt"]) == 0);
+println(run_command(["nope"]) == 1);

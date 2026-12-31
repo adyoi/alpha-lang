@@ -1,0 +1,38 @@
+// Web middleware scaffold (pure Alpha): ordered handler pipeline.
+//
+// Contract: each middleware is fn(req) ->
+//   [true, req']   continue with the (possibly transformed) request
+//   [false, resp]  short-circuit with this response
+// When the pipeline is exhausted mw_run returns [true, req] so the caller
+// (e.g. a router) can invoke the final route handler.
+
+array mw_new() {
+    return [];
+}
+
+void mw_use(array pipeline, string name, func handler) {
+    push(pipeline, [name, handler]);
+}
+
+array mw_continue(array req) {
+    return [true, req];
+}
+
+array mw_stop(array response) {
+    return [false, response];
+}
+
+array mw_run(array pipeline, array req) {
+    var cur = req;
+    for (m in pipeline) {
+        var out = m[1](cur);
+        if (len(out) >= 2 && out[0] == true) {
+            cur = out[1];
+        } else {
+            return out;
+        }
+    }
+    return [true, cur];
+}
+
+// TODO(binding): real middleware chain with next() callbacks.

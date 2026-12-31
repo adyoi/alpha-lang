@@ -1,0 +1,5 @@
+puts("hello");
+puts(123);
+puts();
+int x = 5;
+puts(x);

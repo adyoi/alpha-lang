@@ -1,0 +1,12 @@
+int inc(int x) { return x + 1; }
+int add(int a, int b) { return a + b; }
+int dbl(int x) { return x * 2; }
+int wrap(string s) { return len(s); }
+
+println(5 |> inc);
+println(5 |> add(3));
+println(5 |> inc |> dbl);
+println(1 |> add(2) |> dbl);
+println("hello" |> upper);
+println("hello" |> wrap);
+println([3, 1, 2] |> len);

@@ -1,0 +1,5 @@
+typedef int MyInt;
+enum Color { Red, Green, Blue };
+MyInt x = 2;
+println(x);
+println(Green);

@@ -1,0 +1,19 @@
+// DNS scaffold (requires runtime resolver bindings).
+
+array dns_resolve(string host) {
+    return [false, "TODO(binding): DNS resolve " + host];
+}
+
+array dns_reverse(string ip) {
+    return [false, "TODO(binding): DNS reverse " + ip];
+}
+
+array dns_is_ip(string host) {
+    // crude check: four dot-separated numeric groups
+    var parts = split(host, ".");
+    if (len(parts) != 4) { return [false, host]; }
+    for (p in parts) {
+        if (!is_numeric(p)) { return [false, host]; }
+    }
+    return [true, host];
+}

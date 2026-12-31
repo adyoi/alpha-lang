@@ -1,0 +1,5 @@
+println(last_index_of("banana", "a"));
+println(last_index_of("banana", "na"));
+println(last_index_of("hello", "z"));
+println(last_index_of([1, 2, 1, 2], 2));
+println(last_index_of([1, 2, 3], 9));

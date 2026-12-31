@@ -1,0 +1,14 @@
+try { println(1 / 0); println("not reached"); } catch (e) { println("caught: " + e); }
+println("after");
+try { throw "boom"; } catch (e) { println("caught throw: " + e); }
+try { throw 42; } catch (e) { println("got " + e); }
+try { throw [1, 2]; } catch (e) { println("got " + e); }
+try {
+    try { throw "inner"; } catch (e) { println("inner caught " + e); }
+    println("outer body continues");
+} catch (e) { println("outer caught " + e); }
+try { try { throw "a"; } catch (e) { throw "b"; } } catch (e) { println("outer got " + e); }
+try { println("ok"); } catch (e) { println("nope"); }
+int f() { try { return 5; } catch (e) { return 9; } }
+println(f());
+try { array a = [1]; println(a[9]); } catch (e) { println("bounds caught"); }

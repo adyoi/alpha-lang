@@ -1,0 +1,8 @@
+println(substring("hello world", 0, 5));
+println(substring("hello", 2, 100));
+println(chars("abc"));
+println(sum([1, 2, 3]));
+println(sum([1, 2.5]));
+println(sum([]));
+println(first([10, 20, 30]));
+println(last([10, 20, 30]));

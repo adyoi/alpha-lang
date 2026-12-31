@@ -1,0 +1,6 @@
+// Benchmark: tight numeric loop with globals.
+var total = 0;
+for (var i = 0; i < 200000; i = i + 1) {
+    total = total + i;
+}
+println(total);

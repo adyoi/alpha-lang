@@ -1,0 +1,19 @@
+// Web HTTP scaffold (requires runtime/network bindings for real serving).
+// Request:  ["request", method, path, headers, body]
+// Response: ["response", status, headers, body]
+
+array http_request(string method, string path, array headers, string body) {
+    return ["request", method, path, headers, body];
+}
+
+array http_response(int status, array headers, string body) {
+    return ["response", status, headers, body];
+}
+
+array http_ok(string body) {
+    return http_response(200, [["Content-Type", "text/plain; charset=utf-8"]], body);
+}
+
+array http_not_found() {
+    return http_response(404, [["Content-Type", "text/plain; charset=utf-8"]], "Not Found");
+}

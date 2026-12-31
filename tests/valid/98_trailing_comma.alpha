@@ -1,0 +1,11 @@
+array a = [1, 2, 3,];
+println(len(a));
+println(a[2]);
+array b = [1,];
+println(len(b));
+array c = [
+  10,
+  20,
+  30,
+];
+println(sum(c));

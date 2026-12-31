@@ -1,0 +1,5 @@
+println(empty([]));
+println(empty([1]));
+println(empty(""));
+println(empty("a"));
+println(is_empty([]));

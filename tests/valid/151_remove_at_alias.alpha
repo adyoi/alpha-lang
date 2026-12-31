@@ -1,0 +1,6 @@
+array a = [10, 20, 30];
+println(remove_at(a, 1));
+println(a);
+array b = [1, 2];
+println(remove(b, 0));
+println(b);

@@ -1,0 +1,30 @@
+// primes.alpha — worked conversion of a Python primality script.
+// Run: alpha examples/primes.alpha   (shown on the docs Samples page)
+//
+// Trial division: a number is prime when no odd divisor up to its
+// integer square root divides it. 2 is the only even prime.
+
+bool is_prime(int n) {
+    if (n <= 1) { return false; }              // 0 and 1 are not prime
+    if (n == 2) { return true; }               // the only even prime
+    if (n % 2 == 0) { return false; }          // even and greater than 2
+    for (var i in range(3, to_int(sqrt(n)) + 1, 2)) {
+        if (n % i == 0) { return false; }      // found a divisor
+    }
+    return true;
+}
+
+// collect primes and non-primes below 100
+array prima = [];
+array bukan_prima = [];
+for (var k in range(1, 100)) {
+    if (is_prime(k)) { push(prima, k); } else { push(bukan_prima, k); }
+}
+println("Bilangan prima: " + to_string(prima));
+println("Bukan prima:    " + to_string(bukan_prima));
+
+// a large even number: cheap to reject, never reaches the loop
+var n = 999888777666;
+println("Bilangan: ${n}");
+println("Apakah GENAP? ${n % 2 == 0}");
+println("Apakah PRIMA? ${is_prime(n)}");

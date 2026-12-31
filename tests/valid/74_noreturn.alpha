@@ -1,0 +1,5 @@
+_Noreturn void die() { throw "boom"; }
+println("start");
+try { die(); } catch (e) { println(e); }
+_Noreturn int f() { return 1; }
+println(f());

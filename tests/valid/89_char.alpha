@@ -1,0 +1,7 @@
+char c = 65;
+println(c);
+char d = c + 1;
+println(d);
+println(sizeof(char));
+char f(char x) { return x + 1; }
+println(f(10));

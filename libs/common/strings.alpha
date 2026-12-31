@@ -1,0 +1,93 @@
+// Common string helpers (pure Alpha).
+// Usage: import "libs/common/strings.alpha";
+
+bool str_starts_with(string s, string prefix) {
+    return starts_with(s, prefix);
+}
+
+bool str_ends_with(string s, string suffix) {
+    return ends_with(s, suffix);
+}
+
+bool str_nonempty(string s) {
+    return len(trim(s)) > 0;
+}
+
+bool str_contains(string s, string needle) {
+    return contains(s, needle);
+}
+
+int str_index_of(string s, string needle) {
+    return index_of(s, needle);
+}
+
+string str_repeat(string s, int n) {
+    return repeat(s, n);
+}
+
+string str_reverse(string s) {
+    return reverse(s);
+}
+
+string str_capitalize(string s) {
+    return capitalize(s);
+}
+
+string str_join(array parts, string sep) {
+    return join(parts, sep);
+}
+
+string str_sub(string s, int start, int length) {
+    return substring(s, start, length);
+}
+
+// --- additional helpers (v0.1.246) ---
+
+int str_count(string s, string needle) {
+    return count(s, needle);
+}
+
+bool str_is_palindrome(string s) {
+    return s == reverse(s);
+}
+
+string str_truncate(string s, int max) {
+    if (len(s) <= max) { return s; }
+    return substring(s, 0, max);
+}
+
+string str_pad_center(string s, int width) {
+    int sl = len(s);
+    if (width <= sl) { return s; }
+    int total = width - sl;
+    int left = total / 2;
+    int right = total - left;
+    return repeat(" ", left) + s + repeat(" ", right);
+}
+
+// Collapse runs of whitespace into single spaces and trim.
+string str_squish(string s) {
+    return join(words(s), " ");
+}
+
+string str_snake_to_camel(string s) {
+    var parts = split(s, "_");
+    var out = lower(parts[0]);
+    for (var i = 1; i < len(parts); i = i + 1) {
+        out = out + capitalize(parts[i]);
+    }
+    return out;
+}
+
+string str_camel_to_snake(string s) {
+    var out = "";
+    for (c in s) {
+        if (is_upper(c)) {
+            if (len(out) > 0) { out = out + "_"; }
+            out = out + lower(c);
+        } else {
+            out = out + c;
+        }
+    }
+    return out;
+}

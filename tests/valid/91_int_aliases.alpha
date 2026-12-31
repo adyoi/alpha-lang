@@ -1,0 +1,11 @@
+short s = 1;
+signed n = -2;
+unsigned u = 3;
+println(s);
+println(n);
+println(u);
+println(sizeof(short));
+println(sizeof(signed));
+println(sizeof(unsigned));
+unsigned add(unsigned a, unsigned b) { return a + b; }
+println(add(10, 20));

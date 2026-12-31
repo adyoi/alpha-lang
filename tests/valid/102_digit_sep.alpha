@@ -1,0 +1,8 @@
+println(1_000);
+println(1_000_000);
+println(0xFF_FF);
+println(0b1010_1010);
+println(0o7_7);
+println(3.14_15);
+int n = 1_2_3;
+println(n);

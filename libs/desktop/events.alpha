@@ -1,0 +1,24 @@
+// Desktop event/UI scaffold (contracts only; GUI binding required).
+// Event shape: [kind, target, data].
+
+array ev_new(string kind, string target, array data) {
+    return [kind, target, data];
+}
+
+array ev_click(string id) {
+    return ["click", id, nil];
+}
+
+array ev_key(string key) {
+    return ["key", key, nil];
+}
+
+array ev_close() {
+    return ["close", nil, nil];
+}
+
+bool ev_is(array ev, string kind) {
+    return ev[0] == kind;
+}
+
+// TODO(binding): render loop, widgets, dialogs, fonts, icons, input.

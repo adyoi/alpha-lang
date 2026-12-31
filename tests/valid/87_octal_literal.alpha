@@ -1,0 +1,6 @@
+println(0o7);
+println(0O10);
+println(0o77);
+println(0o10 + 0o1);
+println(0o77u);
+println(0o755);

@@ -1,0 +1,15 @@
+int sq(int x) { return x * x; }
+bool pos(int x) { return x > 0; }
+int add(int a, int b) { return a + b; }
+
+println(map([1, 2, 3], sq));             // [1,4,9]
+println(filter([-1, 2, -3, 4], pos));    // [2,4]
+println(reduce([1, 2, 3, 4], add, 0));   // 10
+println(apply(add, [2, 3]));             // 5
+println(map(["a", "bb"], len));          // builtin func passed -> [1,2]
+println(filter([1, null, "x", 2], is_null));
+println(reduce([1, 2, 3], add, 100));    // 106
+println(map([], sq)); println(filter([], pos)); println(reduce([], add, 42));
+
+// composition-style
+println(map(filter([1,2,3,4,5,6], pos), sq));

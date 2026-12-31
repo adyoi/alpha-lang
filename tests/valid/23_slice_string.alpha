@@ -1,0 +1,6 @@
+println(slice("alphabet", 0, 5));     // alpha
+println(slice("alphabet", 5, 99));    // bet
+println(slice("alphabet", 3, 3));     // (empty)
+println(slice("hello", 0, 2));       // he
+println(slice("hello", 4, 2));        // (empty)
+println(slice([1, 2, 3, 4], 1, 3));   // array still works

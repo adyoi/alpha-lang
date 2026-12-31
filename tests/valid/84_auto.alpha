@@ -1,0 +1,4 @@
+auto int x = 5;
+println(x);
+auto int y = 2;
+println(x + y);

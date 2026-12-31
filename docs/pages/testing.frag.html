@@ -1,0 +1,43 @@
+<h1>Testing</h1>
+<p>The golden-output suite is the safety net for every change:
+<strong>284 tests</strong> (262 valid incl. 43 VM + 22 invalid), all
+passing as of v0.1.249. Run it from the repository root (tests use
+relative paths such as <code>tests/fixtures/io.txt</code>).</p>
+
+<h2 id="suite">Suite layout</h2>
+<ul>
+  <li><code>tests/valid/NNN_name.alpha</code> + <code>NNN_name.expected</code>: stdout must match exactly (CRLF/LF and trailing newlines are normalized by the runners).</li>
+  <li><code>tests/invalid/NNN_name.alpha</code> + <code>NNN_name.expected_msg</code>: the process must exit nonzero and stderr must contain the message.</li>
+  <li>Tests named <code>*_vm</code> run on the bytecode VM (<code>--vm</code>) after a <code>--verify</code> stack-balance check, so compiler bugs fail the suite directly.</li>
+  <li><code>tests/fixtures/io.txt</code> is the file-I/O test input; <code>tests/valid/modules/</code> + <code>tests/invalid/modules/</code> hold the <code>import</code> tests (shared globals, cycles).</li>
+  <li>Unique numeric prefixes matter: 219/220/221 once collided and were renumbered to 260/261/262.</li>
+</ul>
+
+<h2 id="runners">Runners</h2>
+<pre class="code"><code># PowerShell (Windows; used by CTest too):
+powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1 [-Alpha build\alpha.exe]
+
+# POSIX sh (needs sh + grep + sed):
+sh tests/run_tests.sh ./alpha
+
+# CTest (after a CMake build):
+ctest --test-dir build
+
+# benchmarks (median of N runs; interp vs vm vs aot-C):
+powershell -ExecutionPolicy Bypass -File benchmarks\run_benchmarks.ps1 [-Runs 5]</code></pre>
+
+<h2 id="conventions">Conventions and gotchas</h2>
+<ul>
+  <li><strong>Determinism</strong>: seed <code>srand()</code> when a test exercises <code>rand</code>/<code>shuffle</code>/<code>pick</code> (since v0.1.246 they are clock-seeded on first use otherwise).</li>
+  <li><strong>VM coverage</strong>: to test a feature on the VM, name the test <code>NNN_name_vm.alpha</code>; unsupported subsets fall back to the interpreter (output still matches, the VM path is exercised whenever it compiles).</li>
+  <li><strong>Messages</strong>: runtime errors are <code>alpha: runtime error at line N: msg</code> (interpreter) / <code>VM error at line N: msg</code> (VM); builtin messages are aligned between both engines since v0.1.247.</li>
+  <li><strong>Docs</strong>: regenerate the site after touching any markdown: <code>powershell -ExecutionPolicy Bypass -File docs\build_docs.ps1</code>.</li>
+</ul>
+
+<h2 id="adding">Adding a test</h2>
+<ol>
+  <li>Write <code>tests\valid\NNN_feature.alpha</code> (or <code>NNN_feature_vm.alpha</code> for VM coverage).</li>
+  <li>Run it and capture the output: <code>build\alpha.exe tests\valid\NNN_feature.alpha &gt; tests\valid\NNN_feature.expected</code>.</li>
+  <li>For errors: add the invalid twin + <code>NNN_feature.expected_msg</code> (stderr substring).</li>
+  <li>Run the suite; everything must stay green.</li>
+</ol>

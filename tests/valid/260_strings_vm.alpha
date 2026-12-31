@@ -1,0 +1,11 @@
+println(upper("hello world"));
+println(lower("Hello World"));
+println("[" + trim("  hi  ") + "]");
+println("[" + trim_left("  hi  ") + "]");
+println("[" + trim_right("  hi  ") + "]");
+println(contains("hello world", "lo w"));
+println(has([1, 2, 3], 2));
+println(has([1, 2, 3], 9));
+println(contains("abc", "z"));
+println(uppercase("abc"));
+println(strip(" x "));

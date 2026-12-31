@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Reference · Alpha 0.1.249</title>
+<meta name="description" content="Language Reference · Alpha language docs (v0.1.249)">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>%CE%B1</text></svg>">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.249</span></a>
+  <span class="spacer"></span>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Documentation">
+    <div class="search">
+      <label class="sr-only" for="search-box">Search the docs</label>
+      <input id="search-box" type="search" placeholder="Search docs" autocomplete="off">
+      <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
+    </div>
+    <ul class="nav-list">
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-home">Home</p>
+        <ul class="nav-items" aria-labelledby="navgroup-home">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-start">Start</p>
+        <ul class="nav-items" aria-labelledby="navgroup-start">
+          <li><a class="nav-link" href="getting-started.html">Getting Started</a></li>
+          <li><a class="nav-link" href="cli.html">CLI Reference</a></li>
+          <li><a class="nav-link" href="samples.html">Samples</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-language">Language</p>
+        <ul class="nav-items" aria-labelledby="navgroup-language">
+          <li><a class="nav-link" href="language.html" aria-current="page">Language Reference</a></li>
+          <li><a class="nav-link" href="builtins.html">Builtins</a></li>
+          <li><a class="nav-link" href="libraries.html">Libraries</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-project">Project</p>
+        <ul class="nav-items" aria-labelledby="navgroup-project">
+          <li><a class="nav-link" href="roadmap.html">Roadmap</a></li>
+          <li><a class="nav-link" href="testing.html">Testing</a></li>
+          <li><a class="nav-link" href="audit.html">Audit</a></li>
+          <li><a class="nav-link" href="assumptions.html">Assumptions</a></li>
+          <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <section class="toc" aria-labelledby="tochead">
+      <p class="nav-head" id="tochead">On this page</p>
+      <ul>
+        <li><a class="lv2" href="#1-lexical-structure">1. Lexical structure</a></li>
+        <li><a class="lv2" href="#2-types">2. Types</a></li>
+        <li><a class="lv3" href="#type-checking-shallow-at-runtime">Type checking (shallow, at runtime)</a></li>
+        <li><a class="lv2" href="#3-expressions">3. Expressions</a></li>
+        <li><a class="lv3" href="#literals">Literals</a></li>
+        <li><a class="lv3" href="#operators-c-like-precedence-low-high">Operators (C-like precedence, low -> high)</a></li>
+        <li><a class="lv3" href="#ternary-v015">Ternary (v0.1.5)</a></li>
+        <li><a class="lv3" href="#null-coalescing-v0139">Null-coalescing (v0.1.39)</a></li>
+        <li><a class="lv3" href="#assignment-lowest-precedence-right-associative">Assignment (lowest precedence, right-associative)</a></li>
+        <li><a class="lv3" href="#truthiness">Truthiness</a></li>
+        <li><a class="lv3" href="#equality">Equality</a></li>
+        <li><a class="lv2" href="#4-statements">4. Statements</a></li>
+        <li><a class="lv3" href="#switch-v012">switch (v0.1.2)</a></li>
+        <li><a class="lv3" href="#scoping">Scoping</a></li>
+        <li><a class="lv3" href="#import-v01137">import (v0.1.137)</a></li>
+        <li><a class="lv2" href="#5-functions">5. Functions</a></li>
+        <li><a class="lv2" href="#structs-and-methods-v01248">Structs and methods (v0.1.248)</a></li>
+        <li><a class="lv2" href="#6-built-in-functions">6. Built-in functions</a></li>
+        <li><a class="lv2" href="#7-memory-safety">7. Memory & safety</a></li>
+        <li><a class="lv2" href="#8-errors">8. Errors</a></li>
+        <li><a class="lv2" href="#9-entry-point-cli">9. Entry point & CLI</a></li>
+        <li><a class="lv2" href="#10-grammar-ebnf-sketch">10. Grammar (EBNF sketch)</a></li>
+      </ul>
+    </section>
+
+  </nav>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <main class="content" id="main">
+    <article class="doc">
+<h1 id="the-alpha-language-reference-v01249-prototype">The Alpha Language Reference (v0.1.249 prototype)</h1>
+<p>Alpha is a <strong>C-like</strong> language. Programs are sequences of statements; functions are declared with C-style signatures. This document describes the implemented <strong>subset</strong> precisely. Anything not listed here is not implemented (see <em>Limitations</em> in <code>ASSUMPTIONS.md</code>).</p>
+<hr>
+<h2 id="1-lexical-structure">1. Lexical structure</h2>
+<ul>
+<li><strong>Source encoding</strong>: UTF-8 text; keywords/identifiers are ASCII; a leading UTF-8 BOM is skipped.</li>
+<li><strong>Identifiers</strong>: <code>[A-Za-z_][A-Za-z0-9_]*</code>.</li>
+<li><strong>Keywords</strong>: <code>int float bool string void array func var if else while do for return break continue true false const switch case default null in try catch throw finally enum import</code>.</li>
+<li><strong>C-compatibility aliases</strong> (accepted, mapped to the core or no-ops): <code>_Bool</code>, <code>NULL</code>, <code>nil</code>, <code>char</code>/<code>double</code>/<code>long</code>/<code>short</code>/<code>signed</code>/<code>unsigned</code>, <code>static</code>/<code>extern</code>/<code>volatile</code>/<code>auto</code>/<code>register</code>/<code>inline</code>/<code>restrict</code>/ <code>_Thread_local</code>/<code>_Atomic</code>/<code>_Noreturn</code>, <code>_Static_assert</code>/<code>static_assert</code>, <code>sizeof</code>/<code>_Alignof</code>/<code>typedef</code>, iso646 <code>and</code>/<code>or</code>/<code>not</code>/<code>not_eq</code>.</li>
+<li><strong>Compile-time macros</strong>: <code>__LINE__</code>, <code>__FILE__</code>, <code>__ALPHA__</code>, <code>__COUNTER__</code>, <code>__STDC__</code>, <code>__VERSION__</code> (the version string, e.g. <code>"0.1.246"</code>).</li>
+<li><strong>Comments</strong>: <code>// line</code> and <code>/* block */</code>. Block comments do not nest.</li>
+<li><strong>Integers</strong>: <code>[0-9]+</code>. 64-bit signed (<code>long long</code>); overflow wraps (C behavior in practice).</li>
+<li><strong>Floats</strong>: <code>1.5</code>, <code>1.</code>, <code>1e3</code>, <code>2.5e-2</code>. IEEE-754 double.</li>
+<li><strong>Booleans</strong>: <code>true</code>, <code>false</code>.</li>
+<li><strong>Strings</strong>: double-quoted, immutable. Escapes: <code>\n \t \r \0 \\ \" \' \a \b \f \v \xHH \uXXXX \UXXXXXXXX</code>. Raw backtick strings and <code>"${expr}"</code> interpolation are supported (see below).</li>
+<li><strong>Arrays</strong>: <code>[expr, expr, ...]</code>. Trailing comma allowed.</li>
+<li><strong>Whitespace</strong> between tokens is insignificant.</li></ul>
+<hr>
+<h2 id="2-types">2. Types</h2>
+<table>
+<thead>
+<tr><th>Type</th><th>Meaning</th><th>Default value</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>int</code></td><td>64-bit signed integer</td><td><code>0</code></td></tr>
+<tr><td><code>float</code></td><td>IEEE-754 double</td><td><code>0.0</code></td></tr>
+<tr><td><code>bool</code></td><td><code>true</code> / <code>false</code></td><td><code>false</code></td></tr>
+<tr><td><code>string</code></td><td>immutable UTF-8 string</td><td><code>""</code></td></tr>
+<tr><td><code>array</code></td><td>ordered list of values, reference-shared</td><td><code>[]</code></td></tr>
+<tr><td><code>struct</code></td><td>ordered record of typed fields (v0.1.248)</td><td>zero-valued</td></tr>
+<tr><td><code>func</code></td><td>function/builtin value (first-class)</td><td><code>nil</code></td></tr>
+<tr><td><code>void</code></td><td>function return only</td><td>-</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Array element type is <strong>not</strong> statically tracked; elements may be mixed.</li>
+<li>Array type may be written <code>array</code>, <code>int[]</code>, <code>string[]</code>, etc.; element type is accepted syntactically but only array-ness is checked.</li>
+<li>**<code>null</code>** (<code>nil</code>) is a first-class literal (v0.1.3): <code>null == null</code> is <code>true</code>, <code>type(null)</code> is <code>"nil"</code>, <code>is_null(x)</code>, <code>to_bool(null)</code> is <code>false</code>, <code>to_string(null)</code> is <code>"nil"</code>, <code>null</code> may be an array element or <code>switch</code> value. <strong>Not</strong> assignable to <code>int/float/bool/string/array</code>.</li>
+<li><strong>Char literals</strong> (v0.1.154): <code>'a'</code>, <code>'\n'</code>, <code>'\x41'</code> etc. produce an <code>int</code> (ASCII/byte value).</li>
+<li><strong>Raw strings</strong> (v0.1.155): backtick <code></code> <code>...</code> <code></code> literals preserve content literally (no escapes).</li>
+<li><strong>String interpolation</strong> (v0.1.159): <code>"hi ${name}, ${1+2}"</code> evaluates embedded expressions and converts results to strings.</li>
+<li><strong>Spread</strong> (v0.1.161): <code>[1, ...arr]</code> and <code>f(...arr, x)</code> expand arrays into array literals/call args.</li>
+<li><strong>Anonymous function expressions</strong> (v0.1.165): <code>var f = func(int x) { return x * 2; };</code>, <strong>closures since v0.1.247</strong>: they capture their defining environment.</li></ul>
+<h3 id="type-checking-shallow-at-runtime">Type checking (shallow, at runtime)</h3>
+<ul>
+<li><code>int</code> requires an <code>int</code>; assigning a <code>float</code> to an <code>int</code> is an <strong>error</strong>.</li>
+<li><code>float</code> requires a <code>float</code>, but an <code>int</code> is <strong>widened</strong> to <code>float</code>.</li>
+<li><code>bool</code> requires <code>bool</code>; <code>string</code> requires <code>string</code>; <code>array</code> requires <code>array</code>.</li>
+<li>Variables are checked on declaration, assignment, and (for parameters / returns) at call boundaries. There is <strong>no separate static type-checking pass</strong>.</li></ul>
+<hr>
+<h2 id="3-expressions">3. Expressions</h2>
+<h3 id="literals">Literals</h3>
+<p>integer, float, <code>true</code>/<code>false</code>, <code>null</code>, string, array literal <code>[a, b, c]</code>, identifier.</p>
+<h3 id="operators-c-like-precedence-low-high">Operators (C-like precedence, low -&gt; high)</h3>
+<table>
+<thead>
+<tr><th>Prec</th><th>Operators</th><th>Notes</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><code>||</code> <code>??</code> <code>|&gt;</code></td><td><code>||</code> short-circuit bool; <code>??</code> null-coalesce; <code>|&gt;</code> pipe (v0.1.160)</td></tr>
+<tr><td>2</td><td><code>&amp;&amp;</code></td><td>short-circuit; yields <code>bool</code></td></tr>
+<tr><td>3</td><td><code>|</code></td><td>bitwise OR (int) (v0.1.140)</td></tr>
+<tr><td>4</td><td><code>^</code></td><td>bitwise XOR (int) (v0.1.140)</td></tr>
+<tr><td>5</td><td><code>&amp;</code></td><td>bitwise AND (int) (v0.1.140)</td></tr>
+<tr><td>6</td><td><code>==</code> <code>!=</code></td><td>numeric cross-type; structural arrays; <code>string</code>; <code>bool</code></td></tr>
+<tr><td>7</td><td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> <code>in</code></td><td>numeric/string compare; <code>in</code> membership (array/string) (v0.1.149)</td></tr>
+<tr><td>8</td><td><code>&lt;&lt;</code> <code>&gt;&gt;</code> <code>..</code> <code>..=</code></td><td>bitwise shift (int); <code>..</code>/<code>..=</code> range (exclusive/inclusive, int array) (v0.1.150/157)</td></tr>
+<tr><td>9</td><td><code>+</code> <code>-</code></td><td>numeric; <code>+</code> strings concat; <code>+</code> arrays concat (v0.1.151)</td></tr>
+<tr><td>10</td><td><code>*</code> <code>/</code> <code>%</code></td><td>numeric mul/div/mod; string/array repetition with <code>*</code> int (v0.1.152); int <code>/</code> truncates</td></tr>
+<tr><td>11</td><td><code>**</code></td><td>exponentiation (right-assoc) (v0.1.147)</td></tr>
+<tr><td>12</td><td>unary <code>!</code> <code>-</code> <code>~</code> <code>+</code></td><td><code>!</code> truthiness; <code>-</code> negation; <code>~</code> bitwise not (int) (v0.1.140)</td></tr>
+<tr><td>13</td><td>call <code>f(...)</code>, index <code>a[i]</code> (neg from end), slice <code>a[i:j[:k]]</code> (neg from end), grouping <code>(...)</code></td><td>left-assoc postfix</td></tr>
+</tbody>
+</table>
+<h3 id="ternary-v015">Ternary (v0.1.5)</h3>
+<p><code>cond ? a : b</code> sits **just below <code>||</code> and above <code>=</code>** (<code>||</code> &lt; <code>?:</code> &lt; <code>=</code>). Short-circuit: only the chosen branch is evaluated. Right-associative (<code>a ? b : c ? d : e</code> == <code>a ? b : (c ? d : e)</code>).</p>
+<h3 id="null-coalescing-v0139">Null-coalescing (v0.1.39)</h3>
+<p><code>a ?? b</code> returns <code>a</code> unless <code>a</code> is <code>null</code>/<code>nil</code>, else evaluates <code>b</code>. Short-circuit (<code>b</code> skipped when <code>a</code> non-null); <code>false</code>,<code>0</code>,<code>""</code>,<code>[]</code> do NOT trigger; precedence same as <code>||</code>. (<code>coalesce(...)</code> builtin also.) **<code>a ??= b</code>** null-coalescing assignment (RHS only if <code>a</code> null; <code>a ?? (a=b)</code>). **<code>a?.[i]</code>** optional index (<code>a</code> null -&gt; <code>nil</code>; short-circuit; <code>?.</code>, v0.1.41).</p>
+<h3 id="assignment-lowest-precedence-right-associative">Assignment (lowest precedence, right-associative)</h3>
+<p><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>++</code>, <code>--</code>. Targets: an identifier or an index expression <code>a[i]</code>.</p>
+<p>**<code>++</code> / <code>--</code> (v0.1.1):** C-like semantics. Prefix <code>++x</code>/<code>--x</code> returns the <strong>new</strong> value; postfix <code>x++</code>/<code>x--</code> returns the <strong>old</strong> value; the assignable target (incl. an <code>a[i]</code> index expression) is <strong>evaluated exactly once</strong>; works on <code>int</code> and <code>float</code>; rejected on <code>const</code> and on non-assignable expressions.</p>
+<p>Compound assignment <code>a op= b</code> (<code>+= -= *= /= %= &amp;= |= ^= &lt;&lt;= &gt;&gt;= **=</code>) reads <code>a</code>, applies <code>op</code>, writes back; <code>a[i] op= b</code> evaluates <code>a</code> and <code>i</code> <strong>once</strong> (unlike some C compilers; matches <code>++</code>/<code>--</code>).</p>
+<p>Compound <code>a[i] += x</code> reads <code>a[i]</code>, applies op, writes back. Strings are not mutable: <code>s[i] = ...</code> is an error.</p>
+<h3 id="truthiness">Truthiness</h3>
+<p>Conditions accept any value: <code>false</code>, <code>0</code>, <code>0.0</code>, <code>""</code>, <code>nil</code>, empty array are falsey; everything else is truthy. (<code>if</code>/<code>while</code>/<code>for</code> conditions.)</p>
+<h3 id="equality">Equality</h3>
+<ul>
+<li>numeric: <code>1 == 1.0</code> is <code>true</code>.</li>
+<li><code>string</code> by content; <code>bool</code> by value; <code>array</code> <strong>structural</strong> (recursive), also <code>true</code> for the same array reference; <code>func</code> by identity; <code>nil == nil</code>.</li></ul>
+<hr>
+<h2 id="4-statements">4. Statements</h2>
+<pre class="code"><code>;                                  empty statement (no-op)
+expr;                              expression statement
+type name;                         declaration with default
+type name = expr;                  declaration with initializer
+const type name = expr;            immutable binding (rejects reassignment; shallow)
+var name = expr;                   inferred type (v0.1.143); requires initializer
+const var name = expr;             const inferred binding (v0.1.143)
+type a = 1, b = 2, c;              multi-declarator (v0.1.162)
+var [a, b] = expr;                 array destructuring decl (v0.1.164)
+var [a, ...rest] = expr;           destructuring rest (v0.1.168)
+[a, b] = expr;                     destructuring assignment (v0.1.169)
+{ stmt... }                        block (new scope)
+if (cond) stmt [else stmt]         else binds to nearest if; `else if` chains
+while (cond) stmt
+do stmt while (cond) ;             body runs at least once; break/continue ok
+switch (expr) { ... }              C-style switch (see below)
+for (init; cond; post) stmt        init may be `[const] type name = e;` or expr; cond/post optional
+for (name in array) stmt           for-in: iterate array elements (v0.1.4)
+for (type name in array) stmt      for-in with element type check
+for (i, v in array) stmt           for-in with index (i=int) + value (v0.1.139)
+for (type i, type v in array) stmt for-in index+value with type checks
+for (c in string) stmt             for-in over string chars (1-char strings) (v0.1.142)
+for (i, c in string) stmt          for-in over string with index+char (v0.1.142)
+return [expr];                     inside functions
+break;                             innermost loop (or end current `switch` case chain)
+continue;                          innermost loop (runs `post` in `for`; inside `switch`, targets enclosing loop)
+import "path.alpha";               load another Alpha source file (v0.1.137)
+</code></pre>
+<h3 id="switch-v012"><code>switch</code> (v0.1.2)</h3>
+<pre class="code"><code>switch (expr) {
+    case expr: stmt...            ; break optional; C-style fallthrough otherwise
+    case expr1, expr2, ...: ...   ; multi-value case (v0.1.153)
+    default: stmt...              ; at most one; may appear anywhere
+}
+</code></pre>
+<ul>
+<li><code>expr</code> evaluated once; <code>case</code> expressions evaluated in order; equality uses <code>==</code>. No match + no <code>default</code> =&gt; nothing.</li>
+<li><strong>C-style fallthrough</strong>: after a case body, control continues to the next case unless <code>break</code>. Consecutive <code>case</code> labels share a body.</li>
+<li><code>break</code> ends the switch; <code>continue</code> propagates to an enclosing loop; <code>return</code> works. Cases share one block scope.</li></ul>
+<h3 id="scoping">Scoping</h3>
+<p>Lexical, block-scoped. Inner blocks may <strong>shadow</strong> outer names. Hoisted <strong>top-level</strong> functions see <strong>globals</strong> plus their parameters. Anonymous function expressions and nested (runtime-defined) named functions <strong>capture their defining environment</strong> (closures, v0.1.247): calls run in a child of the captured env, so enclosing locals and parameters are visible; loop bodies get a fresh env per iteration. Top-level function declarations are <strong>hoisted</strong>: a function may call another declared later, and recursion/mutual recursion work.</p>
+<hr>
+<h3 id="import-v01137"><code>import</code> (v0.1.137)</h3>
+<pre class="code"><code class="lang-alpha">import "lib.alpha";
+import "utils/math.alpha";
+</code></pre>
+<ul>
+<li>Loads and executes another <code>.alpha</code> source file.</li>
+<li>Path is a string literal; relative paths resolve against the importing file's directory (absolute paths are supported).</li>
+<li>A module is loaded once per run (cached by normalized path). Re-importing is a no-op.</li>
+<li>Import cycles are detected and reported as runtime errors.</li>
+<li>Missing/unreadable files and parse errors in imported files are reported as runtime errors.</li>
+<li>Imported top-level declarations/statements execute in the current global environment (simple shared-global model; no namespaces/exports).</li>
+<li><code>import</code> is a statement (typically top-level); it may appear where statements are allowed.</li></ul>
+<h2 id="5-functions">5. Functions</h2>
+<ul>
+<li>Parameters may have <strong>default values</strong> (v0.1.141): <code>int f(int a, int b = 10) { ... }</code>. Missing trailing arguments use defaults (evaluated at call time). Required parameters cannot follow default parameters.</li></ul>
+<pre class="code"><code>retType name(paramType p1, paramType p2, ...) { body }
+</code></pre>
+<ul>
+<li><code>retType</code>: <code>int float bool string array func void</code>.</li>
+<li>Parameters are passed by value; <strong>arrays are reference-shared</strong> (mutations to an array argument are visible to the caller).</li>
+<li><code>void</code> functions return nothing; calling one in an expression is an error.</li>
+<li>Non-void functions must <code>return</code> a value on every reachable path; otherwise a runtime error.</li>
+<li>Arity is checked; argument/return types are checked (shallow).</li>
+<li><code>int main() { ... }</code> optional; called after top-level statements; its <code>int</code> return becomes the <strong>process exit code</strong>; it takes no arguments.</li></ul>
+<hr>
+<h2 id="structs-and-methods-v01248">Structs and methods (v0.1.248)</h2>
+<p>User-defined record types with ordered, typed fields.</p>
+<pre class="code"><code>struct Point { int x; int y; }
+</code></pre>
+<ul>
+<li><strong>Fields</strong>: C-style declarations (<code>type name;</code> one per line). Field types may be any Alpha type, including other structs (nesting).</li>
+<li><strong>Literals</strong>: <code>Point{1, 2}</code> (positional, declaration order) and <code>Point{x: 1, y: 2}</code> (keyed). Positional and keyed may be mixed, positional values fill the remaining fields in order. Unset fields get their type's zero value (<code>0</code>, <code>0.0</code>, <code>false</code>, <code>""</code>, <code>[]</code>, <code>nil</code>).</li>
+<li><strong>Declarations</strong>: <code>Point p;</code> (zero-valued), <code>Point p = Point{...};</code>, <code>var p = Point{...};</code> infers <code>struct</code>. Structs are <strong>reference-shared</strong> like arrays (assignment/parameters pass the reference; <code>clone</code> deep-copies).</li>
+<li><strong>Fields</strong>: read <code>p.x</code>, write <code>p.x = 5</code> (coerced to the field type), compound <code>p.x += 1</code>, <code>p.x++</code>/<code>p.x--</code>. Nested: <code>l.b.y</code>.</li>
+<li><strong>Equality</strong>: structural (field-by-field, recursive) like arrays.</li>
+<li><strong>Rendering</strong>: <code>println(p)</code> → <code>Point{x: 1, y: 2}</code>; <code>to_json(p)</code> → <code>{"x":1,"y":2}</code>; <code>type(p)</code> → <code>"struct"</code>; <code>is_struct(p)</code> → <code>true</code>; <code>sizeof</code>/<code>_Alignof</code> report the host <code>StructValue</code> size.</li>
+<li><strong>Methods</strong>: Go-style receiver syntax,  <code>func (p Point) sum() int { return p.x + p.y; }</code>, desugars at parse time to a plain function whose <strong>first parameter is the receiver</strong>, registered under the joined name <code>"Point.sum"</code>. Call it <code>p.sum()</code> (receiver prepended) or as a value (<code>var m = p.sum; m(p)</code>). A func-typed field of the same name wins over the method. Receivers are <strong>passed by value</strong> (mutations inside a method do not stick; mutate through fields on the caller's variable).</li>
+<li><strong>Limits (v0.1.248)</strong>: <code>TYPE_STRUCT</code> checks accept any struct (field types are checked, the struct identity is not); the bytecode VM/AOT fall back to the interpreter for struct literals, field access, and method calls (enum <code>Name.MEMBER</code> access still compiles); no pointers/receivers-by-reference; recursive struct fields are allowed but zero-initialize to <code>nil</code> (no cycles).</li></ul>
+<h2 id="6-built-in-functions">6. Built-in functions</h2>
+<p>Variadic where noted. (All are predefined; cannot be shadowed usefully.)</p>
+<table>
+<thead>
+<tr><th>Builtin</th><th>Signature</th><th>Description</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>print(...)</code></td><td>any -&gt; void</td><td>print args (space-separated), no newline</td></tr>
+<tr><td><code>println(...)</code></td><td>any -&gt; void</td><td>like <code>print</code> + <code>\n</code>; <code>println()</code> empty line</td></tr>
+<tr><td><code>eprint(...)</code></td><td>any -&gt; void</td><td>like <code>print</code> to <strong>stderr</strong> (v0.1.4)</td></tr>
+<tr><td><code>eprintln(...)</code></td><td>any -&gt; void</td><td>like <code>println</code> to <strong>stderr</strong> (v0.1.4)</td></tr>
+<tr><td><code>format(fmt, ...)</code></td><td>string, any... -&gt; string</td><td><code>printf</code>-style <code>%s %d %i %f %g %c %%</code>; no width/precision (v0.1.9)</td></tr>
+<tr><td><code>len(x)</code></td><td>string/array -&gt; int</td><td>length (bytes / element count)</td></tr>
+<tr><td><code>type(x)</code></td><td>any -&gt; string</td><td><code>"int" "float" "bool" "string" "array" "func" "nil"</code></td></tr>
+<tr><td><code>to_string(x)</code></td><td>any -&gt; string</td><td>render (arrays render like <code>[1, "a", true]</code>)</td></tr>
+<tr><td><code>to_int(x)</code></td><td>int/float/bool/string -&gt; int</td><td>truncate float; parse string (error if invalid)</td></tr>
+<tr><td><code>to_float(x)</code></td><td>int/float/bool/string -&gt; float</td><td>widen; parse string</td></tr>
+<tr><td><code>to_bool(x)</code></td><td>any -&gt; bool</td><td>truthiness</td></tr>
+<tr><td><code>to_hex(n)</code> / <code>to_bin(n)</code> / <code>to_oct(n)</code></td><td>int -&gt; string</td><td>lowercase, no prefix, <code>-</code> neg (v0.1.22)</td></tr>
+<tr><td><code>from_hex(s)</code></td><td>string -&gt; int</td><td>optional <code>+/-</code>, <code>0x</code>, invalid rejected (v0.1.22)</td></tr>
+<tr><td><code>to_base(n, base)</code> / <code>from_base(s, base)</code></td><td>... -&gt; ...</td><td>base <code>2..36</code>, <code>0-9a-z</code> (v0.1.23)</td></tr>
+<tr><td><code>to_json(v)</code></td><td>any -&gt; string</td><td>JSON render; escaped strings; <code>func</code>-&gt;<code>null</code>; no inf/nan (v0.1.23)</td></tr>
+<tr><td><code>from_json(s)</code></td><td>string -&gt; any</td><td>JSON parse; <code>null</code>/<code>bool</code>/<code>int</code>/<code>float</code>/<code>string</code>/<code>array</code>; invalid-&gt;error; **object -&gt; <code>[[key,value],...]</code>** (v0.1.24, v0.1.25)</td></tr>
+<tr><td><code>to_json_object(pairs)</code></td><td>array -&gt; string</td><td><code>[[key,value],...]</code>-&gt;JSON object (v0.1.26)</td></tr>
+<tr><td><code>lookup(a, key)</code> / <code>has_key(a, key)</code></td><td>array, any -&gt; ...</td><td><code>[key,value]</code> lookup (v0.1.26)</td></tr>
+<tr><td><code>keys(a)</code> / <code>values(a)</code></td><td>array -&gt; array</td><td>for <code>[key,value]</code> arrays (v0.1.26)</td></tr>
+<tr><td><code>push(a, v)</code></td><td>array, any -&gt; void</td><td>append in place</td></tr>
+<tr><td><code>pop(a)</code></td><td>array -&gt; any</td><td>remove &amp; return last (error if empty)</td></tr>
+<tr><td><code>shift(a)</code></td><td>array -&gt; any</td><td>remove &amp; return first (error if empty) (v0.1.174)</td></tr>
+<tr><td><code>unshift(a, ...v)</code></td><td>array, any... -&gt; void</td><td>prepend values (v0.1.174)</td></tr>
+<tr><td><code>range(n)</code></td><td>int -&gt; array</td><td><code>[0, 1, ..., n-1]</code></td></tr>
+<tr><td><code>range(start, end)</code></td><td>int, int -&gt; array</td><td><code>[start, end)</code> step <code>1</code> (v0.1.8)</td></tr>
+<tr><td><code>range(start, end, step)</code></td><td>int, int, int -&gt; array</td><td><code>step != 0</code>; <code>step</code> sign picks direction; empty if can't advance (v0.1.8)</td></tr>
+<tr><td><code>substring(s, start, len)</code></td><td>string, int, int -&gt; string</td><td>bounds-clamped</td></tr>
+<tr><td><code>contains(s, sub)</code></td><td>string, string -&gt; bool</td><td>substring test</td></tr>
+<tr><td><code>split(s, sep)</code></td><td>string, string -&gt; array</td><td><code>sep</code> non-empty</td></tr>
+<tr><td><code>join(a, sep)</code></td><td>array, string -&gt; string</td><td>elements rendered</td></tr>
+<tr><td><code>trim(s)</code></td><td>string -&gt; string</td><td>strip leading/trailing whitespace</td></tr>
+<tr><td><code>trim_left(s)</code> / <code>trim_right(s)</code></td><td>string -&gt; string</td><td>strip leading / trailing whitespace (v0.1.7)</td></tr>
+<tr><td><code>capitalize(s)</code></td><td>string -&gt; string</td><td>first char upper + rest lower (v0.1.8)</td></tr>
+<tr><td><code>title(s)</code></td><td>string -&gt; string</td><td>capitalize each word, lower rest (v0.1.22)</td></tr>
+<tr><td><code>is_even(n)</code> / <code>is_odd(n)</code></td><td>int -&gt; bool</td><td>(v0.1.9)</td></tr>
+<tr><td><code>upper(s)</code> / <code>lower(s)</code></td><td>string -&gt; string</td><td>ASCII case</td></tr>
+<tr><td><code>replace(s, from, to)</code></td><td>string, string, string -&gt; string</td><td><code>from</code> non-empty</td></tr>
+<tr><td><code>replace(a, old, new)</code></td><td>array, any, any -&gt; array</td><td>replace <strong>all</strong> <code>==</code>; new array (v0.1.20)</td></tr>
+<tr><td><code>replace_once(s, from, to)</code></td><td>string, string, string -&gt; string</td><td>replace <strong>first</strong>; <code>from</code> non-empty (v0.1.21)</td></tr>
+<tr><td><code>split_once(s, sep)</code></td><td>string, string -&gt; array</td><td><code>[before, after]</code> at first <code>sep</code>, else <code>[s]</code>; <code>sep</code> non-empty (v0.1.21)</td></tr>
+<tr><td><code>lines(s)</code></td><td>string -&gt; array</td><td>split <code>\n</code>, tolerate <code>\r\n</code>, no trailing empty (v0.1.21)</td></tr>
+<tr><td><code>words(s)</code></td><td>string -&gt; array</td><td>split on runs of whitespace (v0.1.21)</td></tr>
+<tr><td><code>starts_with(s, prefix)</code></td><td>string, string -&gt; bool</td><td></td></tr>
+<tr><td><code>ends_with(s, suffix)</code></td><td>string, string -&gt; bool</td><td></td></tr>
+<tr><td><code>index_of(s, sub)</code></td><td>string, string -&gt; int</td><td>byte index or <code>-1</code></td></tr>
+<tr><td><code>index_of(a, v)</code></td><td>array, any -&gt; int</td><td>element index or <code>-1</code> (v0.1.2)</td></tr>
+<tr><td><code>repeat(x, n)</code></td><td>string/array, int -&gt; same type</td><td>string or array repeated (array form v0.1.171)</td></tr>
+<tr><td><code>reverse(a)</code></td><td>array -&gt; array | string -&gt; string</td><td>new reversed array, or byte-reversed string (v0.1.4)</td></tr>
+<tr><td><code>slice(a, start, end)</code></td><td>array, int, int -&gt; array</td><td>new sub-array <code>[start, end)</code>, clamped</td></tr>
+<tr><td><code>slice(s, start, end)</code></td><td>string, int, int -&gt; string</td><td>byte-wise <code>[start, end)</code>, clamped (v0.1.6)</td></tr>
+<tr><td><code>ord(s)</code></td><td>string -&gt; int</td><td>byte value of first char; error if empty (v0.1.6)</td></tr>
+<tr><td><code>chr(n)</code></td><td>int -&gt; string</td><td>1-char string for byte <code>n</code> in <code>1..255</code> (v0.1.6)</td></tr>
+<tr><td><code>pad_left(s, width, pad)</code> / <code>pad_right(s, width, pad)</code></td><td>string, int, string -&gt; string</td><td>tile <code>pad</code> to <code>width</code>; no-op if <code>width&lt;=len</code> (v0.1.6)</td></tr>
+<tr><td><code>flatten(a)</code></td><td>array -&gt; array</td><td>one-level flatten of nested arrays into new array (v0.1.6)</td></tr>
+<tr><td><code>flatten_deep(a)</code></td><td>array -&gt; array</td><td>recursive flatten (v0.1.27)</td></tr>
+<tr><td><code>clone(a)</code></td><td>any -&gt; any</td><td>deep copy; arrays recursive; strings immutable; funcs shared (v0.1.27)</td></tr>
+<tr><td><code>nth(a, i)</code> / <code>get(a, i, default)</code></td><td>array, int, ... -&gt; any</td><td>element or <code>null</code> / <code>default</code> (v0.1.27)</td></tr>
+<tr><td><code>coalesce(...)</code></td><td>any... -&gt; any</td><td>first non-<code>null</code>, else <code>null</code> (v0.1.28)</td></tr>
+<tr><td><code>is_empty(x)</code></td><td>any -&gt; bool</td><td><code>""</code>/<code>[]</code>/<code>null</code> (v0.1.28)</td></tr>
+<tr><td><code>is_blank(s)</code></td><td>string -&gt; bool</td><td>empty or whitespace-only (v0.1.28)</td></tr>
+<tr><td><code>take(a, n)</code> / <code>drop(a, n)</code></td><td>array, int -&gt; array</td><td>first <code>n</code> / skip <code>n</code>; new array (v0.1.11)</td></tr>
+<tr><td><code>shuffle(a)</code></td><td>array -&gt; array</td><td>shuffled copy (Fisher-Yates + <code>rand</code>); deterministic after <code>srand</code> (v0.1.11)</td></tr>
+<tr><td><code>pick(a)</code></td><td>array -&gt; any</td><td>random element; error if empty (v0.1.11)</td></tr>
+<tr><td><code>chunk(a, size)</code></td><td>array, int -&gt; array</td><td>split into sub-arrays of <code>size</code>; <code>size&gt;0</code>; new arrays (v0.1.11)</td></tr>
+<tr><td><code>zip(a, b)</code></td><td>array, array -&gt; array</td><td><code>[a[i], b[i]]</code>, <code>min(len)</code>; new arrays (v0.1.12)</td></tr>
+<tr><td><code>enumerate(a)</code></td><td>array -&gt; array</td><td><code>[index, value]</code> (v0.1.12)</td></tr>
+<tr><td><code>frequencies(a)</code></td><td>array -&gt; array</td><td><code>[value, count]</code>, first-occurrence order, <code>==</code> (v0.1.12)</td></tr>
+<tr><td><code>map(a, f)</code></td><td>array, func -&gt; array</td><td><code>f(elem)-&gt;v</code>, new array (v0.1.13)</td></tr>
+<tr><td><code>filter(a, pred)</code></td><td>array, func -&gt; array</td><td><code>pred(elem)-&gt;bool</code>, new array (v0.1.13)</td></tr>
+<tr><td><code>reduce(a, f, init)</code></td><td>array, func, any -&gt; any</td><td><code>acc=f(acc,elem)</code> (v0.1.13)</td></tr>
+<tr><td><code>apply(f, args)</code></td><td>func, array -&gt; any</td><td>call <code>f</code> with args from array (v0.1.13)</td></tr>
+<tr><td><code>find(a, pred)</code></td><td>array, func -&gt; any</td><td>first matching element, else <code>null</code> (v0.1.14)</td></tr>
+<tr><td><code>find_index(a, pred)</code></td><td>array, func -&gt; int</td><td>first matching index, else <code>-1</code> (v0.1.14)</td></tr>
+<tr><td><code>any(a, pred)</code> / <code>some(a, pred)</code></td><td>array, func -&gt; bool</td><td>any (empty -&gt; <code>false</code>) (v0.1.14; <code>some</code> v0.1.38)</td></tr>
+<tr><td><code>all(a, pred)</code> / <code>every(a, pred)</code></td><td>array, func -&gt; bool</td><td>all (empty -&gt; <code>true</code>) (v0.1.14; <code>every</code> v0.1.38)</td></tr>
+<tr><td><code>none(a, pred)</code></td><td>array, func -&gt; bool</td><td>true when no element matches (v0.1.38)</td></tr>
+<tr><td><code>count_if(a, pred)</code></td><td>array, func -&gt; int</td><td>number of elements where <code>pred</code> is truthy (v0.1.38)</td></tr>
+<tr><td><code>for_each(a, f)</code></td><td>array, func -&gt; nil</td><td>calls <code>f(elem)</code> for side effects (v0.1.38)</td></tr>
+<tr><td><code>identity(x)</code></td><td>any -&gt; any</td><td>(v0.1.14)</td></tr>
+<tr><td><code>reject(a, pred)</code></td><td>array, func -&gt; array</td><td>inverse of <code>filter</code> (v0.1.15)</td></tr>
+<tr><td><code>partition(a, pred)</code></td><td>array, func -&gt; array</td><td><code>[matching, non_matching]</code> (v0.1.15)</td></tr>
+<tr><td><code>flat_map(a, f)</code></td><td>array, func -&gt; array</td><td><code>map</code> then one-level <code>flatten</code> (v0.1.15)</td></tr>
+<tr><td><code>sort_by(a, keyfunc)</code></td><td>array, func -&gt; array</td><td>order by keyfunc; keys all num or all string; stable (v0.1.15)</td></tr>
+<tr><td><code>take_while(a, pred)</code> / <code>drop_while(a, pred)</code></td><td>array, func -&gt; array</td><td>take/drop while <code>pred</code> true (v0.1.16)</td></tr>
+<tr><td><code>min_by(a, keyfunc)</code> / <code>max_by(a, keyfunc)</code></td><td>array, func -&gt; any</td><td>element with min/max numeric key; error if empty (v0.1.16)</td></tr>
+<tr><td><code>group_by(a, keyfunc)</code></td><td>array, func -&gt; array</td><td><code>[[key, [elems...]], ...]</code>, first-occurrence (v0.1.17)</td></tr>
+<tr><td><code>count_by(a, keyfunc)</code></td><td>array, func -&gt; array</td><td><code>[[key, count], ...]</code> (v0.1.17)</td></tr>
+<tr><td><code>pairwise(a)</code></td><td>array -&gt; array</td><td><code>[[a0,a1],[a1,a2],...]</code> (v0.1.17)</td></tr>
+<tr><td><code>scan(a, f, init)</code></td><td>array, func, any -&gt; array</td><td>running reduce <code>[init, acc1, ...]</code> (v0.1.17)</td></tr>
+<tr><td><code>rotate(a, n)</code></td><td>array, int -&gt; array</td><td>rotate left <code>n mod len</code> (v0.1.18)</td></tr>
+<tr><td><code>swap(a, i, j)</code></td><td>array, int, int -&gt; void</td><td>mutating swap; bounds-checked (v0.1.18)</td></tr>
+<tr><td><code>interleave(a, b)</code></td><td>array, array -&gt; array</td><td>alternate then append rest (v0.1.18)</td></tr>
+<tr><td><code>window(a, size)</code></td><td>array, int -&gt; array</td><td>sliding window; <code>size&gt;0</code> (v0.1.18)</td></tr>
+<tr><td><code>compact(a)</code></td><td>array -&gt; array</td><td>drop <code>null</code>/<code>nil</code> (v0.1.19)</td></tr>
+<tr><td><code>cartesian(a, b)</code></td><td>array, array -&gt; array</td><td>all <code>[x, y]</code> pairs (v0.1.19)</td></tr>
+<tr><td><code>transpose(a)</code></td><td>array -&gt; array</td><td>transpose array-of-arrays; ragged padded <code>null</code> (v0.1.19)</td></tr>
+<tr><td><code>update(a, i, f)</code></td><td>array, int, func -&gt; void</td><td>mutating <code>a[i]=f(a[i])</code>; bounds-checked (v0.1.19)</td></tr>
+<tr><td><code>set(a, i, v)</code></td><td>array, int, any -&gt; void</td><td>mutating <code>a[i]=v</code>; bounds-checked (v0.1.20)</td></tr>
+<tr><td><code>remove_value(a, v)</code></td><td>array, any -&gt; bool</td><td>remove first <code>==</code>; (v0.1.20)</td></tr>
+<tr><td><code>includes(a, v)</code></td><td>array, any -&gt; bool</td><td>elementwise equality</td></tr>
+<tr><td><code>sort(a)</code></td><td>array -&gt; array</td><td>new sorted array; numbers numeric or strings lexicographic</td></tr>
+<tr><td><code>concat(a, b)</code></td><td>array, array -&gt; array</td><td>new concatenated array (v0.1.3)</td></tr>
+<tr><td><code>sum(a)</code></td><td>array -&gt; number</td><td>numeric sum; <code>int</code> if all <code>int</code>, <code>float</code> if any <code>float</code>, <code>0</code> empty (v0.1.3)</td></tr>
+<tr><td><code>product(a)</code></td><td>array -&gt; number</td><td>numeric product; <code>int</code> if all <code>int</code>, <code>float</code> if any <code>float</code>, <code>1</code> empty (v0.1.7)</td></tr>
+<tr><td><code>average(a)</code></td><td>array -&gt; float</td><td>numeric mean; empty-&gt;error (v0.1.29)</td></tr>
+<tr><td><code>median(a)</code></td><td>array -&gt; float</td><td>sorted middle; even-&gt;avg two middle; empty-&gt;error (v0.1.29)</td></tr>
+<tr><td><code>variance(a)</code></td><td>array -&gt; float</td><td>population variance; empty-&gt;error (v0.1.31)</td></tr>
+<tr><td><code>stdev(a)</code></td><td>array -&gt; float</td><td>population standard deviation; empty-&gt;error (v0.1.31)</td></tr>
+<tr><td><code>mode(a)</code></td><td>array -&gt; any</td><td>most frequent <code>==</code>; ties first-occurrence; empty-&gt;error (v0.1.32)</td></tr>
+<tr><td><code>sample_variance(a)</code> / <code>sample_stdev(a)</code></td><td>array -&gt; float</td><td>sample (n-1); <code>len&gt;=2</code> (v0.1.33)</td></tr>
+<tr><td><code>percentile(a, p)</code></td><td>array, number -&gt; float</td><td><code>p</code> <code>0..100</code>, linear interp; empty-&gt;error (v0.1.33)</td></tr>
+<tr><td><code>iqr(a)</code></td><td>array -&gt; float</td><td>Q3-Q1 (v0.1.34)</td></tr>
+<tr><td><code>zscore(a)</code></td><td>array -&gt; array</td><td><code>(x-mean)/stdev</code> population; <code>stdev=0</code>-&gt;zeros (v0.1.34)</td></tr>
+<tr><td><code>normalize(a)</code></td><td>array -&gt; array</td><td>min-max <code>(x-min)/(max-min)</code>; <code>max==min</code>-&gt;zeros (v0.1.34)</td></tr>
+<tr><td><code>count(a, v)</code></td><td>array, any -&gt; int</td><td>number of elements <code>== v</code> (v0.1.7)</td></tr>
+<tr><td><code>unique(a)</code></td><td>array -&gt; array</td><td>new array, first-occurrence order, <code>==</code> (v0.1.7)</td></tr>
+<tr><td><code>is_null(x)</code></td><td>any -&gt; bool</td><td><code>x</code> is <code>null</code>/<code>nil</code> (v0.1.3)</td></tr>
+<tr><td><code>is_int(x)</code> / <code>is_float(x)</code> / <code>is_bool(x)</code> / <code>is_string(x)</code> / <code>is_array(x)</code> / <code>is_func(x)</code> / <code>is_struct(x)</code></td><td>any -&gt; bool</td><td>type predicate (v0.1.7; <code>is_struct</code> v0.1.248)</td></tr>
+<tr><td><code>first(a)</code> / <code>last(a)</code></td><td>array -&gt; any</td><td>first/last element; error if empty (v0.1.5)</td></tr>
+<tr><td><code>insert(a, i, v)</code></td><td>array, int, any -&gt; void</td><td>insert <code>v</code> at <code>i</code>, shift right; mutating; <code>i</code> clamped <code>[0,len]</code> (v0.1.5)</td></tr>
+<tr><td><code>remove(a, i)</code></td><td>array, int -&gt; any</td><td>remove &amp; return element <code>i</code>, shift left; mutating; bounds-checked (v0.1.5)</td></tr>
+<tr><td><code>abs(x)</code></td><td>number -&gt; number</td><td></td></tr>
+<tr><td><code>min(...)</code> / <code>max(...)</code></td><td>number... (n&gt;=1) -&gt; number</td><td>variadic (v0.1.10); <code>int</code> if all <code>int</code>, <code>float</code> otherwise</td></tr>
+<tr><td><code>clamp(x, lo, hi)</code></td><td>number, number, number -&gt; number</td><td></td></tr>
+<tr><td><code>lerp(a, b, t)</code></td><td>number, number, number -&gt; float</td><td>linear interpolation <code>a + (b-a)*t</code> (v0.1.167)</td></tr>
+<tr><td><code>sqrt(x)</code></td><td>number -&gt; float</td><td>error if <code>x &lt; 0</code></td></tr>
+<tr><td><code>pow(a, b)</code></td><td>number, number -&gt; float</td><td></td></tr>
+<tr><td><code>floor(x)</code> / <code>ceil(x)</code> / <code>round(x)</code></td><td>number -&gt; float</td><td></td></tr>
+<tr><td><code>round(x, n)</code></td><td>number, int -&gt; float</td><td><code>round(x)</code> + <code>round(x, digits)</code> (v0.1.30)</td></tr>
+<tr><td><code>to_fixed(x, n)</code></td><td>number, int -&gt; string</td><td><code>n</code> decimals, <code>n&gt;=0</code> (v0.1.30)</td></tr>
+<tr><td><code>trunc(x)</code></td><td>number -&gt; float</td><td>drop fractional part (v0.1.9)</td></tr>
+<tr><td><code>rand()</code></td><td>-&gt; float</td><td><code>[0, 1)</code> (v0.1.10)</td></tr>
+<tr><td><code>rand_int(lo, hi)</code></td><td>int, int -&gt; int</td><td><code>[lo, hi)</code>; error <code>lo &gt;= hi</code> (v0.1.10)</td></tr>
+<tr><td><code>srand(seed)</code></td><td>int -&gt; void</td><td>seed C PRNG; deterministic reset (v0.1.10)</td></tr>
+<tr><td><code>sign(x)</code></td><td>number -&gt; int</td><td><code>-1</code> / <code>0</code> / <code>1</code> (v0.1.8)</td></tr>
+<tr><td><code>gcd(a, b)</code> / <code>lcm(a, b)</code></td><td>int, int -&gt; int</td><td>non-negative; <code>gcd(0,0)=0</code>, <code>lcm(0,x)=0</code> (v0.1.8)</td></tr>
+<tr><td><code>assert(cond[, msg])</code></td><td>bool[, string] -&gt; void</td><td>runtime error if falsey</td></tr>
+<tr><td><code>assert_eq(a, b)</code></td><td>any, any -&gt; void</td><td>runtime error if not equal</td></tr>
+<tr><td><code>read_line()</code></td><td>-&gt; string</td><td>read one line from stdin (no <code>\n</code>)</td></tr>
+<tr><td><code>read_file(path)</code></td><td>string -&gt; string</td><td>file contents; error if cannot open (v0.1.35)</td></tr>
+<tr><td><code>write_file(path, content)</code></td><td>string, string -&gt; bool</td><td>create/truncate; <code>bool</code> (v0.1.35)</td></tr>
+<tr><td><code>append_file(path, content)</code></td><td>string, string -&gt; bool</td><td>append; <code>bool</code> (v0.1.35)</td></tr>
+<tr><td><code>file_exists(path)</code></td><td>string -&gt; bool</td><td>(v0.1.35)</td></tr>
+<tr><td><code>read_lines(path)</code></td><td>string -&gt; array</td><td>file lines; error if cannot open (v0.1.35)</td></tr>
+<tr><td><code>args()</code></td><td>-&gt; array</td><td>CLI args after the file (strings)</td></tr>
+<tr><td><code>cwd()</code></td><td>-&gt; string</td><td>current working directory</td></tr>
+<tr><td><code>now()</code></td><td>-&gt; int</td><td>epoch seconds (<code>time(NULL)</code>)</td></tr>
+<tr><td><code>exit(code)</code></td><td>int -&gt; !</td><td>exit process immediately</td></tr>
+<tr><td><code>win32_msgbox(title, text)</code></td><td>string, string -&gt; void</td><td>Windows message box; error elsewhere (v0.1.175)</td></tr>
+<tr><td><code>win32_shell_open(path)</code></td><td>string -&gt; void</td><td>open path via Windows shell; error elsewhere (v0.1.175)</td></tr>
+</tbody>
+</table>
+<hr>
+<h2 id="7-memory-safety">7. Memory &amp; safety</h2>
+<ul>
+<li><strong>No manual memory management.</strong> No <code>malloc</code>/<code>free</code>, no pointers, no null deref. Everything lives in an arena freed once when the program ends.</li>
+<li><strong>No undefined behavior</strong> in safe Alpha code. Integer division/modulo by zero, array/string index out of bounds, type mismatch, calling a non-function, wrong arity, use of undeclared/unassigned names, <code>return</code> outside a function, <code>break</code>/<code>continue</code> outside a loop, missing return, all are <strong>runtime errors</strong> (not silent corruption). Integer overflow follows the host C compiler (not trapped in this subset).</li>
+<li><strong>Immutable strings</strong>; <strong>bounds-checked</strong> indexing; strings/arrays copied where it matters.</li></ul>
+<hr>
+<h2 id="8-errors">8. Errors</h2>
+<ul>
+<li><strong>Lexical errors</strong>: <code>file:line:col: parse error: ...</code>.</li>
+<li><strong>Parse errors</strong>: <code>file:line:col: parse error: ...</code>.</li>
+<li><strong>Runtime errors</strong>: <code>alpha: runtime error at line N: ...</code> (stderr, exit 1).</li>
+<li><strong>Exceptions (v0.1.36)</strong>: <code>try { } catch (e) { }</code>, <code>throw e;</code>. Nested innermost; <code>e</code> = message <code>string</code>. <strong>Uncaught</strong> -&gt; stderr + exit 1. **<code>finally</code>** (v0.1.42): optional <code>try {} catch{} finally {}</code>, always runs. try/catch/throw/finally; <code>enum</code> (v0.1.37, v0.1.42); <code>typedef</code> (v0.1.43); <code>sizeof</code> (v0.1.44); empty statement <code>;</code> (v0.1.45); C-style hex literals <code>0x</code>/<code>0X</code> (v0.1.46); C11 integer suffixes <code>u</code>/<code>l</code>/<code>ll</code> (v0.1.47); C11 <code>_Alignof</code> (v0.1.48); C11 <code>_Bool</code> (v0.1.49); C-style <code>NULL</code> alias (v0.1.50); C11 <code>_Noreturn</code> (v0.1.51); <code>nil</code> alias (v0.1.52); <code>inline</code> (v0.1.53); C11 <code>_Thread_local</code> (v0.1.54); C11 <code>_Atomic</code> (v0.1.55); C <code>static</code> (v0.1.56); C <code>register</code> (v0.1.57); binary literals <code>0b</code>/<code>0B</code> (v0.1.58); C <code>volatile</code> (v0.1.59); C <code>extern</code> (v0.1.60); C <code>auto</code> (v0.1.61); C99 <code>__func__</code> (v0.1.62); C <code>__LINE__</code> (v0.1.63); octal literals <code>0o</code>/<code>0O</code> (v0.1.64); <code>_Static_assert</code> (v0.1.65); <code>char</code> alias (v0.1.66); <code>double</code>/<code>long</code> aliases (v0.1.67); <code>short</code>/<code>signed</code>/<code>unsigned</code> (v0.1.68); C99 <code>restrict</code> (v0.1.69); C <code>__FILE__</code> (v0.1.70); <code>__FUNCTION__</code>/<code>__PRETTY_FUNCTION__</code> (v0.1.71); <code>__ALPHA__</code> (v0.1.72); iso646 <code>and</code>/<code>or</code>/<code>not</code> (v0.1.73), <code>not_eq</code> (v0.1.74); <code>__COUNTER__</code> (v0.1.78); digit separators <code>_</code> (v0.1.79); unary plus (v0.1.80); <code>__STDC__</code> (v0.1.81); shebang <code>#!</code> (v0.1.82); <code>getenv</code> (v0.1.83); <code>hex</code>/<code>bin</code>/<code>oct</code>/<code>unhex</code> aliases (v0.1.84); <code>is_alpha</code>/<code>is_digit</code>/<code>is_space</code>/<code>is_alnum</code> (v0.1.85); <code>is_upper</code>/<code>is_lower</code> (v0.1.86); <code>chars</code> (v0.1.87); <code>count</code> on strings (v0.1.88); <code>ltrim</code>/<code>rtrim</code> (v0.1.89); <code>contains</code> on arrays (v0.1.90); <code>str</code> alias (v0.1.91); <code>is_numeric</code> (v0.1.92); <code>ascii</code> alias (v0.1.93); <code>last_index_of</code> (v0.1.94); <code>swapcase</code> (v0.1.95); <code>empty</code> alias (v0.1.96); <code>head</code> alias (v0.1.97); <code>size</code> alias (v0.1.98); <code>puts</code> alias (v0.1.99); <code>is_positive</code>/<code>is_negative</code>/<code>is_zero</code> (v0.1.100); <code>contains_key</code> alias (v0.1.101); <code>panic</code> (v0.1.102); <code>echo</code>/<code>warn</code> aliases (v0.1.103); <code>boolean</code>/<code>integer</code>/<code>number</code> (v0.1.104); <code>append</code> alias (v0.1.105); <code>is_nil</code> alias (v0.1.106); <code>is_number</code> (v0.1.107); <code>is_boolean</code> alias (v0.1.108); <code>is_list</code> alias (v0.1.109); <code>is_function</code> alias (v0.1.110); <code>strip</code> alias (v0.1.111); <code>lstrip</code>/<code>rstrip</code> aliases (v0.1.112); <code>is_integer</code> alias (v0.1.113); <code>is_str</code> alias (v0.1.114); <code>lowercase</code>/<code>uppercase</code> aliases (v0.1.115); <code>is_num</code> alias (v0.1.116); <code>avg</code> alias (v0.1.117); <code>typeof</code> alias (v0.1.118); <code>randint</code> alias (v0.1.119); <code>get_env</code> alias (v0.1.120); <code>index</code> alias (v0.1.121); <code>has</code> alias (v0.1.122); <code>is_none</code> alias (v0.1.123); <code>sorted</code> alias (v0.1.124); <code>reversed</code> alias (v0.1.125); <code>uniq</code> alias (v0.1.126); <code>strlen</code> alias (v0.1.127); <code>remove_at</code> alias (v0.1.128); <code>substr</code> alias (v0.1.129); <code>startswith</code>/<code>endswith</code> aliases (v0.1.130); <code>to_upper</code>/<code>to_lower</code> aliases (v0.1.131); <code>to_str</code> alias (v0.1.132); <code>parse_int</code>/<code>parse_float</code> aliases (v0.1.133); <code>parse_bool</code> alias (v0.1.134); <code>stringify</code> alias (v0.1.135); <code>rfind</code> alias (v0.1.136); trailing comma in array literals (v0.1.75); trailing comma in params/calls (v0.1.76); trailing comma in enums (v0.1.77)</li>
+<li>A program that can't be opened: <code>alpha: cannot open '...'</code> (exit 2).</li>
+<li>Usage error (no file): prints usage (exit 2).</li></ul>
+<hr>
+<h2 id="9-entry-point-cli">9. Entry point &amp; CLI</h2>
+<pre class="code"><code>alpha &lt;file.alpha&gt; [args...]
+</code></pre>
+<p>Top-level statements run first (in order), then <code>int main()</code> if defined. <code>args()</code> returns the <code>args...</code>. <code>main</code>'s <code>int</code> return sets exit code.</p>
+<hr>
+<h2 id="10-grammar-ebnf-sketch">10. Grammar (EBNF sketch)</h2>
+<pre class="code"><code>program      = { stmt } ;
+stmt         = block | if | while | doWhile | for | switch | return | break | continue
+             | funcDecl | varDecl | exprStmt ;
+block        = "{" { stmt } "}" ;
+switch       = "switch" "(" expr ")" "{" { caseClause } "}" ;
+caseClause   = ( "case" expr ":" | "default" ":" ) { stmt } ;
+funcDecl     = type IDENT "(" [ param { "," param } ] ")" block ;
+param        = type IDENT ;
+varDecl      = [ "const" ] type IDENT [ "=" expr ] ";" ;
+type         = ("int"|"float"|"bool"|"string"|"array"|"func"|"void") [ "[]" ]
+             | ("int"|"float"|"bool"|"string") "[" "]" ;   (* array spellings *)
+if           = "if" "(" expr ")" stmt [ "else" stmt ] ;
+while        = "while" "(" expr ")" stmt ;
+doWhile      = "do" stmt "while" "(" expr ")" ";" ;
+for          = "for" "(" [forInit] ";" [expr] ";" [expr] ")" stmt ;
+forInit      = varDeclNoSemi | expr ;
+forIn        = "for" "(" [type] IDENT "in" expr ")" stmt ;   (* disambiguated from `for` by backtracking *)
+return       = "return" [ expr ] ";" ;
+exprStmt     = expr ";" ;
+
+expr         = assign ;
+assign       = or [ ("="|"+="|"-="|"*="|"/="|"%="|"&amp;="|"|="|"^="|"&lt;&lt;="|"&gt;&gt;="|"**="|"??=") assign ]
+             | or ("++"|"--") | ("++"|"--") unary ;   (* prefix handled in unary *)
+or           = and { "||" and } ;
+and          = equality { "&amp;&amp;" equality } ;
+equality     = relational { ("=="|"!=") relational } ;
+relational   = additive { ("&lt;"|"&lt;="|"&gt;"|"&gt;=") additive } ;
+additive     = multiplicative { ("+"|"-") multiplicative } ;
+multiplicative = unary { ("*"|"/"|"%") unary } ;
+unary        = ("!"|"-") unary | ("++"|"--") unary | postfix ;
+postfix      = primary { call | index } ;
+call         = "(" [ expr { "," expr } ] ")" ;
+index        = "[" expr "]" ;
+primary      = INT | FLOAT | STRING | "true" | "false" | IDENT
+             | "(" expr ")" | "[" [ expr { "," expr } ] "]" ;
+</code></pre>
+
+    </article>
+    <nav class="prevnext" aria-label="Page pagination">
+      <a href="samples.html" rel="prev"><span class="pn-label">Previous</span>Samples</a>
+      <a class="next" href="builtins.html" rel="next"><span class="pn-label">Next</span>Builtins</a>
+    </nav>
+
+    <footer class="pagefoot">
+      <p>Generated from <code>LANGUAGE.md</code></p>
+      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.249</p>
+    </footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

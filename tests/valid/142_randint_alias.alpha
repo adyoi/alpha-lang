@@ -1,0 +1,7 @@
+srand(42);
+int a = randint(1, 10);
+srand(42);
+int b = rand_int(1, 10);
+println(a);
+println(b);
+println(a == b);

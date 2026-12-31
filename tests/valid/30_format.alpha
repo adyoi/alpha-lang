@@ -1,0 +1,12 @@
+println(format("Hello %s!", "world"));
+println(format("%d + %d = %d", 2, 3, 5));
+println(format("%i", 42));
+println(format("%f", 3.14159));
+println(format("%g", 3.14159));
+println(format("%c%c%c", 65, 66, 67));
+println(format("100%% sure"));
+println(format("no args here"));
+println(format("%s=%d", "x", 9));
+println(format("literal %s", "%not-a-spec"));
+println(format("%s", true));
+println(format("%d", 1.9));

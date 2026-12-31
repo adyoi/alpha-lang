@@ -1,0 +1,15 @@
+string name = "Alpha";
+println("Hello, " + name + "!");
+
+println("length of '" + name + "': " + to_string(len(name)));
+println("first char: " + name[0]);
+
+array words = split("the quick brown fox", " ");
+println("words: " + to_string(words));
+println("rejoined: " + join(words, "-"));
+println("contains 'quick': " + to_string(contains("the quick brown fox", "quick")));
+println("upper: " + upper(name));
+println("lower: " + lower(name));
+println("trim: '" + trim("   padded   ") + "'");
+println("replace: " + replace("a b c", " ", "_"));
+println("substring: " + substring("alphabet", 0, 5));

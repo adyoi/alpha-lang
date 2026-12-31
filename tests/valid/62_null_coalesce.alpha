@@ -1,0 +1,4 @@
+println(null ?? 5); println(1 ?? 5); println("" ?? "x"); println(false ?? true); println(0 ?? 9); println([] ?? [1]);
+array a; println(a ?? [9]);
+bool called = false; println(1 ?? (called = true)); println(called); println(null ?? (called = true)); println(called);
+println(null ?? null ?? 7); println(2 ?? null); println((null ?? 3) + 1);

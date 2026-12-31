@@ -1,0 +1,44 @@
+int x = 2;
+switch (x) {
+  case 1, 2, 3:
+    println("small");
+    break;
+  case 4, 5:
+    println("mid");
+    break;
+  default:
+    println("other");
+}
+
+x = 5;
+switch (x) {
+  case 1, 2, 3:
+    println("small");
+    break;
+  case 4, 5:
+    println("mid");
+    break;
+  default:
+    println("other");
+}
+
+x = 9;
+switch (x) {
+  case 1, 2, 3:
+    println("small");
+    break;
+  case 4, 5:
+    println("mid");
+    break;
+  default:
+    println("other");
+}
+
+string s = "b";
+switch (s) {
+  case "a", "b", "c":
+    println("abc");
+    break;
+  default:
+    println("no");
+}

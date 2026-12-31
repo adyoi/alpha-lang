@@ -1,0 +1,3 @@
+println(head([10, 20, 30]));
+println(head(["a", "b"]));
+println(first([1]));

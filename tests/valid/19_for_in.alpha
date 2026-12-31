@@ -1,0 +1,21 @@
+array a = ["x", "y", "z"];
+for (s in a) { print(s); } println("");
+for (string t in a) { print(t); } println("");
+for (int n in [1, 2, 3, 4]) { print(n); } println("");
+
+// classic for still works
+for (int i = 0; i < 3; i = i + 1) { print(i); } println("");
+
+// break / continue
+for (n in [1, 2, 3, 4, 5]) { if (n == 2) { continue; } if (n == 4) { break; } print(n); } println("");
+
+// iterable evaluated once; new scope per iteration
+for (x in [1, 2, 3]) { print(x); } println("");
+
+// nested for-in
+for (row in [[1, 2], [3, 4]]) { for (v in row) { print(v); } println(""); }
+
+// empty array
+int count = 0;
+for (x in []) { count = count + 1; }
+println(count);

@@ -1,0 +1,13 @@
+println(to_string(42));
+println(to_string(2.5));
+println(to_string([1, "a"]));
+println(to_string(true));
+println(ord("A"));
+println(chr(66));
+println(is_even(4));
+println(is_odd(4));
+println(is_positive(-2));
+println(is_negative(-2));
+println(is_zero(0));
+println(is_zero(0.0));
+println("n=" + to_string(7));

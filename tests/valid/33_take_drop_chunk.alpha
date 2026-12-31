@@ -1,0 +1,5 @@
+array a = [1, 2, 3, 4, 5];
+println(take(a, 2)); println(take(a, 99)); println(take(a, 0)); println(take(a, -1));
+println(drop(a, 2)); println(drop(a, 99)); println(drop(a, 0));
+println(chunk(a, 2)); println(chunk(a, 3)); println(chunk(a, 99)); println(chunk([], 2));
+println(a);   // unchanged

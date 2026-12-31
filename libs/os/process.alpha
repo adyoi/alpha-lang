@@ -1,0 +1,20 @@
+// OS process/env scaffold
+
+string os_getenv(string name) {
+    var v = getenv(name);
+    if (v == nil) { return ""; }
+    return v;
+}
+
+array os_args() {
+    return args();
+}
+
+string os_cwd() {
+    return cwd();
+}
+
+// TODO(binding): spawn/process_wait/kill/signals/pipe
+array os_exec(string _cmd, array _argv) {
+    return [false, "TODO(binding): process execution"];
+}

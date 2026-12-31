@@ -1,0 +1,5 @@
+var x = true ? 1 : 2;
+var y = false ? 1 : 2;
+println(x);
+println(y);
+println((3 > 2) ? "yes" : "no");

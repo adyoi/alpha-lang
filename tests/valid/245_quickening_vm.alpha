@@ -1,0 +1,12 @@
+var counter = 0;
+for (var i = 0; i < 100; i = i + 1) {
+  counter = counter + i;
+}
+println(counter);
+int f(int x) { return x + counter; }
+println(f(5));
+counter = 10;
+println(f(5));
+var s = "";
+for (var j = 0; j < 5; j = j + 1) { s = s + "x"; }
+println(s);

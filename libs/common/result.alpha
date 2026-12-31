@@ -1,0 +1,48 @@
+// Common result helpers (pure Alpha).
+// Convention: [ok, value_or_error].
+// Alpha has no generics, so this module models an int result and a string
+// result; `res[1]` is an int for ok() and a string for err().
+
+array ok(int value) {
+    return [true, value];
+}
+
+array ok_str(string value) {
+    return [true, value];
+}
+
+array ok_bool(bool value) {
+    return [true, value];
+}
+
+array err(string message) {
+    return [false, message];
+}
+
+bool is_ok(array res) {
+    return len(res) == 2 && res[0] == true;
+}
+
+bool is_err(array res) {
+    return len(res) == 2 && res[0] == false;
+}
+
+int unwrap_or(array res, int fallback) {
+    if (is_ok(res)) { return res[1]; }
+    return fallback;
+}
+
+string unwrap_or_str(array res, string fallback) {
+    if (is_ok(res)) { return res[1]; }
+    return fallback;
+}
+
+bool unwrap_or_bool(array res, bool fallback) {
+    if (is_ok(res)) { return res[1]; }
+    return fallback;
+}
+
+string error_message(array res) {
+    if (is_err(res)) { return res[1]; }
+    return "";
+}

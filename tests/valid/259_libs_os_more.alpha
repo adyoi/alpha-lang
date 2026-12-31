@@ -1,0 +1,20 @@
+import "../../libs/os/path.alpha";
+import "../../libs/os/env.alpha";
+import "../../libs/os/time.alpha";
+
+println(path_is_absolute("/a/b"));
+println(path_is_absolute("C:\\x"));
+println(path_is_absolute("rel/x"));
+println(path_dirname("a/b/c.txt"));
+println(path_dirname("/a.txt"));
+println(path_dirname("c.txt"));
+println(path_basename("a/b/c.txt"));
+println(path_ext("archive.tar.gz"));
+println(path_stem("a/b/c.txt"));
+println(path_join("dir", "sub/x.txt"));
+println(path_join("dir/", "x.txt"));
+println(path_normalize("a/./b/../c"));
+println(path_normalize("/a//b/"));
+println(env_has("TEMP"));
+println(env_get("ALPHA_NOPE_XYZ", "fb"));
+println(now_seconds() > 0);

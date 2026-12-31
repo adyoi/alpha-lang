@@ -1,0 +1,9 @@
+println(zip([1, 2, 3], ["a", "b"]));
+println(zip([], [1]));
+println(take([1, 2, 3, 4], 2));
+println(take([1, 2], 10));
+println(take([1, 2], -1));
+println(drop([1, 2, 3, 4], 2));
+println(drop([1, 2], 10));
+println(chunk([1, 2, 3, 4, 5], 2));
+println(chunk([], 3));

@@ -1,0 +1,22 @@
+var x = 10;
+var s = "hi";
+var b = true;
+var f = 1.5;
+var arr = [1, 2];
+println(x);
+println(s);
+println(b);
+println(f);
+println(arr);
+println(type(x));
+println(type(s));
+println(type(arr));
+
+const var c = 42;
+println(c);
+
+for (var i = 0; i < 3; i = i + 1) { println(i); }
+
+int sum = 0;
+for (var v in [7, 8, 9]) { sum = sum + v; }
+println(sum);

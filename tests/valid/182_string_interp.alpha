@@ -1,0 +1,11 @@
+string name = "Alpha";
+int a = 2;
+int b = 3;
+println("hello ${name}");
+println("${a} + ${b} = ${a + b}");
+println("nested ${"ok"}");
+println("bool=${true}");
+println("arr=${[1, 2, 3]}");
+println("type=${type(name)}");
+println("dollar $5");
+println("calc ${(10 + 5) * 2}");

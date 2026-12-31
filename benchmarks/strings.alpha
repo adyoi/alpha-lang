@@ -1,0 +1,10 @@
+// Benchmark: array and string building.
+var parts = [];
+for (var i = 0; i < 2000; i = i + 1) {
+    push(parts, to_string(i));
+}
+var s = "";
+for (var p in parts) {
+    s = s + p;
+}
+println(len(s));

@@ -1,0 +1,6 @@
+try { println("t"); } catch (e) { println("c"); } finally { println("F1"); }
+try { throw "x"; } catch (e) { println("c"); } finally { println("F2"); }
+try { println("body"); } catch (e) { println("nope"); } finally { println("fin"); }
+int f() { try { return 1; } catch (e) { return 2; } finally { println("cleanup"); } }
+println(f());
+try { println("ok"); } catch (e) { println("nope"); }

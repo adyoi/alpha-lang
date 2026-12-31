@@ -1,0 +1,6 @@
+println(flatten([1, [2, [3]], 4]));            // one level
+println(flatten_deep([1, [2, [3, [4]]], 5]));   // recursive
+array orig = [1, [2, 3], [4, [5]]]; array c = clone(orig); println(c);
+push(c[1], 99); println(orig); println(c); println(orig == c);
+println(nth([10, 20, 30], 1)); println(nth([10, 20, 30], 9)); println(nth([10, 20, 30], -1));
+println(get([10, 20, 30], 1, -1)); println(get([10, 20, 30], 9, -1)); println(get([10, 20, 30], -5, 42));

@@ -1,0 +1,24 @@
+// Redefining a global (e.g. the same loop variable name in several loops)
+// must reuse the existing global slot, not shadow it with a stale one.
+int total = 0;
+for (int k = 0; k < 10; k = k + 1) { total = total + k; }
+println(total); // 45
+
+int found = -1;
+for (int k = 0; k < 100; k = k + 1) {
+    if (k == 7) { found = k; break; }
+}
+println(found); // 7
+
+int evens = 0;
+for (int k = 0; k < 10; k = k + 1) {
+    if (k % 2 != 0) { continue; }
+    evens = evens + 1;
+}
+println(evens); // 5
+
+// plain redefinition at top level
+int v = 1;
+println(v);
+int v = 2;
+println(v);

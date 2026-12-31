@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Alpha 0.1.249</title>
+<meta name="description" content="Roadmap · Alpha language docs (v0.1.249)">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>%CE%B1</text></svg>">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.249</span></a>
+  <span class="spacer"></span>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Documentation">
+    <div class="search">
+      <label class="sr-only" for="search-box">Search the docs</label>
+      <input id="search-box" type="search" placeholder="Search docs" autocomplete="off">
+      <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
+    </div>
+    <ul class="nav-list">
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-home">Home</p>
+        <ul class="nav-items" aria-labelledby="navgroup-home">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-start">Start</p>
+        <ul class="nav-items" aria-labelledby="navgroup-start">
+          <li><a class="nav-link" href="getting-started.html">Getting Started</a></li>
+          <li><a class="nav-link" href="cli.html">CLI Reference</a></li>
+          <li><a class="nav-link" href="samples.html">Samples</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-language">Language</p>
+        <ul class="nav-items" aria-labelledby="navgroup-language">
+          <li><a class="nav-link" href="language.html">Language Reference</a></li>
+          <li><a class="nav-link" href="builtins.html">Builtins</a></li>
+          <li><a class="nav-link" href="libraries.html">Libraries</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-project">Project</p>
+        <ul class="nav-items" aria-labelledby="navgroup-project">
+          <li><a class="nav-link" href="roadmap.html" aria-current="page">Roadmap</a></li>
+          <li><a class="nav-link" href="testing.html">Testing</a></li>
+          <li><a class="nav-link" href="audit.html">Audit</a></li>
+          <li><a class="nav-link" href="assumptions.html">Assumptions</a></li>
+          <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <section class="toc" aria-labelledby="tochead">
+      <p class="nav-head" id="tochead">On this page</p>
+      <ul>
+        <li><a class="lv2" href="#goal">Goal</a></li>
+        <li><a class="lv2" href="#phase-1-foundation-incremental">Phase 1 (foundation, incremental)</a></li>
+        <li><a class="lv2" href="#phase-2-bytecode-compiler-coverage">Phase 2 (bytecode compiler coverage)</a></li>
+        <li><a class="lv2" href="#phase-3-ir-optimizer">Phase 3 (IR + optimizer)</a></li>
+        <li><a class="lv2" href="#phase-4-aot-to-cnative">Phase 4 (AOT to C/native)</a></li>
+        <li><a class="lv2" href="#phase-5-jit">Phase 5 (JIT)</a></li>
+        <li><a class="lv2" href="#safetyconstraints">Safety/constraints</a></li>
+        <li><a class="lv2" href="#positioning-alpha-vs-go-vs-rust-vs-blood">Positioning: Alpha vs Go vs Rust vs Blood</a></li>
+        <li><a class="lv2" href="#direction-one-step-ahead-2027">Direction: one step ahead (2027)</a></li>
+      </ul>
+    </section>
+
+  </nav>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <main class="content" id="main">
+    <article class="doc">
+<h1 id="compilervmaotjit-roadmap-alpha">Compiler/VM/AOT/JIT Roadmap (Alpha)</h1>
+<h2 id="goal">Goal</h2>
+<p>Add an execution pipeline alongside the existing tree-walk interpreter (default remains stable).</p>
+<h2 id="phase-1-foundation-incremental">Phase 1 (foundation, incremental)</h2>
+<ul>
+<li>Bytecode chunk + constants + disassembler (debug)</li>
+<li><ul>
+<li>literals, globals, locals, arithmetic, comparisons, print, if/while/block</li></ul>
+</li>
+<li><code>--vm</code> CLI mode (fallback to interpreter on unsupported nodes)</li></ul>
+<h2 id="phase-2-bytecode-compiler-coverage">Phase 2 (bytecode compiler coverage)</h2>
+<ul>
+<li>functions/calls/returns</li>
+<li>arrays/strings/index/assign</li>
+<li>for/for-in/switch/try (or explicit unsupported errors)</li></ul>
+<p>Status: <strong>mostly done.</strong> Supported in the VM subset: if/while/do-while/for, break/continue, switch, compound assignment, <code>++</code>/<code>--</code>, bitwise ops, print/println, top-level functions with parameters, locals, recursion, mutual recursion and return values (<code>CALL</code>/<code>RETURN</code>/<code>GET_LOCAL</code>/<code>SET_LOCAL</code>), array literals, array/string indexing, index assignment, and <code>len()</code>/<code>BUILTIN</code> calls (<code>NEW_ARRAY</code>/<code>GET_INDEX</code>/<code>SET_INDEX</code>/<code>LEN</code>/<code>BUILTIN</code>; see <code>BUILTINS.md</code> for the interpreter's builtin set), and <code>for-in</code> at top level and inside functions (<code>for (var x in xs)</code> / <code>for (var x, i in xs)</code> over arrays and strings). Default parameter values, function values, and compound index assignment fall back to the interpreter. <strong>try/catch/finally: done (v0.1.246)</strong>, <code>PUSH_HANDLER</code>/<code>THROW</code>/<code>POP_HANDLER</code>/<code>POP_HANDLERS</code>/<code>FIN_DONE</code>; runtime errors and <code>throw</code> dispatch to the innermost unfired handler; <code>return</code> inside try-with-finally resumes via <code>FIN_DONE</code>; <code>break</code>/<code>continue</code> pop handlers opened since the enclosing loop/switch. The VM also propagates the auto-called <code>main()</code> exit code (<code>EXIT_MAIN</code>).</p>
+<h2 id="phase-3-ir-optimizer">Phase 3 (IR + optimizer)</h2>
+<ul>
+<li>IR (basic blocks + SSA-lite or simple CFG)</li>
+<li>passes: const fold, dead code elim, copy prop, jump threading (small)</li>
+<li>emit bytecode from IR</li></ul>
+<p>Status: <strong>largely done.</strong> IR module wraps the compiled chunk; implemented passes: constant folding (fixpoint, jump-target aware, length-preserving via <code>BC_OP_NOP</code>), constant-branch folding, dead-code elimination (reachability from offset 0, unreachable instructions NOP'd), jump threading (including dropping jumps to the next instruction), peepholes (<code>DUP; POP</code>, discarded constants, self-assignment, unary folding, equality negation, self-store), basic-block-local copy propagation, NOP compaction with jump/call relocation (<code>ir_compact</code>), and a stack-depth verifier (<code>ir_verify</code>, also exposed as <code>alpha --verify</code>). They run on the <code>--disasm</code>, <code>--vm</code>, and <code>--aot-c</code> paths via <code>ir_optimize()</code>. Next: a real CFG-backed IR instead of chunk-backed rewriting, and superinstruction fusion.</p>
+<h2 id="phase-4-aot-to-cnative">Phase 4 (AOT to C/native)</h2>
+<ul>
+<li>lower IR/bytecode to C source</li>
+<li>compile generated C with system compiler (cc/gcc/clang)</li>
+<li>runtime ABI shim for Value/arena/builtins</li></ul>
+<p>Status: <strong>partially done.</strong> <code>--aot-c</code> emits self-contained C for the supported subset (<code>src/aot.c</code>), including functions, arrays, builtin dispatch, and, since v0.1.246, the try/catch/finally opcodes (handler stack, pending return, <code>ATHROW</code> dispatch at the error sites); the emitted C compiles with gcc and is smoke-tested against the interpreter. Runtime ABI shim / native linking remain.</p>
+<h2 id="phase-5-jit">Phase 5 (JIT)</h2>
+<ul>
+<li>optional (platform-specific)</li>
+<li>start with threaded code / function pointers; avoid W+X</li>
+<li>JIT only hot supported subset; fallback to VM/interpreter</li></ul>
+<p>Status: <strong>scaffold.</strong> <code>--jit</code> reports availability and falls back. Ideation recorded: copy-and-patch stencils, <code>VirtualAlloc</code> executable memory on Windows, and tail-call dispatch as alternatives to the switch loop.</p>
+<h2 id="safetyconstraints">Safety/constraints</h2>
+<ul>
+<li>Keep interpreter as default until VM parity is tested.</li>
+<li>No hand-rolled crypto; PQC remains via validated FIPS 203/204/205 external bindings only.</li>
+<li>No external deps.</li></ul>
+<h2 id="positioning-alpha-vs-go-vs-rust-vs-blood">Positioning: Alpha vs Go vs Rust vs Blood</h2>
+<p>Alpha is benchmarked against three neighbours. The significant differences:</p>
+<table>
+<thead>
+<tr><th>Dimension</th><th>Alpha</th><th>Go</th><th>Rust</th><th>Blood</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td>Memory</td><td>arena (no GC, no ownership)</td><td>GC</td><td>ownership + borrow</td><td>ownership, no lifetime, linear</td></tr>
+<tr><td>Safety</td><td>runtime error + bounds check</td><td>nil panic + GC</td><td>compile-time borrow</td><td>compile-time + zero <code>unsafe</code> + verify</td></tr>
+<tr><td>Types</td><td>declarative + infer, loose</td><td>static + infer</td><td>static + traits + ADT</td><td>static + refinement + linear</td></tr>
+<tr><td>Effects</td><td>none</td><td>none</td><td>none (<code>Result</code>)</td><td>typed <code>needs</code>/<code>fails</code>/<code>provide</code></td></tr>
+<tr><td>Concurrency</td><td>none</td><td>goroutine + CSP</td><td>fearless <code>Send</code>/<code>Sync</code></td><td>structured scope + race</td></tr>
+<tr><td>Compilation</td><td>C11 exe; AOT-C to C; VM</td><td>native, fast</td><td>LLVM native</td><td>LLVM native + WASM</td></tr>
+<tr><td>Dependencies</td><td>none</td><td>go toolchain</td><td>cargo + LLVM</td><td>LLVM</td></tr>
+<tr><td>Inspectability</td><td>4 engines + disasm + verify</td><td>opaque</td><td>opaque</td><td>incremental check</td></tr>
+<tr><td>Scale</td><td>~11k lines</td><td>large std</td><td>large std</td><td>3.6M LOC self-host</td></tr>
+<tr><td>Maturity</td><td>v0.1.249</td><td>mature</td><td>mature</td><td>pre-alpha 0.0.x</td></tr>
+</tbody>
+</table>
+<p>Where Alpha leads: zero dependencies, full inspectability (four engines plus <code>--disasm</code>/<code>--verify</code>/<code>--check</code> and readable AOT-C output), comprehensibility (~11k lines, 284 golden tests), and predictability (arena memory, explicit errors, bounds checks, immutable strings).</p>
+<h2 id="direction-one-step-ahead-2027">Direction: one step ahead (2027)</h2>
+<p>Cherry-pick the best of each neighbour without bloating the core. The new-year pushes are <strong>WebAssembly</strong> and <strong>post-quantum crypto</strong>:</p>
+<ol>
+<li><strong>Compound the moat</strong>: AOT native linking + JIT (Phase 4/5), so source to bytecode to C to machine stays observable and fast.</li>
+<li><strong>WebAssembly target</strong> (new year): emit Wasm alongside AOT-C so Alpha runs in the browser, still zero dependencies. The Blood capability, kept dep-free.</li>
+<li><strong>Post-quantum crypto</strong> (new year): PQC through validated FIPS 203/204/205 bindings (ML-KEM, ML-DSA, SLH-DSA), never hand-rolled. An optional capability, like the win32 bindings.</li>
+<li><strong>Verification</strong>: property-based tests on the golden suite (seeded randomness plus shrinking), the cheap part of Blood's story.</li>
+<li><strong>Algebraic data types + pattern matching</strong>: enums-with-data and <code>match</code>, closing the largest "serious language" gap against Rust.</li>
+<li><strong>Structured concurrency</strong>: tasks and scopes, the Go edge.</li>
+<li><strong>Never add LLVM or cargo</strong>: zero dependencies is the moat no rival has.</li></ol>
+<p>Next increment (<strong>v0.1.250</strong>): <strong>typed effects</strong>, the Blood idea Alpha can adopt at low cost. A function declares the services it uses and the errors it raises; the caller chooses implementations, resolved at compile time. Errors become structural instead of incidental, and tests get real dependency injection with no runtime cost.</p>
+
+    </article>
+    <nav class="prevnext" aria-label="Page pagination">
+      <a href="libraries.html" rel="prev"><span class="pn-label">Previous</span>Libraries</a>
+      <a class="next" href="testing.html" rel="next"><span class="pn-label">Next</span>Testing</a>
+    </nav>
+
+    <footer class="pagefoot">
+      <p>Generated from <code>COMPILER_VM_ROADMAP.md</code></p>
+      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.249</p>
+    </footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

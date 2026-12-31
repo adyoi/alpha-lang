@@ -1,0 +1,5 @@
+println(is_numeric("123"));
+println(is_numeric("0"));
+println(is_numeric("12a"));
+println(is_numeric(""));
+println(is_numeric(" 1"));

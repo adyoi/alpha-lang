@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (Windows / Ninja)
+        if: runner.os == 'Windows'
+        run: cmake -S . -B build -G Ninja
+
+      - name: Configure (POSIX)
+        if: runner.os != 'Windows'
+        run: cmake -S . -B build
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File tests/run_tests.ps1 -Alpha build/alpha.exe
+
+      - name: Test (POSIX)
+        if: runner.os != 'Windows'
+        run: sh tests/run_tests.sh ./build/alpha

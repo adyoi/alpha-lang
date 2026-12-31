@@ -1,0 +1,14 @@
+// Typed declarations without an initializer use the type default in the VM
+// too (int 0, float 0, bool false, string "", array []).
+int i; println(i);
+float f; println(f);
+bool b; println(b);
+string s; println("[" + s + "]");
+array a; println(a);
+
+// ?? returns the right value and keeps the stack balanced
+println(a ?? [9]);
+println(null ?? 5);
+println(1 ?? 5);
+println(null ?? null ?? 7);
+println((null ?? 3) + 1);

@@ -1,0 +1,7 @@
+println(pad_left("7", 3, "0"));
+println(pad_right("ab", 5, "-"));
+println(pad_left("toolong", 3, "0"));
+println(last_index_of("abcabc", "bc"));
+println(last_index_of("abc", "z"));
+println(last_index_of([1, 2, 1, 2], 2));
+println(last_index_of("abc", ""));

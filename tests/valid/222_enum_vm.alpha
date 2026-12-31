@@ -1,0 +1,18 @@
+// Enum declarations must define their members in the VM too
+// (plain names and the namespaced Enum.Member form).
+enum Color { Red, Green, Blue };
+println(Red);
+println(Green);
+println(Blue);
+println(Color.Red);
+println(Color.Green);
+println(Color.Blue);
+
+// enum members are ordinary const globals afterwards
+int g = Green + 10;
+println(g);
+
+// a second enum
+enum Shade { Dark, Light };
+println(Dark);
+println(Shade.Light);

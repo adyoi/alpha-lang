@@ -1,0 +1,8 @@
+// Time scaffold. now() is a runtime builtin (epoch seconds, int).
+
+int now_seconds() {
+    return now();
+}
+
+// TODO(binding): gmtime/localtime, calendar formatting, monotonic
+// clocks, sleep, timers/event loop.

@@ -1,0 +1,5 @@
+println(to_base(255, 16)); println(to_base(255, 2)); println(to_base(64, 8)); println(to_base(35, 36)); println(to_base(100, 36)); println(to_base(-255, 16)); println(to_base(0, 2));
+println(from_base("ff", 16)); println(from_base("z", 36)); println(from_base("101", 2)); println(from_base("-ff", 16)); println(from_base("100", 36));
+println(to_json(1)); println(to_json(1.5)); println(to_json(true)); println(to_json(null)); println(to_json("hi"));
+println(to_json("a\"b\nc\t\\d"));
+println(to_json([1, 2, "x", true, null, [3]])); println(to_json([])); println(to_json(println));

@@ -1,0 +1,23 @@
+int add(int a, int b = 10) { return a + b; }
+println(add(1, 2));
+println(add(5));
+
+string greet(string name, string punc = "!") { return "hi " + name + punc; }
+println(greet("Bob"));
+println(greet("Bob", "?"));
+
+int f(int a, int b = a + 1) { return a + b; }
+println(f(10));
+
+func make_inc(int n = 1) {
+    // returns n captured by global? no closures; just test default eval
+    return null;
+}
+println(make_inc() == null);
+println(make_inc(2) == null);
+
+int sum3(int a = 1, int b = 2, int c = 3) { return a + b + c; }
+println(sum3());
+println(sum3(10));
+println(sum3(10, 20));
+println(sum3(10, 20, 30));

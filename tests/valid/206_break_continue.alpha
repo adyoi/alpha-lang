@@ -1,0 +1,18 @@
+var i = 0;
+while (i < 10) {
+  if (i == 3) { break; }
+  println(i);
+  i = i + 1;
+}
+for (var j = 0; j < 6; j = j + 1) {
+  if (j == 2) { continue; }
+  if (j == 5) { break; }
+  println(j);
+}
+var k = 0;
+do {
+  k = k + 1;
+  if (k == 2) { continue; }
+  if (k == 4) { break; }
+  println(k);
+} while (k < 10);

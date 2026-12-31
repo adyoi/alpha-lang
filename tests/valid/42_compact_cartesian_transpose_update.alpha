@@ -1,0 +1,7 @@
+println(compact([1, null, 2, null, 3])); println(compact([])); println(compact([null, null]));
+println(cartesian([1, 2], ["a", "b", "c"]));
+println(cartesian([1], [2])); println(cartesian([], [1, 2]));
+array m = [[1, 2, 3], [4, 5, 6]];
+println(transpose(m)); println(transpose([[1, 2], [3, 4], [5, 6]])); println(transpose([[1, 2, 3], [4]])); println(transpose([]));
+int inc(int x) { return x + 1; }
+array a = [10, 20, 30]; update(a, 1, inc); println(a);

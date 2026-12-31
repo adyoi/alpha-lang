@@ -1,0 +1,6 @@
+array a = [1];
+push(a, nil);
+println(a[1]);
+println(nil);
+println(a[1] ?? 9);
+println(len(a));

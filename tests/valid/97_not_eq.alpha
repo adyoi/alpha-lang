@@ -1,0 +1,4 @@
+println(1 not_eq 2);
+println(2 not_eq 2);
+println("a" not_eq "b");
+println(true not_eq false);

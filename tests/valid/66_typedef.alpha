@@ -1,0 +1,7 @@
+typedef int myint;
+myint x = 5; println(x);
+myint add(myint a, myint b) { return a + b; } println(add(2, 3));
+typedef string name; name s = "hi"; println(s);
+typedef bool flag; flag b = true; println(b);
+typedef int myint2; myint2 y = 9; println(y);
+println(x + y);

@@ -1,0 +1,3 @@
+println(coalesce(null, null, 3, 4)); println(coalesce(null, null)); println(coalesce(1, 2)); println(coalesce(null, "x", 1)); println(coalesce());
+println(is_empty("")); println(is_empty([])); println(is_empty(null)); println(is_empty("x")); println(is_empty([1])); println(is_empty(0));
+println(is_blank("")); println(is_blank("   \n\t ")); println(is_blank(" x ")); println(is_blank("x"));

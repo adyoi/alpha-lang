@@ -1,0 +1,11 @@
+println('a');
+println('A');
+println('0');
+println('\n');
+println('\t' == 9);
+println('\0');
+println('z' - 'a');
+char c = 'C';
+println(c);
+println(c == 67);
+println(type('a'));

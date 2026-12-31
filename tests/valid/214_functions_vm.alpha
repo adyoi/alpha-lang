@@ -1,0 +1,27 @@
+int fib(int n) {
+  if (n < 2) { return n; }
+  return fib(n - 1) + fib(n - 2);
+}
+int add(int a, int b) { return a + b; }
+string classify(int x) {
+  var out = "other";
+  switch (x) {
+    case 1: out = "one"; break;
+    case 2: out = "two"; break;
+    default: out = "many";
+  }
+  return out;
+}
+println(fib(10));
+println(add(2, 3));
+println(classify(2));
+println(classify(9));
+var total = 0;
+for (var i = 0; i < 5; i = i + 1) {
+  if (i == 1) { continue; }
+  total = total + i;
+}
+println(total);
+var g = 100;
+int useGlobal() { return g + 1; }
+println(useGlobal());

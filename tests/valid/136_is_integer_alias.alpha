@@ -1,0 +1,6 @@
+println(is_integer(1));
+println(is_integer(-5));
+println(is_integer(1.0));
+println(is_integer("1"));
+println(is_integer(true));
+println(is_int(42));

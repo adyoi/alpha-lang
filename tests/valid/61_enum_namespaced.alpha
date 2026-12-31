@@ -1,0 +1,4 @@
+enum Color { RED, GREEN, BLUE }
+println(RED); println(Color.RED); println(Color.GREEN); println(Color.BLUE);
+if (Color.GREEN == 1) { println("green"); }
+enum Code { OK = 0, ERR = 5 } println(Code.OK); println(Code.ERR); println(ERR);

@@ -1,0 +1,10 @@
+println(is_alpha("abc"));
+println(is_alpha("abc1"));
+println(is_digit("123"));
+println(is_digit("12a"));
+println(is_space("  \t"));
+println(is_space(" a"));
+println(is_alnum("abc123"));
+println(is_alnum("abc-1"));
+println(is_alpha(""));
+println(is_digit(""));

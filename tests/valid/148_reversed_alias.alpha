@@ -1,0 +1,6 @@
+array a = [1, 2, 3];
+array b = reversed(a);
+println(b);
+println(a);
+println(reverse([5, 4]));
+println(reversed("abc"));

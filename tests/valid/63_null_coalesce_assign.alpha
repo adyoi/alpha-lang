@@ -1,0 +1,3 @@
+array a = [null, 1]; a[0] ??= 9; println(a); a[1] ??= 9; println(a);
+bool called = false; int y = 1; y ??= (called = true); println(called); println(y);
+array b = [null]; b[0] ??= (called = true); println(called); println(b);

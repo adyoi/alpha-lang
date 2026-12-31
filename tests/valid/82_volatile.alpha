@@ -1,0 +1,4 @@
+volatile int x = 5;
+println(x);
+volatile int y = 2;
+println(x + y);

@@ -1,0 +1,7 @@
+println(trim_left("   hi   ") + "|");
+println("|" + trim_right("   hi   "));
+println("|" + trim("   hi   ") + "|");
+println(trim_left("\t\n x"));
+println(is_int(1)); println(is_int(1.0)); println(is_float(1.0)); println(is_bool(true));
+println(is_string("x")); println(is_array([])); println(is_func(println)); println(is_null(null));
+println(is_int(null)); println(is_int("1"));

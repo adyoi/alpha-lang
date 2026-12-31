@@ -1,0 +1,17 @@
+// Router interface scaffold (privileged network bindings required).
+// Interface shape: ["iface", name, addr, prefix_len].
+
+array iface_new(string name, string addr, int prefix_len) {
+    return ["iface", name, addr, prefix_len];
+}
+
+array iface_addr(array iface) {
+    return [iface[1], iface[2], iface[3]];
+}
+
+bool iface_is_up(array iface) {
+    // TODO(binding): real link state; scaffold reports the contract shape.
+    return iface[2] != "";
+}
+
+// TODO(binding): up/down, MTU, stats, netlink/dataplane control.

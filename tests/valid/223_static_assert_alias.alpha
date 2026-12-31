@@ -1,0 +1,5 @@
+// All three C spellings of static assertions must parse and pass.
+_Static_assert(true, "C11 spelling");
+_static_assert(1 == 1, "C23 lowercase spelling");
+static_assert(sizeof(int) == 8, "C23 convenience spelling");
+println("pass");

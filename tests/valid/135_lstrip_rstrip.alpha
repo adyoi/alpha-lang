@@ -1,0 +1,5 @@
+println(lstrip("  hi"));
+println(rstrip("hi  "));
+println(lstrip("  spaced  "));
+println(rstrip("  spaced  "));
+println(strip("  both  "));

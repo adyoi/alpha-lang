@@ -1,0 +1,4 @@
+_Atomic int x = 5;
+println(x);
+_Atomic int y = 7;
+println(x + y);

@@ -1,0 +1,30 @@
+// Web app scaffold
+// Real server listen/accept requires runtime socket/HTTP bindings.
+
+import "http.alpha";
+import "router.alpha";
+
+array web_app_new() {
+    return ["web_app", []];
+}
+
+array web_app_routes(array app) {
+    return app[1];
+}
+
+array web_app_get(array app, string path, func handler) {
+    router_add(web_app_routes(app), "GET", path, handler);
+    return app;
+}
+
+array web_app_handle(array app, array req) {
+    var method = req[1];
+    var path = req[2];
+    var routes = web_app_routes(app);
+    var found = router_match(routes, method, path);
+    if (found[0]) {
+        var handler = found[1];
+        return handler(req);
+    }
+    return http_not_found();
+}

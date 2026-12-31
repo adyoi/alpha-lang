@@ -1,0 +1,17 @@
+const int x = 5;
+println(x);
+const string s = "hello";
+println(s);
+const float pi = 3.14;
+println(pi);
+const bool b = true;
+println(b);
+const array a = [1, 2, 3];
+println(len(a));
+println(a[1]);
+// reading consts is fine; shadowing a const name in an inner scope is allowed
+{
+    int x = 99;   // inner shadow, non-const
+    println(x);
+}
+println(x);       // outer const still 5

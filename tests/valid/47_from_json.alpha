@@ -1,0 +1,3 @@
+println(from_json("null")); println(from_json("true")); println(from_json("false")); println(from_json("42")); println(from_json("-3")); println(from_json("1.5")); println(from_json("1e3"));
+println(from_json("\"hi\"")); println(from_json("[]")); println(from_json("[1,2,\"x\",true,null,[3]]")); println(from_json("  [1 , 2 , 3 ]  "));
+array orig = [1, "two", true, null, [3, 4]]; println(from_json(to_json(orig)) == orig);

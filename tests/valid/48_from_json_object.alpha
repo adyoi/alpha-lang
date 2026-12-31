@@ -1,0 +1,5 @@
+println(from_json("{\"a\":1,\"b\":2}"));
+println(from_json("{\"a\":1,\"b\":[1,2,{\"c\":3}],\"d\":\"x\"}"));
+println(from_json("{}"));
+println(from_json(" { \"k\" : true } "));
+println(from_json("{\"n\":null,\"f\":1.5,\"b\":false}"));

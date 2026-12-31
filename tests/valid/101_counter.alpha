@@ -1,0 +1,7 @@
+println(__COUNTER__);
+println(__COUNTER__);
+println(__COUNTER__);
+int a = __COUNTER__;
+int b = __COUNTER__;
+println(a);
+println(b);

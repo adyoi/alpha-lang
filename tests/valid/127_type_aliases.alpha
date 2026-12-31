@@ -1,0 +1,5 @@
+println(boolean(1));
+println(boolean(0));
+println(integer("42"));
+println(number("3.5"));
+println(integer(3.9));

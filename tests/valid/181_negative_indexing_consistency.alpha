@@ -1,0 +1,26 @@
+int inc(int x) { return x + 1; }
+
+var a = [10, 20, 30, 40];
+println(a[-1]);
+println(a[-4]);
+println(nth(a, -1));
+println(get(a, -5, 99));
+
+set(a, -1, 99);
+println(a);
+println(remove(a, -2));
+println(a);
+insert(a, -1, 77);
+println(a);
+update(a, -1, inc);
+println(a);
+
+var b = [1, 2, 3, 4];
+swap(b, -1, 0);
+println(b);
+
+println([1,2,3,4,5][-2:]);
+println([1,2,3,4,5][:-2]);
+println("hello"[-2:]);
+println(slice([1,2,3,4,5], -3, -1));
+println(slice("hello", -4, -1));

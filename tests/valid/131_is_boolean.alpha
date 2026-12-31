@@ -1,0 +1,4 @@
+println(is_boolean(true));
+println(is_boolean(false));
+println(is_boolean(1));
+println(is_boolean(null));

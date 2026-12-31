@@ -1,0 +1,10 @@
+bool pos(int x) { return x > 0; }
+int id(int x) { return x; }
+println(take_while([1, 2, 3, -4, 5], pos));   // [1,2,3]
+println(drop_while([1, 2, 3, -4, 5], pos));   // [-4,5]
+println(take_while([-1, 1], pos));            // []
+println(drop_while([-1, 1], pos));            // [-1,1]
+println(min_by([3, 1, 2], id));               // 1
+println(max_by([3, 1, 2], id));               // 3
+println(min_by(["a", "bb", "ccc"], len));     // a
+println(max_by(["a", "bb", "ccc"], len));     // ccc

@@ -1,0 +1,6 @@
+// main() must be auto-called after top-level code in the VM too.
+println("top");
+int main() {
+    println("main ran");
+    return 0;
+}

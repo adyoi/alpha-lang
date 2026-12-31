@@ -1,0 +1,18 @@
+println(null);
+println(null == null);
+println(null != null);
+println(null == 1);
+println(type(null));
+println(to_bool(null));
+println(to_string(null));
+println(is_null(null));
+println(is_null(0));
+println(is_null(""));
+
+array a = [1, null, "x"];
+println(a);
+println(len(a));
+println(includes(a, null));
+println(index_of(a, null));
+
+switch (null) { case null: println("is null"); break; default: println("nope"); }

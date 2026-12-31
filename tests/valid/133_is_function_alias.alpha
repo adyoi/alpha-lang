@@ -1,0 +1,4 @@
+println(is_function(print));
+println(is_function(is_function));
+println(is_function(1));
+println(is_function("x"));

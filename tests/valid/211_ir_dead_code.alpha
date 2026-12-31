@@ -1,0 +1,9 @@
+var total = 0;
+for (var i = 0; i < 3; i = i + 1) {
+  total = total + i;
+  if (i == 1) { continue; total = total + 100; }
+  if (i == 2) { break; total = total + 200; }
+  println(i);
+}
+println(total);
+if (false) { println("never"); } else { println("ok"); }

@@ -1,0 +1,6 @@
+println(_Alignof(int));
+println(_Alignof(float));
+println(_Alignof(bool));
+println(_Alignof(string));
+println(_Alignof(array));
+println(_Alignof(void));

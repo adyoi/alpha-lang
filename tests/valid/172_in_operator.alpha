@@ -1,0 +1,14 @@
+println(2 in [1, 2, 3]);
+println(5 in [1, 2, 3]);
+println("ell" in "hello");
+println("zz" in "hello");
+println("a" in ["a", "b"]);
+println(!(4 in [1,2,3]));
+
+array a = [10, 20, 30];
+if (20 in a) { println("yes"); } else { println("no"); }
+if (99 in a) { println("yes"); } else { println("no"); }
+
+var s = "world";
+println("or" in s);
+println("" in s);

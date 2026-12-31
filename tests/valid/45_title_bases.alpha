@@ -1,0 +1,5 @@
+println(title("hello world")); println(title("the QUICK brown FOX")); println(title("")); println(title("a  b   c"));
+println(to_hex(255)); println(to_hex(16)); println(to_hex(0)); println(to_hex(-255)); println(to_hex(48879));
+println(to_bin(5)); println(to_bin(0)); println(to_bin(255)); println(to_bin(-1));
+println(to_oct(8)); println(to_oct(64)); println(to_oct(0));
+println(from_hex("ff")); println(from_hex("FF")); println(from_hex("0x1A")); println(from_hex("10")); println(from_hex("-ff")); println(from_hex("0"));

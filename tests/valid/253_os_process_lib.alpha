@@ -1,0 +1,8 @@
+import "../../libs/os/process.alpha";
+println(len(os_cwd()) > 0);
+println(is_string(os_getenv("TEMP")));
+println(os_getenv("ALPHA_NOPE_XYZ") == "");
+println(len(os_args()) == 0);
+var r = os_exec("alpha", []);
+println(is_array(r));
+println(r[0] == false);

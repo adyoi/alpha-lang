@@ -1,0 +1,10 @@
+// compound assignment on an index target evaluates object + index once
+int calls = 0;
+int idx() { calls = calls + 1; return 1; }
+array a = [10, 20, 30];
+a[idx()] += 5;
+println(a);      // [10, 25, 30]
+println(calls);  // 1  (was 2 in v0.1.1)
+println(index_of([10, 20, 30], 20));  // array form
+println(index_of([1, 2], 9));         // -1
+println(index_of("hello", "ll"));     // string form still works

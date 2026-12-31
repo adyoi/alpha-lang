@@ -1,0 +1,4 @@
+println(__LINE__);
+println(__LINE__);
+int x = __LINE__;
+println(x);

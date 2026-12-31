@@ -1,0 +1,4 @@
+println(repeat([1, 2], 3));
+println(repeat([], 5));
+println(repeat(["a"], 2));
+println(repeat("ab", 3));

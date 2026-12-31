@@ -1,0 +1,24 @@
+// Web router scaffold (pure Alpha)
+// Route: ["route", method, path, handler]
+
+array route(string method, string path, func handler) {
+    return ["route", method, path, handler];
+}
+
+array router_new() {
+    return [];
+}
+
+array router_add(array routes, string method, string path, func handler) {
+    push(routes, route(method, path, handler));
+    return routes;
+}
+
+array router_match(array routes, string method, string path) {
+    for (var r in routes) {
+        if (r[1] == method && r[2] == path) {
+            return [true, r[3]];
+        }
+    }
+    return [false, nil];
+}

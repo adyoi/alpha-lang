@@ -1,0 +1,4 @@
+println(lowercase("Hello"));
+println(uppercase("Hello"));
+println(lower("OK"));
+println(upper("ok"));

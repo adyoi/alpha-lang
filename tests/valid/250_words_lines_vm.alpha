@@ -1,0 +1,7 @@
+println(words("  hello   world  "));
+println(words(""));
+println(words("one"));
+println(lines("a\nb\nc"));
+println(lines("a\r\nb\r\n"));
+println(lines(""));
+println(lines("x"));

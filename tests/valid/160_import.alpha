@@ -1,0 +1,6 @@
+import "modules/lib160.alpha";
+import "modules/counter160.alpha";
+import "modules/counter160.alpha";
+println(imported_add(2, 3));
+println(IMPORT_LIB_X);
+println(get_import_counter());

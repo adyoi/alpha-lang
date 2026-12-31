@@ -1,0 +1,9 @@
+println(is_upper("ABC"));
+println(is_upper("AbC"));
+println(is_upper("ABC123"));
+println(is_upper("123"));
+println(is_lower("abc"));
+println(is_lower("abC"));
+println(is_lower("abc123"));
+println(is_lower(""));
+println(is_upper(""));

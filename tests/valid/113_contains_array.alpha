@@ -1,0 +1,5 @@
+println(contains([1, 2, 3], 2));
+println(contains([1, 2, 3], 5));
+println(contains(["a", "b"], "b"));
+println(contains(["a", "b"], "c"));
+println(contains("hello", "ell"));

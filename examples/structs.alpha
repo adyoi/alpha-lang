@@ -1,0 +1,30 @@
+// Structs and methods demo (v0.1.248)
+// Run: build\alpha.exe examples\structs.alpha
+
+struct Vec { int x; int y; }
+
+func (v Vec) norm_sq() int { return v.x * v.x + v.y * v.y; }
+
+var a = Vec{3, 4};
+var b = Vec{x: 3, y: 4};
+println(a);           // Vec{x: 3, y: 4}
+println(a == b);      // true (structural equality)
+println(a.norm_sq()); // 25 (method: receiver = first param)
+
+// structs compose (nesting + keyed literals)
+struct Shape { string name; Vec origin; }
+var s = Shape{name: "dot", origin: Vec{0, 0}};
+println(s.name + " at " + to_string(s.origin));
+
+// zero-valued declaration + mutation
+Vec v;
+v.x = 7;
+v.y += 3;
+println(v);           // Vec{x: 7, y: 3}
+
+// JSON round-trip shape
+println(to_json(s));  // {"name":"dot","origin":{"x":0,"y":0}}
+
+// methods as values
+var f = a.norm_sq;
+println(f(a));        // 25

@@ -1,0 +1,11 @@
+caught: integer division by zero
+after
+caught throw: boom
+got 42
+got [1, 2]
+inner caught inner
+outer body continues
+outer got b
+ok
+5
+bounds caught

@@ -1,0 +1,17 @@
+println("ab" * 3);
+println(2 * "ha");
+println("x" * 0);
+println("x" * -1);
+
+println([1, 2] * 3);
+println(2 * [7]);
+println([1] * 0);
+println([] * 3);
+
+var s = "go";
+s *= 3;
+println(s);
+
+var a = [9];
+a *= 4;
+println(a);

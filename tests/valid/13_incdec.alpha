@@ -1,0 +1,21 @@
+int i = 5;
+println(i++);   // 5 (old)
+println(i);     // 6
+println(++i);   // 7 (new)
+println(i);     // 7
+println(i--);   // 7 (old)
+println(i);     // 6
+println(--i);   // 5 (new)
+println(i);     // 5
+
+array a = [10, 20];
+println(a[0]++);   // 10 (old)
+println(a[0]);     // 11
+println(++a[1]);   // 21 (new)
+println(a[1]);     // 21
+println(a[1]--);   // 21 (old)
+println(a[1]);     // 20
+
+float f = 1.5;
+println(++f);      // 2.5
+println(f);        // 2.5

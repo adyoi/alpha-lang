@@ -1,0 +1,2 @@
+println(sizeof(int)); println(sizeof(float)); println(sizeof(bool)); println(sizeof(string)); println(sizeof(array)); println(sizeof(void));
+typedef int myint; println(sizeof(myint));

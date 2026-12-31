@@ -1,0 +1,5 @@
+println(is_str("hi"));
+println(is_str(""));
+println(is_str(1));
+println(is_str(null));
+println(is_string("ok"));

@@ -1,0 +1,14 @@
+string s = "hello";
+for (c in s) {
+    println(c);
+}
+for (i, c in "AB") {
+    println(to_str(i) + ":" + c);
+}
+string acc = "";
+for (c in "world") {
+    if (c == "r") { continue; }
+    if (c == "l") { break; }
+    acc = acc + c;
+}
+println(acc);

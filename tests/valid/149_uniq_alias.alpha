@@ -1,0 +1,3 @@
+println(uniq([1, 1, 2, 2, 3]));
+println(uniq([]));
+println(unique([5, 5, 5]));

@@ -1,0 +1,9 @@
+println(1u);
+println(2L);
+println(3ll);
+println(4ULL);
+println(5Lu);
+println(10ul);
+println(0x1Fu);
+println(0x10UL);
+println(1 + 1L);

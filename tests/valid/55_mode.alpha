@@ -1,0 +1,1 @@
+println(mode([1, 2, 2, 3, 3, 3])); println(mode([1, 1, 2, 2])); println(mode([1, 2, 3])); println(mode(["a", "b", "a"])); println(mode([5]));

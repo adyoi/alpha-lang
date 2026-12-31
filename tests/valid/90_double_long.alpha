@@ -1,0 +1,10 @@
+double x = 3.14;
+println(x);
+double y = x + 1.0;
+println(y);
+long n = 42;
+println(n);
+println(sizeof(double));
+println(sizeof(long));
+double f(double v) { return v * 2.0; }
+println(f(1.5));

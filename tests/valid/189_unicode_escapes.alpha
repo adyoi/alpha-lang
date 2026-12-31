@@ -1,0 +1,7 @@
+println("\u0048\u0069");
+println("\u00A9");
+println(len("\u00A9"));
+println('\u0041');
+println('\u03A9');
+var s = "A\u0021B";
+println(s);

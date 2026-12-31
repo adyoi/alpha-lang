@@ -1,0 +1,22 @@
+// Desktop app scaffold (requires GUI/runtime bindings)
+// Structures are contracts only.
+
+array desktop_app_new(string name) {
+    return ["desktop_app", name, []];
+}
+
+array desktop_window_new(string title, int width, int height) {
+    return ["window", title, width, height, []];
+}
+
+array desktop_app_add_window(array app, array win) {
+    push(app[2], win);
+    return app;
+}
+
+// TODO(binding): event loop, rendering, input, dialogs, filesystem pickers.
+int desktop_app_run(array app) {
+    println("desktop_app_run: runtime GUI binding required");
+    println(app[1]);
+    return 0;
+}

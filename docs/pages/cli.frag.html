@@ -1,0 +1,72 @@
+<h1>CLI Reference</h1>
+<p>Complete command-line surface of the <code>alpha</code> binary
+(v0.1.249). Flags are <strong>mutually exclusive</strong>: only the
+first argument is a mode flag; everything after the program file (or
+output path) is passed to the program and exposed via
+<code>args()</code>.</p>
+
+<h2 id="modes">Execution modes</h2>
+<table>
+<thead>
+<tr><th>Command</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>alpha &lt;file.alpha&gt; [args...]</code></td><td>Run via the tree-walking interpreter (default).</td></tr>
+<tr><td><code>alpha --vm &lt;file.alpha&gt; [args...]</code></td><td>Bytecode VM (supported subset; falls back to the interpreter).</td></tr>
+<tr><td><code>alpha --jit &lt;file.alpha&gt;</code></td><td>JIT scaffold: reports unavailability, runs the VM.</td></tr>
+<tr><td><code>alpha --aot-c &lt;file.alpha&gt; &lt;out.c&gt;</code></td><td>Emit self-contained C for the VM subset (compile it yourself with gcc/cc).</td></tr>
+<tr><td><code>alpha --disasm &lt;file.alpha&gt;</code></td><td>Disassemble the (IR-optimized) bytecode subset.</td></tr>
+<tr><td><code>alpha --verify &lt;file.alpha&gt;</code></td><td>Verify bytecode stack balance (abstract interpretation).</td></tr>
+<tr><td><code>alpha --check &lt;file.alpha&gt;</code></td><td>Parse only, prints <code>ok: &lt;file&gt;</code>.</td></tr>
+<tr><td><code>alpha -e (--eval) &lt;code&gt;</code></td><td>Evaluate source given on the command line.</td></tr>
+<tr><td><code>alpha --repl</code></td><td>Interactive REPL (interpreter) with <code>history</code>, <code>clear</code>, <code>exit</code>.</td></tr>
+<tr><td><code>alpha --version (-v)</code></td><td>Print <code>Alpha &lt;version&gt;</code>.</td></tr>
+<tr><td><code>alpha --help (-h)</code></td><td>Show usage.</td></tr>
+</tbody>
+</table>
+
+<h2 id="exit-codes">Exit codes</h2>
+<ul>
+  <li><code>0</code>: success, or the <code>int</code> returned by
+    <code>int main()</code> (auto-called after top-level code; the VM
+    propagates it too since v0.1.246).</li>
+  <li><code>1</code>: runtime error (message + line on stderr), or
+    <code>exit(code)</code> from the program.</li>
+  <li><code>2</code>: usage error, unreadable file, parse error,
+    VM/AOT verify failure, unwritable AOT output.</li>
+</ul>
+
+<h2 id="examples">Examples</h2>
+<pre class="code"><code>alpha examples/hello.alpha
+alpha examples/args.alpha foo bar        # args() inside the program
+alpha --vm examples/fizzbuzz.alpha
+alpha --aot-c examples/structs.alpha out.c
+alpha --disasm examples/hello.alpha
+alpha --verify tests/valid/255_try_catch_vm.alpha
+alpha -e 'println("hi " + to_string(6 * 7));'
+alpha --repl</code></pre>
+
+<h2 id="platform">Platform notes</h2>
+<ul>
+  <li>Windows binary name is <code>alpha.exe</code>; the CMake build
+    links <code>user32</code>/<code>shell32</code> for the
+    <code>win32_msgbox</code> / <code>win32_shell_open</code> builtins
+    (Windows-only; runtime error elsewhere).</li>
+  <li><code>cwd()</code> and <code>now()</code> work on all platforms.</li>
+  <li>POSIX build: <code>sh build.sh</code> (cc/gcc, <code>-lm</code>);
+    Windows direct build: <code>build.bat</code> (MinGW-w64).</li>
+</ul>
+
+<h2 id="fallback">Fallback behaviour</h2>
+<ul>
+  <li><code>--vm</code>/<code>--jit</code>: compile failure &rarr; the
+    whole program runs in the interpreter; verify failure &rarr;
+    interpreter (with a message); VM runtime error &rarr; interpreter
+    re-runs the program.</li>
+  <li><code>--jit</code>: the JIT is a scaffold
+    (<code>jit_available()</code> is always 0): a notice is printed
+    and the VM runs.</li>
+  <li><code>--aot-c</code>: unsupported subset &rarr; exit 2;
+    otherwise the emitted C is standalone (embeds the bytecode + a
+    mini-VM; no interpreter linkage yet).</li>
+</ul>

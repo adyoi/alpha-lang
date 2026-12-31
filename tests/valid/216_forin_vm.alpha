@@ -1,0 +1,34 @@
+int sumAll(array xs) {
+  var total = 0;
+  for (var x in xs) { total = total + x; }
+  return total;
+}
+println(sumAll([1, 2, 3, 4]));
+int sumIdx(array xs) {
+  var total = 0;
+  for (var x, i in xs) { total = total + x * i; }
+  return total;
+}
+println(sumIdx([10, 20, 30]));
+int skipOdd(array xs) {
+  var total = 0;
+  for (var x in xs) {
+    if (x % 2 == 1) { continue; }
+    if (x > 8) { break; }
+    total = total + x;
+  }
+  return total;
+}
+println(skipOdd([1, 2, 3, 4, 10, 12]));
+int nested(array xs) {
+  var n = 0;
+  for (var a in xs) { for (var b in xs) { if (a == b) { continue; } n = n + 1; } }
+  return n;
+}
+println(nested([1, 2, 3]));
+int strLen(string s) {
+  var n = 0;
+  for (var ch in s) { n = n + 1; }
+  return n;
+}
+println(strLen("hello"));

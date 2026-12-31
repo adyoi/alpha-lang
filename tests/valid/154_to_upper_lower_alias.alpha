@@ -1,0 +1,4 @@
+println(to_upper("hello"));
+println(to_lower("HELLO"));
+println(upper("mix"));
+println(lower("MIX"));

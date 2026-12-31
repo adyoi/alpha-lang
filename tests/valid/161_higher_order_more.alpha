@@ -1,0 +1,28 @@
+println(some([1, 3, 4], is_even));
+println(some([1, 3], is_even));
+println(every([2, 4, 6], is_even));
+println(every([2, 3], is_even));
+println(none([1, 3, 5], is_even));
+println(none([1, 2], is_even));
+println(count_if([1, 2, 3, 4, 5], is_even));
+println(count_if([], is_even));
+
+int sum = 0;
+void addn(int x) { sum = sum + x; }
+for_each([1, 2, 3, 4], addn);
+println(sum);
+
+int add1(int x) { return x + 1; }
+func f = add1;
+println(f(10));
+
+int apply_func(func g, int x) { return g(x); }
+println(apply_func(add1, 5));
+
+func maker() { return add1; }
+func h = maker();
+println(h(1));
+
+func z;
+println(z == null);
+println(type(add1));

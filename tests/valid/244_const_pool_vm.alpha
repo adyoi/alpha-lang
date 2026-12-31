@@ -1,0 +1,6 @@
+println("hi");
+println("hi");
+println(1);
+println(1);
+var a = [1, 2, 1];
+println(a[0] + a[2]);

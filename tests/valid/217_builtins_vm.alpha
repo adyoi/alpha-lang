@@ -1,0 +1,21 @@
+var a = [3, 1];
+push(a, 7, 5);
+println(a);
+println(pop(a));
+println(a);
+println(shift(a));
+println(a);
+unshift(a, 9, 8);
+println(a);
+println(abs(-5));
+println(abs(-2.5));
+println(min(4, 2, 8));
+println(max(4, 2, 8));
+println(min([4, 2, 8]));
+println(max([4.5, 2.5]));
+var xs = [];
+push(xs, 1);
+push(xs, 2, 3);
+println(xs);
+int sum(array v) { var t = 0; for (var x in v) { t = t + x; } return t; }
+println(sum(xs));

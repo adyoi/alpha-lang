@@ -1,0 +1,22 @@
+var [a, b] = [10, 20];
+println(a);
+println(b);
+
+int [x, y, z] = [1, 2, 3];
+println(x + y + z);
+
+var [name, age] = ["Ada", 30];
+println(name);
+println(age);
+
+string [s1, s2] = ["hi", "there"];
+println(s1 + " " + s2);
+
+var pair = [7, 8];
+var [p, q] = pair;
+println(p * q);
+
+array head2(array xs) { return [xs[0], xs[1]]; }
+var [h1, h2] = head2([9, 8, 7]);
+println(h1);
+println(h2);

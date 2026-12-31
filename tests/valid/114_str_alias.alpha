@@ -1,0 +1,4 @@
+println(str(123));
+println(str(true));
+println(str(3.14));
+println(str(null));

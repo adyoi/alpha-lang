@@ -1,0 +1,20 @@
+println(true && false);
+println(true || false);
+println(!true);
+println(!false);
+println(1 < 2);
+println(2 <= 2);
+println(3 > 4);
+println(3 >= 4);
+println(1 == 1);
+println(1 != 1);
+println("a" == "a");
+println("a" != "a");
+println(1 == 1.0);
+println(1 < 1.5);
+
+bool called = false;
+println(false && (called = true));
+println(called);
+println(true || (called = true));
+println(called);

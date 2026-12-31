@@ -1,0 +1,4 @@
+println(sign(5)); println(sign(-3)); println(sign(0)); println(sign(2.5)); println(sign(-0.0));
+println(gcd(12, 18)); println(gcd(0, 0)); println(gcd(7, 13)); println(gcd(-12, 18));
+println(lcm(4, 6)); println(lcm(0, 5)); println(lcm(0, 0)); println(lcm(-4, 6));
+println(capitalize("hello world")); println(capitalize("HELLO")); println(capitalize("")); println(capitalize("a"));

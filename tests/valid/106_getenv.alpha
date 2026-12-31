@@ -1,0 +1,3 @@
+println(getenv("ALPHA_DEFINITELY_MISSING_12345"));
+println(getenv("ALPHA_DEFINITELY_MISSING_12345") == null);
+println(is_null(getenv("ALPHA_DEFINITELY_MISSING_12345")));

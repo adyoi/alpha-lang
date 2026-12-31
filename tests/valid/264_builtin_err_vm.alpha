@@ -1,0 +1,8 @@
+try { pop([]); } catch (e) { println("pop: " + e); }
+try { println(sqrt(-1)); } catch (e) { println("sqrt: " + e); }
+try { first([]); } catch (e) { println("first: " + e); }
+try { println(last([])); } catch (e) { println("last: " + e); }
+try { median([]); } catch (e) { println("median: " + e); }
+try { remove([1], 5); } catch (e) { println("remove: " + e); }
+try { assert(false, "my msg"); } catch (e) { println("assert: " + e); }
+println("done");

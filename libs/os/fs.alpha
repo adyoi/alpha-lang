@@ -1,0 +1,20 @@
+// OS filesystem scaffold
+// Wraps existing Alpha builtins where available; others are TODO.
+
+array fs_read_text(string path) {
+    if (file_exists(path)) {
+        return [true, read_file(path)];
+    }
+    return [false, "file not found: " + path];
+}
+
+array fs_write_text(string path, string content) {
+    write_file(path, content);
+    return [true, path];
+}
+
+bool fs_exists(string path) {
+    return file_exists(path);
+}
+
+// TODO(binding): list_dir, mkdir, remove, stat, permissions.

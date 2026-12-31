@@ -1,0 +1,7 @@
+var a = [1];
+push(a, 2, 3, 4);
+println(a);
+
+array b = [];
+append(b, "x", "y");
+println(b);

@@ -1,0 +1,4 @@
+inline int sq(int x) { return x * x; }
+println(sq(5));
+inline void hi() { println("hi"); }
+hi();

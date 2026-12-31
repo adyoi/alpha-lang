@@ -1,0 +1,20 @@
+// int/int division and modulo keep integer semantics (C truncation),
+// mixed int/float uses float division / fmod - matching the interpreter.
+println(7 / 2);
+println(-7 / 2);
+println(7 / -2);
+println(-7 / -2);
+println(7 % 3);
+println(-7 % 3);
+println(7 % -3);
+println(-7 % -3);
+println(7.5 % 2);
+println(7 / 2.0);
+println(7.5 / 2.5);
+println(2 % 2.5);
+int x = 7;
+int y = 2;
+println(x / y);
+println(x % y);
+float fx = 7.5;
+println(fx % y);

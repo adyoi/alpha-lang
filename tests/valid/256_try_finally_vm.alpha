@@ -1,0 +1,21 @@
+try { println("t"); } catch (e) { println("c"); } finally { println("F1"); }
+try { throw "x"; } catch (e) { println("c"); } finally { println("F2"); }
+try { println("body"); } catch (e) { println("nope"); } finally { println("fin"); }
+int f() { try { return 1; } catch (e) { return 2; } finally { println("cleanup"); } }
+println(f());
+try { println("ok"); } catch (e) { println("nope"); }
+for (var i = 0; i < 5; i = i + 1) {
+    try {
+        if (i == 1) { continue; }
+        if (i == 3) { break; }
+        println("loop " + to_string(i));
+    } catch (e) { println("caught " + e); }
+}
+println("done");
+var x = 1;
+switch (x) {
+    case 1:
+        try { println("sw"); break; } catch (e) { println("c"); }
+        println("never");
+}
+println("after");

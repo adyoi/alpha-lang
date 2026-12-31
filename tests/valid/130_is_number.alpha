@@ -1,0 +1,6 @@
+println(is_number(1));
+println(is_number(1.5));
+println(is_number(-2));
+println(is_number("1"));
+println(is_number(true));
+println(is_number(null));

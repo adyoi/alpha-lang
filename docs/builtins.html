@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builtins · Alpha 0.1.249</title>
+<meta name="description" content="Builtins · Alpha language docs (v0.1.249)">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>%CE%B1</text></svg>">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.249</span></a>
+  <span class="spacer"></span>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><span aria-hidden="true">&#9728;</span></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Documentation">
+    <div class="search">
+      <label class="sr-only" for="search-box">Search the docs</label>
+      <input id="search-box" type="search" placeholder="Search docs" autocomplete="off">
+      <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
+    </div>
+    <ul class="nav-list">
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-home">Home</p>
+        <ul class="nav-items" aria-labelledby="navgroup-home">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-start">Start</p>
+        <ul class="nav-items" aria-labelledby="navgroup-start">
+          <li><a class="nav-link" href="getting-started.html">Getting Started</a></li>
+          <li><a class="nav-link" href="cli.html">CLI Reference</a></li>
+          <li><a class="nav-link" href="samples.html">Samples</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-language">Language</p>
+        <ul class="nav-items" aria-labelledby="navgroup-language">
+          <li><a class="nav-link" href="language.html">Language Reference</a></li>
+          <li><a class="nav-link" href="builtins.html" aria-current="page">Builtins</a></li>
+          <li><a class="nav-link" href="libraries.html">Libraries</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-project">Project</p>
+        <ul class="nav-items" aria-labelledby="navgroup-project">
+          <li><a class="nav-link" href="roadmap.html">Roadmap</a></li>
+          <li><a class="nav-link" href="testing.html">Testing</a></li>
+          <li><a class="nav-link" href="audit.html">Audit</a></li>
+          <li><a class="nav-link" href="assumptions.html">Assumptions</a></li>
+          <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+        </ul>
+      </li>
+    </ul>
+
+
+  </nav>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <main class="content" id="main">
+    <article class="doc">
+<h1 id="alpha-builtins">Alpha Builtins</h1>
+<p>Reference generated from the builtin table in <code>src/interp.c</code> (185 distinct builtins, 241 names including aliases).</p>
+<p>Arity is the number of arguments; <strong>variadic</strong> means the builtin accepts a variable count.</p>
+<table>
+<thead>
+<tr><th>Builtin</th><th>Aliases</th><th>Arity</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>abs</code></td><td></td><td>1</td></tr>
+<tr><td><code>all</code></td><td>every</td><td>2</td></tr>
+<tr><td><code>any</code></td><td>some</td><td>2</td></tr>
+<tr><td><code>append_file</code></td><td></td><td>2</td></tr>
+<tr><td><code>apply</code></td><td></td><td>2</td></tr>
+<tr><td><code>args</code></td><td></td><td>0</td></tr>
+<tr><td><code>assert</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>assert_eq</code></td><td></td><td>2</td></tr>
+<tr><td><code>average</code></td><td>avg</td><td>1</td></tr>
+<tr><td><code>capitalize</code></td><td></td><td>1</td></tr>
+<tr><td><code>cartesian</code></td><td></td><td>2</td></tr>
+<tr><td><code>ceil</code></td><td></td><td>1</td></tr>
+<tr><td><code>chars</code></td><td></td><td>1</td></tr>
+<tr><td><code>chr</code></td><td></td><td>1</td></tr>
+<tr><td><code>chunk</code></td><td></td><td>2</td></tr>
+<tr><td><code>clamp</code></td><td></td><td>3</td></tr>
+<tr><td><code>clone</code></td><td></td><td>1</td></tr>
+<tr><td><code>coalesce</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>compact</code></td><td></td><td>1</td></tr>
+<tr><td><code>concat</code></td><td></td><td>2</td></tr>
+<tr><td><code>contains</code></td><td>has</td><td>2</td></tr>
+<tr><td><code>count</code></td><td></td><td>2</td></tr>
+<tr><td><code>count_by</code></td><td></td><td>2</td></tr>
+<tr><td><code>count_if</code></td><td></td><td>2</td></tr>
+<tr><td><code>cwd</code></td><td></td><td>0</td></tr>
+<tr><td><code>drop</code></td><td></td><td>2</td></tr>
+<tr><td><code>drop_while</code></td><td></td><td>2</td></tr>
+<tr><td><code>ends_with</code></td><td>endswith</td><td>2</td></tr>
+<tr><td><code>enumerate</code></td><td></td><td>1</td></tr>
+<tr><td><code>eprint</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>eprintln</code></td><td>warn</td><td>variadic</td></tr>
+<tr><td><code>exit</code></td><td></td><td>1</td></tr>
+<tr><td><code>file_exists</code></td><td></td><td>1</td></tr>
+<tr><td><code>filter</code></td><td></td><td>2</td></tr>
+<tr><td><code>find</code></td><td></td><td>2</td></tr>
+<tr><td><code>find_index</code></td><td></td><td>2</td></tr>
+<tr><td><code>first</code></td><td>head</td><td>1</td></tr>
+<tr><td><code>flat_map</code></td><td></td><td>2</td></tr>
+<tr><td><code>flatten</code></td><td></td><td>1</td></tr>
+<tr><td><code>flatten_deep</code></td><td></td><td>1</td></tr>
+<tr><td><code>floor</code></td><td></td><td>1</td></tr>
+<tr><td><code>for_each</code></td><td></td><td>2</td></tr>
+<tr><td><code>format</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>frequencies</code></td><td></td><td>1</td></tr>
+<tr><td><code>from_base</code></td><td></td><td>2</td></tr>
+<tr><td><code>from_hex</code></td><td>unhex</td><td>1</td></tr>
+<tr><td><code>from_json</code></td><td></td><td>1</td></tr>
+<tr><td><code>gcd</code></td><td></td><td>2</td></tr>
+<tr><td><code>get</code></td><td></td><td>3</td></tr>
+<tr><td><code>getenv</code></td><td>get_env</td><td>1</td></tr>
+<tr><td><code>group_by</code></td><td></td><td>2</td></tr>
+<tr><td><code>has_key</code></td><td>contains_key</td><td>2</td></tr>
+<tr><td><code>identity</code></td><td></td><td>1</td></tr>
+<tr><td><code>includes</code></td><td></td><td>2</td></tr>
+<tr><td><code>index_of</code></td><td>index</td><td>2</td></tr>
+<tr><td><code>insert</code></td><td></td><td>3</td></tr>
+<tr><td><code>interleave</code></td><td></td><td>2</td></tr>
+<tr><td><code>iqr</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_alnum</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_alpha</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_array</code></td><td>is_list</td><td>1</td></tr>
+<tr><td><code>is_blank</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_bool</code></td><td>is_boolean</td><td>1</td></tr>
+<tr><td><code>is_digit</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_empty</code></td><td>empty</td><td>1</td></tr>
+<tr><td><code>is_even</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_float</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_func</code></td><td>is_function</td><td>1</td></tr>
+<tr><td><code>is_int</code></td><td>is_integer</td><td>1</td></tr>
+<tr><td><code>is_lower</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_negative</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_null</code></td><td>is_nil, is_none</td><td>1</td></tr>
+<tr><td><code>is_number</code></td><td>is_num</td><td>1</td></tr>
+<tr><td><code>is_numeric</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_odd</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_positive</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_space</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_string</code></td><td>is_str</td><td>1</td></tr>
+<tr><td><code>is_struct</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_upper</code></td><td></td><td>1</td></tr>
+<tr><td><code>is_zero</code></td><td></td><td>1</td></tr>
+<tr><td><code>join</code></td><td></td><td>2</td></tr>
+<tr><td><code>keys</code></td><td></td><td>1</td></tr>
+<tr><td><code>last</code></td><td></td><td>1</td></tr>
+<tr><td><code>last_index_of</code></td><td>rfind</td><td>2</td></tr>
+<tr><td><code>lcm</code></td><td></td><td>2</td></tr>
+<tr><td><code>len</code></td><td>size, strlen</td><td>1</td></tr>
+<tr><td><code>lerp</code></td><td></td><td>3</td></tr>
+<tr><td><code>lines</code></td><td></td><td>1</td></tr>
+<tr><td><code>lookup</code></td><td></td><td>2</td></tr>
+<tr><td><code>lower</code></td><td>lowercase, to_lower</td><td>1</td></tr>
+<tr><td><code>map</code></td><td></td><td>2</td></tr>
+<tr><td><code>max</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>max_by</code></td><td></td><td>2</td></tr>
+<tr><td><code>median</code></td><td></td><td>1</td></tr>
+<tr><td><code>min</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>min_by</code></td><td></td><td>2</td></tr>
+<tr><td><code>mode</code></td><td></td><td>1</td></tr>
+<tr><td><code>none</code></td><td></td><td>2</td></tr>
+<tr><td><code>normalize</code></td><td></td><td>1</td></tr>
+<tr><td><code>nth</code></td><td></td><td>2</td></tr>
+<tr><td><code>now</code></td><td></td><td>0</td></tr>
+<tr><td><code>ord</code></td><td>ascii</td><td>1</td></tr>
+<tr><td><code>pad_left</code></td><td></td><td>3</td></tr>
+<tr><td><code>pad_right</code></td><td></td><td>3</td></tr>
+<tr><td><code>pairwise</code></td><td></td><td>1</td></tr>
+<tr><td><code>panic</code></td><td></td><td>1</td></tr>
+<tr><td><code>partition</code></td><td></td><td>2</td></tr>
+<tr><td><code>percentile</code></td><td></td><td>2</td></tr>
+<tr><td><code>pick</code></td><td></td><td>1</td></tr>
+<tr><td><code>pop</code></td><td></td><td>1</td></tr>
+<tr><td><code>pow</code></td><td></td><td>2</td></tr>
+<tr><td><code>print</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>println</code></td><td>puts, echo</td><td>variadic</td></tr>
+<tr><td><code>product</code></td><td></td><td>1</td></tr>
+<tr><td><code>push</code></td><td>append</td><td>variadic</td></tr>
+<tr><td><code>rand</code></td><td></td><td>0</td></tr>
+<tr><td><code>rand_int</code></td><td>randint</td><td>2</td></tr>
+<tr><td><code>range</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>read_file</code></td><td></td><td>1</td></tr>
+<tr><td><code>read_line</code></td><td></td><td>0</td></tr>
+<tr><td><code>read_lines</code></td><td></td><td>1</td></tr>
+<tr><td><code>reduce</code></td><td></td><td>3</td></tr>
+<tr><td><code>reject</code></td><td></td><td>2</td></tr>
+<tr><td><code>remove</code></td><td>remove_at</td><td>2</td></tr>
+<tr><td><code>remove_value</code></td><td></td><td>2</td></tr>
+<tr><td><code>repeat</code></td><td></td><td>2</td></tr>
+<tr><td><code>replace</code></td><td></td><td>3</td></tr>
+<tr><td><code>replace_once</code></td><td></td><td>3</td></tr>
+<tr><td><code>reverse</code></td><td>reversed</td><td>1</td></tr>
+<tr><td><code>rotate</code></td><td></td><td>2</td></tr>
+<tr><td><code>round</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>sample_stdev</code></td><td></td><td>1</td></tr>
+<tr><td><code>sample_variance</code></td><td></td><td>1</td></tr>
+<tr><td><code>scan</code></td><td></td><td>3</td></tr>
+<tr><td><code>set</code></td><td></td><td>3</td></tr>
+<tr><td><code>shift</code></td><td></td><td>1</td></tr>
+<tr><td><code>shuffle</code></td><td></td><td>1</td></tr>
+<tr><td><code>sign</code></td><td></td><td>1</td></tr>
+<tr><td><code>slice</code></td><td></td><td>3</td></tr>
+<tr><td><code>sort</code></td><td>sorted</td><td>1</td></tr>
+<tr><td><code>sort_by</code></td><td></td><td>2</td></tr>
+<tr><td><code>split</code></td><td></td><td>2</td></tr>
+<tr><td><code>split_once</code></td><td></td><td>2</td></tr>
+<tr><td><code>sqrt</code></td><td></td><td>1</td></tr>
+<tr><td><code>srand</code></td><td></td><td>1</td></tr>
+<tr><td><code>starts_with</code></td><td>startswith</td><td>2</td></tr>
+<tr><td><code>stdev</code></td><td></td><td>1</td></tr>
+<tr><td><code>substring</code></td><td>substr</td><td>3</td></tr>
+<tr><td><code>sum</code></td><td></td><td>1</td></tr>
+<tr><td><code>swap</code></td><td></td><td>3</td></tr>
+<tr><td><code>swapcase</code></td><td></td><td>1</td></tr>
+<tr><td><code>take</code></td><td></td><td>2</td></tr>
+<tr><td><code>take_while</code></td><td></td><td>2</td></tr>
+<tr><td><code>title</code></td><td></td><td>1</td></tr>
+<tr><td><code>to_base</code></td><td></td><td>2</td></tr>
+<tr><td><code>to_bin</code></td><td>bin</td><td>1</td></tr>
+<tr><td><code>to_bool</code></td><td>boolean, parse_bool</td><td>1</td></tr>
+<tr><td><code>to_fixed</code></td><td></td><td>2</td></tr>
+<tr><td><code>to_float</code></td><td>number, parse_float</td><td>1</td></tr>
+<tr><td><code>to_hex</code></td><td>hex</td><td>1</td></tr>
+<tr><td><code>to_int</code></td><td>integer, parse_int</td><td>1</td></tr>
+<tr><td><code>to_json</code></td><td></td><td>1</td></tr>
+<tr><td><code>to_json_object</code></td><td></td><td>1</td></tr>
+<tr><td><code>to_oct</code></td><td>oct</td><td>1</td></tr>
+<tr><td><code>to_string</code></td><td>str, to_str, stringify</td><td>1</td></tr>
+<tr><td><code>transpose</code></td><td></td><td>1</td></tr>
+<tr><td><code>trim</code></td><td>strip</td><td>1</td></tr>
+<tr><td><code>trim_left</code></td><td>ltrim, lstrip</td><td>1</td></tr>
+<tr><td><code>trim_right</code></td><td>rtrim, rstrip</td><td>1</td></tr>
+<tr><td><code>trunc</code></td><td></td><td>1</td></tr>
+<tr><td><code>type</code></td><td>typeof</td><td>1</td></tr>
+<tr><td><code>unique</code></td><td>uniq</td><td>1</td></tr>
+<tr><td><code>unshift</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>update</code></td><td></td><td>3</td></tr>
+<tr><td><code>upper</code></td><td>uppercase, to_upper</td><td>1</td></tr>
+<tr><td><code>values</code></td><td></td><td>1</td></tr>
+<tr><td><code>variance</code></td><td></td><td>1</td></tr>
+<tr><td><code>win32_msgbox</code></td><td></td><td>2</td></tr>
+<tr><td><code>win32_shell_open</code></td><td></td><td>1</td></tr>
+<tr><td><code>window</code></td><td></td><td>2</td></tr>
+<tr><td><code>words</code></td><td></td><td>1</td></tr>
+<tr><td><code>write_file</code></td><td></td><td>2</td></tr>
+<tr><td><code>zip</code></td><td></td><td>2</td></tr>
+<tr><td><code>zscore</code></td><td></td><td>1</td></tr>
+</tbody>
+</table>
+<p>Platform builtins: <code>win32_msgbox</code> and <code>win32_shell_open</code> are available on Windows builds only. <code>cwd()</code> and <code>now()</code> work on all platforms (<code>getcwd</code>/<code>_getcwd</code>, <code>time</code>). <code>rand()</code> is seeded from the clock on first use unless <code>srand()</code> was called.</p>
+
+    </article>
+    <nav class="prevnext" aria-label="Page pagination">
+      <a href="language.html" rel="prev"><span class="pn-label">Previous</span>Language Reference</a>
+      <a class="next" href="libraries.html" rel="next"><span class="pn-label">Next</span>Libraries</a>
+    </nav>
+
+    <footer class="pagefoot">
+      <p>Generated from <code>BUILTINS.md</code></p>
+      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.249</p>
+    </footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

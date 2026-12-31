@@ -1,0 +1,27 @@
+import "../../libs/common/strings.alpha";
+import "../../libs/common/result.alpha";
+import "../../libs/common/log.alpha";
+
+println(str_count("banana", "an"));
+println(str_is_palindrome("abcba"));
+println(str_is_palindrome("abc"));
+println(str_truncate("hello world", 5));
+println("[" + str_pad_center("ab", 6) + "]");
+println(str_squish("  lots   of \t whitespace "));
+println(str_snake_to_camel("foo_bar_baz"));
+println(str_camel_to_snake("fooBarBazQux"));
+
+var r1 = ok(7);
+println(unwrap_or(r1, 0));
+println(unwrap_or_str(ok_str("s"), "?"));
+println(unwrap_or_bool(ok_bool(true), false));
+var r2 = err("bad");
+println(error_message(r2));
+
+log_set_level(0);
+log_debug("dbg shown");
+log_info("info shown");
+log_set_level(2);
+log_info("suppressed");
+log_set_level(1);
+log_kv("k", "v");
