@@ -27,7 +27,7 @@ golden suite, a version bump, and a CHANGELOG entry. No vibe commits.
 
 4. **Version + changelog + tag.** Bump `src/version.h` (single source of
    truth, used by `--version`, `__VERSION__`, CMake), bump
-   `CMakeLists.txt`, add a `## [x.y.z]` entry to `CHANGELOG.md`
+   `CMakeLists.txt`, add a `## [x.y.z]` entry to `docs/CHANGELOG.md`
    (Keep-a-Changelog format), and `git tag v x.y.z`.
 
 5. **Docs.** User-visible changes update the relevant markdown
@@ -45,20 +45,21 @@ golden suite, a version bump, and a CHANGELOG entry. No vibe commits.
 ## Repository layout
 
 ```
-src/         lexer, parser, AST, interpreter, bytecode compiler, VM, IR, AOT
+src/         lexer, parser, AST, interpreter, bytecode compiler, VM, IR, AOT, JIT
 tests/       golden suite (valid/ + invalid/ + fixtures/ + modules/)
-examples/    sample programs (incl. tour.alpha, structs.alpha)
+examples/    sample programs (tour, structs, effects, primes, ...)
 libs/        pure-Alpha library helpers + scaffolds
 apps/        demo applications
 benchmarks/  interp vs VM vs AOT-C benchmark runner
-docs/        GitBook-style site generator + handcrafted pages
-AUDIT.md     findings + remediation log (kept current)
+docs/        documentation home: source *.md, build_docs.ps1 generator,
+             pages/ fragments, and the generated site (*.html + assets/)
+README.md    GitHub front page     CONTRIBUTING.md  this file     LICENSE  MIT
 ```
 
 ## Release checklist
 
-- [ ] suite green (currently 284 tests)
-- [ ] `src/version.h` + `CMakeLists.txt` + `CHANGELOG.md` updated
+- [ ] suite green (currently 287 tests)
+- [ ] `src/version.h` + `CMakeLists.txt` + `docs/CHANGELOG.md` updated
 - [ ] docs site rebuilt (`docs/build_docs.ps1`)
 - [ ] benchmarks sanity run (`benchmarks\run_benchmarks.ps1`)
 - [ ] commit + `git tag v<x.y.z>`

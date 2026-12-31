@@ -7,8 +7,8 @@ interpreter written in **C11**. It is a working prototype meant to explore a
 tiny, safe, predictable language core: C-familiar syntax with automatic memory,
 bounds-checked access, and explicit runtime errors.
 
-See [`ASSUMPTIONS.md`](ASSUMPTIONS.md) for the design goals and explicit
-assumptions, and [`LANGUAGE.md`](LANGUAGE.md) for the language reference.
+See [`ASSUMPTIONS.md`](docs/ASSUMPTIONS.md) for the design goals and explicit
+assumptions, and [`LANGUAGE.md`](docs/LANGUAGE.md) for the language reference.
 
 ```c
 int factorial(int n) {
@@ -128,7 +128,7 @@ sh tests/run_tests.sh ./alpha
 ctest --test-dir build
 ```
 
-Current status: see the latest entry in [`CHANGELOG.md`](CHANGELOG.md) for the
+Current status: see the latest entry in [`CHANGELOG.md`](docs/CHANGELOG.md) for the
 current version and test count.
 
 ## Libraries (scaffold)
@@ -159,15 +159,24 @@ with sidebar navigation, in-page anchors, client-side search, and a
 
 ```
 Alpha-Language/
-  src/        lexer, parser, AST, interpreter, bytecode compiler, VM, IR, AOT
-  tests/      valid/ + invalid/ golden tests + runners (.sh / .ps1)
-  examples/   sample Alpha programs
-  libs/       library helpers + scaffolds (common/web/desktop/network/os/router)
-  apps/       example applications
-  benchmarks/ interpreter vs VM vs AOT benchmark programs + runner
-  docs/       docs site: build_docs.ps1 generator + generated HTML (Pages root)
-  build/      CMake build output
-  AUDIT.md    full-project audit + remediation log (v0.1.246+)
+  README.md         this file (GitHub front page)
+  CONTRIBUTING.md   ground rules + release checklist
+  LICENSE           MIT
+  CMakeLists.txt    plus build.bat / build.sh / Makefile
+  .github/          CI workflow (Ubuntu + Windows build and test)
+  src/              lexer, parser, AST, interpreter, bytecode compiler, VM, IR, AOT, JIT
+  tests/            valid/ + invalid/ golden tests + runners (.ps1 / .sh) + fixtures
+  examples/         sample Alpha programs (tour, structs, effects, primes, ...)
+  libs/             pure-Alpha library helpers + scaffolds
+  apps/             example applications
+  benchmarks/       interpreter vs VM vs AOT benchmark programs + runner
+  docs/             documentation home (GitHub Pages serves it):
+                      *.md             source docs (LANGUAGE, BUILTINS, AUDIT, ...)
+                      build_docs.ps1   the static-site generator
+                      pages/           handcrafted fragments (home, cli, testing, samples)
+                      *.html           the generated site pages
+                      assets/          generated css/js (style, app, search)
+  build/            CMake build output (gitignored)
 ```
 
-Full reference: [`LANGUAGE.md`](LANGUAGE.md). Builtin functions: [`BUILTINS.md`](BUILTINS.md).
+Full reference: [`LANGUAGE.md`](docs/LANGUAGE.md). Builtin functions: [`BUILTINS.md`](docs/BUILTINS.md).

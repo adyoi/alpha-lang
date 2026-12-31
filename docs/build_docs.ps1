@@ -39,14 +39,14 @@ $pages = @(
   @{ slug = 'getting-started'; title = 'Getting Started';   group = 'Start';    src = 'README.md'; hand = $null },
   @{ slug = 'cli';             title = 'CLI Reference';     group = 'Start';    src = $null; hand = 'cli' },
   @{ slug = 'samples';         title = 'Samples';           group = 'Start';    src = $null; hand = 'samples' },
-  @{ slug = 'language';        title = 'Language Reference'; group = 'Language'; src = 'LANGUAGE.md'; hand = $null },
-  @{ slug = 'builtins';        title = 'Builtins';          group = 'Language'; src = 'BUILTINS.md'; hand = $null },
-  @{ slug = 'libraries';       title = 'Libraries';         group = 'Language'; src = 'LIBRARIES.md'; extra = 'libs\README.md'; hand = $null },
-  @{ slug = 'roadmap';         title = 'Roadmap';           group = 'Project';  src = 'COMPILER_VM_ROADMAP.md'; hand = $null },
+  @{ slug = 'language';        title = 'Language Reference'; group = 'Language'; src = 'docs\LANGUAGE.md'; hand = $null },
+  @{ slug = 'builtins';        title = 'Builtins';          group = 'Language'; src = 'docs\BUILTINS.md'; hand = $null },
+  @{ slug = 'libraries';       title = 'Libraries';         group = 'Language'; src = 'docs\LIBRARIES.md'; extra = 'libs\README.md'; hand = $null },
+  @{ slug = 'roadmap';         title = 'Roadmap';           group = 'Project';  src = 'docs\COMPILER_VM_ROADMAP.md'; hand = $null },
   @{ slug = 'testing';         title = 'Testing';           group = 'Project';  src = $null; hand = 'testing' },
-  @{ slug = 'audit';           title = 'Audit';             group = 'Project';  src = 'AUDIT.md'; hand = $null },
-  @{ slug = 'assumptions';     title = 'Assumptions';       group = 'Project';  src = 'ASSUMPTIONS.md'; hand = $null },
-  @{ slug = 'changelog';       title = 'Changelog';         group = 'Project';  src = 'CHANGELOG.md'; hand = $null }
+  @{ slug = 'audit';           title = 'Audit';             group = 'Project';  src = 'docs\AUDIT.md'; hand = $null },
+  @{ slug = 'assumptions';     title = 'Assumptions';       group = 'Project';  src = 'docs\ASSUMPTIONS.md'; hand = $null },
+  @{ slug = 'changelog';       title = 'Changelog';         group = 'Project';  src = 'docs\CHANGELOG.md'; hand = $null }
 )
 
 # markdown basename -> page html, so [text](FILE.md) links resolve on the site
@@ -294,7 +294,7 @@ $shellTemplate = @'
 <meta name="description" content="__DESC__">
 <meta name="color-scheme" content="dark light">
 <script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>%CE%B1</text></svg>">
 </head>
 <body>
@@ -327,8 +327,8 @@ __PREVNEXT__
     </footer>
   </main>
 </div>
-<script src="search.js"></script>
-<script src="app.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
 '@
@@ -792,14 +792,16 @@ $nfBody = "<h1>Page not found</h1>`n<p>That page does not exist.`n<a href=`"inde
 [System.IO.File]::WriteAllText((Join-Path $site '404.html'), (Render-Shell $nf $nfBody $null '' 'Static 404 page'), $utf8NoBom)
 Write-Host ("  built {0,-22} {1,7:N0} bytes" -f '404.html', (Get-Item (Join-Path $site '404.html')).Length)
 
-# assets + search index
-[System.IO.File]::WriteAllText((Join-Path $site 'style.css'), $styleCss, $utf8NoBom)
-[System.IO.File]::WriteAllText((Join-Path $site 'app.js'), $appJs, $utf8NoBom)
+# generated web assets live in docs/assets/ (keeps the Pages root to HTML)
+$assets = Join-Path $site 'assets'
+if (-not (Test-Path $assets)) { New-Item -ItemType Directory -Path $assets | Out-Null }
+[System.IO.File]::WriteAllText((Join-Path $assets 'style.css'), $styleCss, $utf8NoBom)
+[System.IO.File]::WriteAllText((Join-Path $assets 'app.js'), $appJs, $utf8NoBom)
 $searchJson = ConvertTo-Json -InputObject $searchModel -Depth 6 -Compress
-[System.IO.File]::WriteAllText((Join-Path $site 'search.js'), "window.ALPHA_SEARCH = $searchJson;`n", $utf8NoBom)
-Write-Host ("  built {0,-22} {1,7:N0} bytes" -f 'style.css', (Get-Item (Join-Path $site 'style.css')).Length)
-Write-Host ("  built {0,-22} {1,7:N0} bytes" -f 'app.js', (Get-Item (Join-Path $site 'app.js')).Length)
-Write-Host ("  built {0,-22} {1,7:N0} bytes" -f 'search.js', (Get-Item (Join-Path $site 'search.js')).Length)
+[System.IO.File]::WriteAllText((Join-Path $assets 'search.js'), "window.ALPHA_SEARCH = $searchJson;`n", $utf8NoBom)
+Write-Host ("  built {0,-22} {1,7:N0} bytes" -f 'assets/style.css', (Get-Item (Join-Path $assets 'style.css')).Length)
+Write-Host ("  built {0,-22} {1,7:N0} bytes" -f 'assets/app.js', (Get-Item (Join-Path $assets 'app.js')).Length)
+Write-Host ("  built {0,-22} {1,7:N0} bytes" -f 'assets/search.js', (Get-Item (Join-Path $assets 'search.js')).Length)
 
 Write-Host ""
 Write-Host "Docs site built: $site  (Alpha $VERSION, $($pages.Count) pages + 404)"

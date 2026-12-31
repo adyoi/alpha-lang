@@ -7,7 +7,7 @@
 <meta name="description" content="Getting Started · Alpha language docs (v0.1.251)">
 <meta name="color-scheme" content="dark light">
 <script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>%CE%B1</text></svg>">
 </head>
 <body>
@@ -83,7 +83,7 @@
 <h1 id="alpha">Alpha</h1>
 <blockquote><p> 🎉 Happy New Year 2027 🥳</p></blockquote>
 <p><strong>Alpha</strong> is a small, C-like programming language with a tree-walking interpreter written in <strong>C11</strong>. It is a working prototype meant to explore a tiny, safe, predictable language core: C-familiar syntax with automatic memory, bounds-checked access, and explicit runtime errors.</p>
-<p>See [<code>ASSUMPTIONS.md</code>](ASSUMPTIONS.md) for the design goals and explicit assumptions, and [<code>LANGUAGE.md</code>](LANGUAGE.md) for the language reference.</p>
+<p>See [<code>ASSUMPTIONS.md</code>](docs/ASSUMPTIONS.md) for the design goals and explicit assumptions, and [<code>LANGUAGE.md</code>](docs/LANGUAGE.md) for the language reference.</p>
 <pre class="code"><code class="lang-c">int factorial(int n) {
     if (n &lt;= 1) { return 1; }
     return n * factorial(n - 1);
@@ -161,7 +161,7 @@ sh tests/run_tests.sh ./alpha
 # or via CTest after building with CMake:
 ctest --test-dir build
 </code></pre>
-<p>Current status: see the latest entry in [<code>CHANGELOG.md</code>](CHANGELOG.md) for the current version and test count.</p>
+<p>Current status: see the latest entry in [<code>CHANGELOG.md</code>](docs/CHANGELOG.md) for the current version and test count.</p>
 <h2 id="libraries-scaffold">Libraries (scaffold)</h2>
 <p>See <code>LIBRARIES.md</code> and <code>libs/</code> for application-library scaffolding (web/desktop/network/OS/router). These are API contracts/pure-Alpha helpers; OS/network/GUI/crypto capabilities require future runtime bindings.</p>
 <p>Security: no hand-rolled crypto; PQC must use validated FIPS 203/204/205 implementations (ML-KEM, ML-DSA, SLH-DSA).</p>
@@ -173,17 +173,26 @@ ctest --test-dir build
 <p>Pages: Home, Getting Started, CLI Reference, Language Reference, Builtins, Libraries, Roadmap, Testing, Assumptions, Audit, Changelog, with sidebar navigation, in-page anchors, client-side search, and a <strong>dark/light theme toggle</strong> (persisted; honours <code>prefers-color-scheme</code>).</p>
 <h2 id="project-layout">Project layout</h2>
 <pre class="code"><code>Alpha-Language/
-  src/        lexer, parser, AST, interpreter, bytecode compiler, VM, IR, AOT
-  tests/      valid/ + invalid/ golden tests + runners (.sh / .ps1)
-  examples/   sample Alpha programs
-  libs/       library helpers + scaffolds (common/web/desktop/network/os/router)
-  apps/       example applications
-  benchmarks/ interpreter vs VM vs AOT benchmark programs + runner
-  docs/       docs site: build_docs.ps1 generator + generated HTML (Pages root)
-  build/      CMake build output
-  AUDIT.md    full-project audit + remediation log (v0.1.246+)
+  README.md         this file (GitHub front page)
+  CONTRIBUTING.md   ground rules + release checklist
+  LICENSE           MIT
+  CMakeLists.txt    plus build.bat / build.sh / Makefile
+  .github/          CI workflow (Ubuntu + Windows build and test)
+  src/              lexer, parser, AST, interpreter, bytecode compiler, VM, IR, AOT, JIT
+  tests/            valid/ + invalid/ golden tests + runners (.ps1 / .sh) + fixtures
+  examples/         sample Alpha programs (tour, structs, effects, primes, ...)
+  libs/             pure-Alpha library helpers + scaffolds
+  apps/             example applications
+  benchmarks/       interpreter vs VM vs AOT benchmark programs + runner
+  docs/             documentation home (GitHub Pages serves it):
+                      *.md             source docs (LANGUAGE, BUILTINS, AUDIT, ...)
+                      build_docs.ps1   the static-site generator
+                      pages/           handcrafted fragments (home, cli, testing, samples)
+                      *.html           the generated site pages
+                      assets/          generated css/js (style, app, search)
+  build/            CMake build output (gitignored)
 </code></pre>
-<p>Full reference: [<code>LANGUAGE.md</code>](LANGUAGE.md). Builtin functions: [<code>BUILTINS.md</code>](BUILTINS.md).</p>
+<p>Full reference: [<code>LANGUAGE.md</code>](docs/LANGUAGE.md). Builtin functions: [<code>BUILTINS.md</code>](docs/BUILTINS.md).</p>
 
     </article>
     <nav class="prevnext" aria-label="Page pagination">
@@ -197,7 +206,7 @@ ctest --test-dir build
     </footer>
   </main>
 </div>
-<script src="search.js"></script>
-<script src="app.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
