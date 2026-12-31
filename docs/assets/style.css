@@ -78,7 +78,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .sidebar {
   width: 288px; flex: 0 0 288px;
   background: var(--bg2); border-right: 1px solid var(--border);
-  padding: 14px 12px 40px; position: sticky; top: 56px;
+  padding: 0 12px 40px; position: sticky; top: 56px;
   height: calc(100vh - 56px); overflow-y: auto;
 }
 /* sidebar scrollbar: thin, transparent rail, subtle rounded thumb */
@@ -91,7 +91,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .doc { max-width: 860px; margin: 0 auto; }
 
 /* search */
-.search { position: relative; margin-bottom: 14px; }
+/* search stays pinned while the nav/TOC scroll beneath it */
+.search {
+  position: sticky; top: 0; z-index: 3;
+  background: var(--bg2);
+  margin: 0 -12px 14px;
+  padding: 14px 12px 10px;
+}
 .search input {
   width: 100%; padding: 11px 12px; border-radius: 9px;
   border: 1px solid var(--border); background: var(--bg); color: var(--fg);
@@ -189,10 +195,9 @@ a.nav-link.active, a.nav-link[aria-current="page"] {
 }
 .hero h1 { border: none; margin: 0 0 8px; font-size: 2.4em; }
 .hero .tagline { color: var(--fg2); font-size: 1.15em; max-width: 640px; margin: 0 auto 18px; }
-.badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
-.badge {
-  font-size: 12px; font-weight: 600; color: var(--fg2);
-  background: var(--bg2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
+.hero-meta {
+  color: var(--fg3); font-size: .95em; line-height: 1.6;
+  max-width: 620px; margin: 0 auto 20px;
 }
 /* two primary entry points, visually heavier than the reference lists */
 .cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 1em 0 1.4em; }
