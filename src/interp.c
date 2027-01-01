@@ -46,28 +46,54 @@ typedef struct Env {
 
 typedef enum { SIG_NONE = 0, SIG_RETURN, SIG_BREAK, SIG_CONTINUE } Signal;
 
-static Arena *g_arena = NULL;
-static Env *g_globals = NULL;
-static Array *g_args = NULL;
-static char *g_current_file = NULL;
+/* Runtime state (isolated in one struct; foundation for per-runtime isolation) */
+typedef struct AlphaRuntime {
+    Arena *arena;
+    Env *globals;
+    Array *args;
+    char *current_file;
 
-static char **g_loaded_modules = NULL;
-static size_t g_loaded_modules_count = 0, g_loaded_modules_cap = 0;
-static char **g_loading_modules = NULL;
-static size_t g_loading_modules_count = 0, g_loading_modules_cap = 0;
-static char **g_import_sources = NULL;
-static size_t g_import_sources_count = 0, g_import_sources_cap = 0;
+    char **loaded_modules;
+    size_t loaded_modules_count, loaded_modules_cap;
+    char **loading_modules;
+    size_t loading_modules_count, loading_modules_cap;
+    char **import_sources;
+    size_t import_sources_count, import_sources_cap;
 
-/* struct type registry (v0.1.248): name -> definition, idempotent */
-static StructDef *g_struct_defs[64];
-static int g_struct_def_count = 0;
+    /* struct type registry (v0.1.248): name -> definition, idempotent */
+    StructDef *struct_defs[64];
+    int struct_def_count;
 
-/* exception handling: stack of jmp_bufs; innermost `try` catches */
+    /* exception handling: stack of jmp_bufs; innermost `try` catches */
 #define ERR_STACK_MAX 256
-static jmp_buf g_err_jmps[ERR_STACK_MAX];
-static int g_err_top = 0;             /* number of active frames; innermost = g_err_top-1 */
-static char g_err_msg[512];
-static int g_err_line = 0;
+    jmp_buf err_jmps[ERR_STACK_MAX];
+    int err_top;             /* number of active frames; innermost = err_top-1 */
+    char err_msg[512];
+    int err_line;
+} AlphaRuntime;
+
+static AlphaRuntime g_rt = {0};
+
+/* Back-compat macros so existing code continues to work during migration. */
+#define g_arena g_rt.arena
+#define g_globals g_rt.globals
+#define g_args g_rt.args
+#define g_current_file g_rt.current_file
+#define g_loaded_modules g_rt.loaded_modules
+#define g_loaded_modules_count g_rt.loaded_modules_count
+#define g_loaded_modules_cap g_rt.loaded_modules_cap
+#define g_loading_modules g_rt.loading_modules
+#define g_loading_modules_count g_rt.loading_modules_count
+#define g_loading_modules_cap g_rt.loading_modules_cap
+#define g_import_sources g_rt.import_sources
+#define g_import_sources_count g_rt.import_sources_count
+#define g_import_sources_cap g_rt.import_sources_cap
+#define g_struct_defs g_rt.struct_defs
+#define g_struct_def_count g_rt.struct_def_count
+#define g_err_jmps g_rt.err_jmps
+#define g_err_top g_rt.err_top
+#define g_err_msg g_rt.err_msg
+#define g_err_line g_rt.err_line
 
 /* ============================================================
  * Small utilities
@@ -4843,6 +4869,7 @@ static void register_builtins(Env *env) {
 }
 
 int interp_run(Program *prog, int argc, char **argv, Arena *arena, const char *source_file) {
+    memset(&g_rt, 0, sizeof(g_rt));
     g_arena = arena;
     g_globals = env_new(NULL);
     const char *sf = source_file;
