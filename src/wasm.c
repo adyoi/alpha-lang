@@ -123,7 +123,7 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     F("  (global $pfi (mut i32) (i32.const 0))\n");
     F("  (global $scratch_off i32 (i32.const %zu))\n", O_SCRATCH);
 
-    /* dispatch tables: ops 0..64 at 0..64, builtins 0..82 at 65..147 */
+    /* dispatch tables: ops 0..64 at 0..64, builtins 0..105 at 65..170 */
     F("  (elem (i32.const 0) func");
     for (int i = 0; i <= 64; i++) {
         int used = (i == 0 || i == 1 || i == 2 || i == 3 || i == 4 || i == 5 ||
@@ -139,7 +139,7 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     }
     F(")\n");
     F("  (elem (i32.const 65) func");
-    for (int i = 0; i < 83; i++) F(" $bi_%d", i);
+    for (int i = 0; i < 106; i++) F(" $bi_%d", i);
     F(")\n");
 
     /* ---- core helpers ---- */
@@ -3445,6 +3445,31 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     F("  (export \"run\" (func $run))\n");
     F("  (export \"scratch_off\" (global $scratch_off))\n");
 
+
+    /* bi_83..bi_105 host/pure builtins not yet lowered to WASM (trap) */
+    F("  (func $bi_83 unreachable)\n");
+    F("  (func $bi_84 unreachable)\n");
+    F("  (func $bi_85 unreachable)\n");
+    F("  (func $bi_86 unreachable)\n");
+    F("  (func $bi_87 unreachable)\n");
+    F("  (func $bi_88 unreachable)\n");
+    F("  (func $bi_89 unreachable)\n");
+    F("  (func $bi_90 unreachable)\n");
+    F("  (func $bi_91 unreachable)\n");
+    F("  (func $bi_92 unreachable)\n");
+    F("  (func $bi_93 unreachable)\n");
+    F("  (func $bi_94 unreachable)\n");
+    F("  (func $bi_95 unreachable)\n");
+    F("  (func $bi_96 unreachable)\n");
+    F("  (func $bi_97 unreachable)\n");
+    F("  (func $bi_98 unreachable)\n");
+    F("  (func $bi_99 unreachable)\n");
+    F("  (func $bi_100 unreachable)\n");
+    F("  (func $bi_101 unreachable)\n");
+    F("  (func $bi_102 unreachable)\n");
+    F("  (func $bi_103 unreachable)\n");
+    F("  (func $bi_104 unreachable)\n");
+    F("  (func $bi_105 unreachable)\n");
     /* ---- data segments: bytecode, const table, literal pool ---- */
     if (g_pool_len > POOL_RESERVE) { fclose(f); return -1; }
 
