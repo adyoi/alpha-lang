@@ -8,8 +8,8 @@
   --bg-muted: #1c1c1c;
   --bg-elev: #1a1a1a;
   --fg: #f5f5f5;
-  --fg-muted: #cfcfcf;
-  --fg-faint: #a3a3a3;
+  --fg-muted: #d4d4d4;
+  --fg-faint: #b8b8b8;
   --border: #2e2e2e;
   --border-strong: #4a4a4a;
   --accent: #ffffff;
@@ -28,8 +28,8 @@
   --bg-muted: #f0f0f0;
   --bg-elev: #ffffff;
   --fg: #111111;
-  --fg-muted: #444444;
-  --fg-faint: #666666;
+  --fg-muted: #333333;
+  --fg-faint: #555555;
   --border: #d9d9d9;
   --border-strong: #bfbfbf;
   --accent: #111111;
@@ -51,8 +51,8 @@ body {
 }
 a[href], button, summary, label[for] { cursor: pointer; }
 button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
-a { color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
-a:hover { text-decoration: underline; }
+a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); }
 img, svg { display: block; }
 ::selection { background: var(--accent); color: #fff; }
 a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
