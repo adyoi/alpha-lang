@@ -33,6 +33,12 @@ int main() {
 - **Capability/effects**: typed `effects` declarations + `needs/provide` service injection.
 - **Zero-dep foundations**: FIPS 202 SHA3/SHAKE PQC builtins and TCP/UDP/DNS socket builtins (WinSock2/POSIX), implemented in C11 with no external libraries.
 
+## C FFI / Dependencies
+
+- **C FFI (zero external dep, OS loader):** `c_open`, `c_close`, `c_sym`, `c_call_int`, `c_call_double`, `c_call_string`, `c_dlerror`.
+- **Import deps fallback:** `import "x.alpha"` also resolves from `./deps/`, `./libs/`, `cwd/deps/`, `cwd/libs/`.
+- Core remains dependency-free (C11 + libc + OS libs only).
+
 ## Build
 
 Requires a **C11 compiler**.
