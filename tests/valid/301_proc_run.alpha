@@ -1,0 +1,6 @@
+var iswin = env("ComSpec") != nil;
+if (iswin) {
+  println(proc_run("cmd /C exit 0") == 0);
+} else {
+  println(proc_run("sh -c 'exit 0'") == 0);
+}

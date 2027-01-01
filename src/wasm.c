@@ -108,7 +108,7 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     F("  (import \"alpha\" \"f64_rem\" (func $f64_rem (param f64 f64) (result f64)))\n");
     F("  (memory %zu)\n", pages);
     F("  (export \"memory\" (memory 0))\n");
-    F("  (table 148 funcref)\n");
+    F("  (table 175 funcref)\n");
     F("  (global $ip (mut i32) (i32.const 0))\n");
     F("  (global $sp (mut i32) (i32.const 0))\n");
     F("  (global $fc (mut i32) (i32.const 0))\n");
@@ -123,7 +123,7 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     F("  (global $pfi (mut i32) (i32.const 0))\n");
     F("  (global $scratch_off i32 (i32.const %zu))\n", O_SCRATCH);
 
-    /* dispatch tables: ops 0..64 at 0..64, builtins 0..106 at 65..171 */
+    /* dispatch tables: ops 0..64 at 0..64, builtins 0..109 at 65..174 */
     F("  (elem (i32.const 0) func");
     for (int i = 0; i <= 64; i++) {
         int used = (i == 0 || i == 1 || i == 2 || i == 3 || i == 4 || i == 5 ||
@@ -139,7 +139,7 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     }
     F(")\n");
     F("  (elem (i32.const 65) func");
-    for (int i = 0; i < 107; i++) F(" $bi_%d", i);
+    for (int i = 0; i < 110; i++) F(" $bi_%d", i);
     F(")\n");
 
     /* ---- core helpers ---- */
@@ -3471,6 +3471,9 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     F("  (func $bi_104 unreachable)\n");
     F("  (func $bi_105 unreachable)\n");
     F("  (func $bi_106 unreachable)\n");
+    F("  (func $bi_107 unreachable)\n");
+    F("  (func $bi_108 unreachable)\n");
+    F("  (func $bi_109 unreachable)\n");
     /* ---- data segments: bytecode, const table, literal pool ---- */
     if (g_pool_len > POOL_RESERVE) { fclose(f); return -1; }
 

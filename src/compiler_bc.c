@@ -179,6 +179,9 @@ static int builtin_id(const char *name, size_t argc) {
     if (strcmp(name, "c_call_string") == 0 && argc == 2) return BC_B_C_CALL_STRING;
     if (strcmp(name, "c_dlerror") == 0 && argc == 0) return BC_B_C_DLERROR;
     if (strcmp(name, "env") == 0 && argc == 1) return BC_B_ENV;
+    if (strcmp(name, "proc_run") == 0 && argc == 1) return BC_B_PROC_RUN;
+    if (strcmp(name, "proc_spawn") == 0 && argc == 1) return BC_B_PROC_SPAWN;
+    if (strcmp(name, "proc_wait") == 0 && argc == 1) return BC_B_PROC_WAIT;
     return -1;
 }
 

@@ -23,6 +23,7 @@ add_executable(alpha
     src/pqc.c
     src/net.c
     src/ffi.c
+    src/proc.c
     src/jit.c
 )
 

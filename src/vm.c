@@ -2,6 +2,7 @@
 #include "pqc.h"
 #include "net.h"
 #include "ffi.h"
+#include "proc.h"
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
@@ -1500,6 +1501,21 @@ static int vm_builtin(VM *vm, uint8_t id, uint8_t argc) {
             if (argc != 1 || args[0].kind != VAL_STRING) { VM_BUILTIN_FAIL("env expects string") }
             const char* v = getenv(args[0].as.string ? args[0].as.string : "");
             vm->sp-=argc; if(!v) push(vm, make_nil_v()); else push(vm, str_val(v)); return 0;
+        }
+        case BC_B_PROC_RUN: {
+            if (argc != 1 || args[0].kind != VAL_STRING) { VM_BUILTIN_FAIL("proc_run expects string") }
+            long long r = alpha_proc_run(args[0].as.string ? args[0].as.string : "");
+            vm->sp-=argc; push(vm,int_val(r)); return 0;
+        }
+        case BC_B_PROC_SPAWN: {
+            if (argc != 1 || args[0].kind != VAL_STRING) { VM_BUILTIN_FAIL("proc_spawn expects string") }
+            long long r = alpha_proc_spawn(args[0].as.string ? args[0].as.string : "");
+            vm->sp-=argc; push(vm,int_val(r)); return 0;
+        }
+        case BC_B_PROC_WAIT: {
+            if (argc != 1 || args[0].kind != VAL_INT) { VM_BUILTIN_FAIL("proc_wait expects int") }
+            long long r = alpha_proc_wait(args[0].as.integer);
+            vm->sp-=argc; push(vm,int_val(r)); return 0;
         }
     }
 }

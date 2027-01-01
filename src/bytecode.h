@@ -169,7 +169,10 @@ typedef enum {
     BC_B_C_CALL_DOUBLE,
     BC_B_C_CALL_STRING,
     BC_B_C_DLERROR,
-    BC_B_ENV
+    BC_B_ENV,
+    BC_B_PROC_RUN,
+    BC_B_PROC_SPAWN,
+    BC_B_PROC_WAIT
 } BcBuiltin;
 
 typedef struct {

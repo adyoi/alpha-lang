@@ -250,6 +250,14 @@ Platform builtins: `win32_msgbox` and `win32_shell_open` are available on Window
 | `clock_ms` |  | 0 |
 | `sleep_ms` |  | 1 |
 
+## Process concurrency (OS processes)
+
+| Name | Aliases | Arity |
+|---|---|---:|
+| `proc_run` |  | 1 |
+| `proc_spawn` |  | 1 |
+| `proc_wait` |  | 1 |
+
 ## C interop (FFI, OS loader)
 
 | Name | Aliases | Arity |

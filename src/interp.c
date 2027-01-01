@@ -23,6 +23,7 @@
 #include "pqc.h"
 #include "net.h"
 #include "ffi.h"
+#include "proc.h"
 #include "parser.h"
 #include "value.h"
 
@@ -509,6 +510,7 @@ typedef enum {
     B_SLEEP_MS, B_CLOCK_MS,
     B_C_OPEN, B_C_CLOSE, B_C_SYM, B_C_CALL_INT, B_C_CALL_DOUBLE, B_C_CALL_STRING, B_C_DLERROR,
     B_ENV,
+    B_PROC_RUN, B_PROC_SPAWN, B_PROC_WAIT,
     B_COUNT
 } BuiltinId;
 
@@ -799,6 +801,9 @@ static const BuiltinDef BUILTINS[] = {
     {"c_call_string", B_C_CALL_STRING, 2},
     {"c_dlerror", B_C_DLERROR, 0},
     {"env", B_ENV, 1},
+    {"proc_run", B_PROC_RUN, 1},
+    {"proc_spawn", B_PROC_SPAWN, 1},
+    {"proc_wait", B_PROC_WAIT, 1},
     {NULL, 0, 0}
 };
 
@@ -3275,6 +3280,21 @@ static Value call_builtin(Func *fn, Value *args, size_t n, int line) {
             const char* v = getenv(name.as.string);
             if (!v) return make_nil();
             return make_string(arena_strdup(g_arena, v));
+        }
+        case B_PROC_RUN: {
+            check_arity(fn->name, 1, n, line);
+            Value cmd = require_string("proc_run", args[0], line);
+            return make_int(alpha_proc_run(cmd.as.string));
+        }
+        case B_PROC_SPAWN: {
+            check_arity(fn->name, 1, n, line);
+            Value cmd = require_string("proc_spawn", args[0], line);
+            return make_int(alpha_proc_spawn(cmd.as.string));
+        }
+        case B_PROC_WAIT: {
+            check_arity(fn->name, 1, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "proc_wait() expects int");
+            return make_int(alpha_proc_wait(args[0].as.integer));
         }
         case B_EXIT: {
             check_arity(fn->name, 1, n, line);
