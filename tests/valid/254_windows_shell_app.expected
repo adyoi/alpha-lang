@@ -11,14 +11,13 @@ Commands:
   ls                   Show directory listing (TODO binding)
   exit                 Exit
 true
-AlphaShell on 0.1.252
+AlphaShell on 0.1.253
 true
 a b
 true
 line one
 line two
 line three
-
 true
 Unknown command: nope
 Use 'help' for commands.

@@ -20,6 +20,8 @@
 #endif
 
 #include "ast.h"
+#include "pqc.h"
+#include "net.h"
 #include "parser.h"
 #include "value.h"
 
@@ -500,6 +502,9 @@ typedef enum {
     B_ASSERT, B_ASSERT_EQ, B_PANIC,
     B_READ_LINE, B_EXIT, B_ARGS, B_READ_FILE, B_WRITE_FILE, B_APPEND_FILE, B_FILE_EXISTS, B_READ_LINES, B_GETENV,
     B_WIN32_MSGBOX, B_WIN32_SHELL_OPEN, B_CWD,
+    B_SHA3_256, B_SHA3_512, B_SHAKE256,
+    B_TCP_CONNECT, B_TCP_LISTEN, B_TCP_ACCEPT, B_TCP_SEND, B_TCP_RECV, B_TCP_CLOSE,
+    B_UDP_SOCKET, B_UDP_SENDTO, B_UDP_RECVFROM, B_DNS_RESOLVE,
     B_COUNT
 } BuiltinId;
 
@@ -766,6 +771,19 @@ static const BuiltinDef BUILTINS[] = {
     {"win32_shell_open", B_WIN32_SHELL_OPEN, 1},
     {"exit", B_EXIT, 1},
     {"args", B_ARGS, 0},
+    {"sha3_256", B_SHA3_256, 1},
+    {"sha3_512", B_SHA3_512, 1},
+    {"shake256", B_SHAKE256, 2},
+    {"tcp_connect", B_TCP_CONNECT, 3},
+    {"tcp_listen", B_TCP_LISTEN, 3},
+    {"tcp_accept", B_TCP_ACCEPT, 1},
+    {"tcp_send", B_TCP_SEND, 2},
+    {"tcp_recv", B_TCP_RECV, 2},
+    {"tcp_close", B_TCP_CLOSE, 1},
+    {"udp_socket", B_UDP_SOCKET, 0},
+    {"udp_sendto", B_UDP_SENDTO, 4},
+    {"udp_recvfrom", B_UDP_RECVFROM, 2},
+    {"dns_resolve", B_DNS_RESOLVE, 1},
     {NULL, 0, 0}
 };
 
@@ -3043,6 +3061,116 @@ static Value call_builtin(Func *fn, Value *args, size_t n, int line) {
             (void)path;
             rt_error(line, "win32_shell_open is only available on Windows");
 #endif
+        }
+        case B_SHA3_256: {
+            check_arity(fn->name, 1, n, line);
+            Value s = require_string("sha3_256", args[0], line);
+            uint8_t out[32]; char hex[65];
+            alpha_sha3_256((const uint8_t*)s.as.string, strlen(s.as.string), out);
+            alpha_bytes_to_hex(out, 32, hex);
+            return make_string(arena_strdup(g_arena, hex));
+        }
+        case B_SHA3_512: {
+            check_arity(fn->name, 1, n, line);
+            Value s = require_string("sha3_512", args[0], line);
+            uint8_t out[64]; char hex[129];
+            alpha_sha3_512((const uint8_t*)s.as.string, strlen(s.as.string), out);
+            alpha_bytes_to_hex(out, 64, hex);
+            return make_string(arena_strdup(g_arena, hex));
+        }
+        case B_SHAKE256: {
+            check_arity(fn->name, 2, n, line);
+            Value sv = require_string("shake256", args[0], line);
+            if (args[1].kind != VAL_INT) rt_error(line, "shake256() outlen must be int");
+            long long outlen = args[1].as.integer;
+            if (outlen < 0 || outlen > 4096) rt_error(line, "shake256: outlen must be 0..4096");
+            uint8_t *outb = (uint8_t*)arena_alloc(g_arena, (size_t)outlen);
+            char *hex = (char*)arena_alloc(g_arena, (size_t)outlen * 2 + 1);
+            alpha_shake256((const uint8_t*)sv.as.string, strlen(sv.as.string), outb, (size_t)outlen);
+            alpha_bytes_to_hex(outb, (size_t)outlen, hex);
+            return make_string(hex);
+        }
+        case B_TCP_CONNECT: {
+            check_arity(fn->name, 3, n, line);
+            Value host = require_string("tcp_connect", args[0], line);
+            Value port = require_string("tcp_connect", args[1], line);
+            if (args[2].kind != VAL_INT) rt_error(line, "tcp_connect() timeout_ms must be int");
+            return make_int(alpha_tcp_connect(host.as.string, port.as.string, (int)args[2].as.integer));
+        }
+        case B_TCP_LISTEN: {
+            check_arity(fn->name, 3, n, line);
+            Value host = require_string("tcp_listen", args[0], line);
+            Value port = require_string("tcp_listen", args[1], line);
+            if (args[2].kind != VAL_INT) rt_error(line, "tcp_listen() backlog must be int");
+            return make_int(alpha_tcp_listen(host.as.string, port.as.string, (int)args[2].as.integer));
+        }
+        case B_TCP_ACCEPT: {
+            check_arity(fn->name, 1, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "tcp_accept() fd must be int");
+            char peer[160]; peer[0]=0;
+            long long cfd = alpha_tcp_accept(args[0].as.integer, peer, (int)sizeof(peer));
+            /* return array [fd, peer] */
+            Value arr; arr.kind = VAL_ARRAY; arr.as.array = array_new(2);
+            array_push(arr.as.array, make_int(cfd));
+            array_push(arr.as.array, make_string(arena_strdup(g_arena, peer)));
+            return arr;
+        }
+        case B_TCP_SEND: {
+            check_arity(fn->name, 2, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "tcp_send() fd must be int");
+            Value data = require_string("tcp_send", args[1], line);
+            return make_int(alpha_tcp_send(args[0].as.integer, data.as.string, (long long)strlen(data.as.string)));
+        }
+        case B_TCP_RECV: {
+            check_arity(fn->name, 2, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "tcp_recv() fd must be int");
+            if (args[1].kind != VAL_INT) rt_error(line, "tcp_recv() max_len must be int");
+            long long maxlen = args[1].as.integer; if (maxlen < 0) maxlen = 0; if (maxlen > 65536) maxlen = 65536;
+            char *buf = (char*)arena_alloc(g_arena, (size_t)maxlen + 1);
+            long long n = alpha_tcp_recv(args[0].as.integer, buf, maxlen);
+            if (n < 0) return make_nil();
+            buf[n] = 0;
+            return make_string(buf);
+        }
+        case B_TCP_CLOSE: {
+            check_arity(fn->name, 1, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "tcp_close() fd must be int");
+            return make_int(alpha_tcp_close(args[0].as.integer));
+        }
+        case B_UDP_SOCKET: {
+            check_arity(fn->name, 0, n, line);
+            return make_int(alpha_udp_socket());
+        }
+        case B_UDP_SENDTO: {
+            check_arity(fn->name, 4, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "udp_sendto() fd must be int");
+            Value host = require_string("udp_sendto", args[1], line);
+            Value port = require_string("udp_sendto", args[2], line);
+            Value data = require_string("udp_sendto", args[3], line);
+            return make_int(alpha_udp_sendto(args[0].as.integer, host.as.string, port.as.string, data.as.string, (long long)strlen(data.as.string)));
+        }
+        case B_UDP_RECVFROM: {
+            check_arity(fn->name, 2, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "udp_recvfrom() fd must be int");
+            if (args[1].kind != VAL_INT) rt_error(line, "udp_recvfrom() max_len must be int");
+            long long maxlen = args[1].as.integer; if (maxlen < 0) maxlen = 0; if (maxlen > 65536) maxlen = 65536;
+            char *buf = (char*)arena_alloc(g_arena, (size_t)maxlen + 1);
+            char host[128]={0}; char port[32]={0};
+            long long n = alpha_udp_recvfrom(args[0].as.integer, buf, maxlen, host, (int)sizeof(host), port, (int)sizeof(port));
+            if (n < 0) return make_nil();
+            buf[n] = 0;
+            Value arr; arr.kind = VAL_ARRAY; arr.as.array = array_new(4);
+            array_push(arr.as.array, make_string(buf));
+            array_push(arr.as.array, make_string(arena_strdup(g_arena, host)));
+            array_push(arr.as.array, make_string(arena_strdup(g_arena, port)));
+            return arr;
+        }
+        case B_DNS_RESOLVE: {
+            check_arity(fn->name, 1, n, line);
+            Value host = require_string("dns_resolve", args[0], line);
+            char out[128]={0};
+            if (alpha_resolve(host.as.string, out, (int)sizeof(out)) != 0) return make_nil();
+            return make_string(arena_strdup(g_arena, out));
         }
         case B_EXIT: {
             check_arity(fn->name, 1, n, line);

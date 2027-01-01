@@ -1,0 +1,59 @@
+# .clang-format - Alpha language formatter defaults.
+# Zero-dependency project: C11 core. Formatting keeps the codebase clean
+# without external tooling requirements beyond clang-format (LLVM).
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+BreakBeforeBraces: Attach
+PointerAlignment: Left
+SpaceBeforeParens: ControlStatements
+SpaceInEmptyParentheses: false
+SpacesBeforeTrailingComments: 1
+SpacesInAngles: false
+SpacesInStyleCast: false
+AllowShortCaseLabelsOnASingleLine: false
+IndentCaseLabels: true
+AlignConsecutiveAssignments: false
+AlignConsecutiveDeclarations: false
+AlignEscapedNewlines: Left
+AlignOperands: Left
+AllowAllParametersOfDeclarationOnNextLine: true
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+AllowShortLambdasOnASingleLine: Never
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: Never
+BreakBeforeBinaryOperators: NonAssignment
+BreakBeforeTernaryOperators: true
+BreakConstructorInitializersBeforeComma: false
+BreakStringLiterals: true
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
+DerivePointerAlignment: false
+ExperimentalAutoDetectBinPacking: false
+ForMacros: [ "static_assert", "include" ]
+IncludeCategories:
+  - Regex: "^<.*\.h>"
+    Priority: 1
+  - Regex: "^<.*>"
+    Priority: 2
+  - Regex: "^\""
+    Priority: 3
+IncludeIsMainRegex: ""
+IndentPPDirectives: None
+MaxEmptyLinesToKeep: 1
+NamespaceIndentation: None
+SortIncludes: true
+SpaceAfterCStyleCast: false
+SpaceAfterTemplateKeyword: true
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeRangeBasedForLoopColon: true
+SpaceBeforeSquareBrackets: false
+SpaceInEmptyBlock: false
+SpaceInEmptyParens: false
+SpaceBeforeTrailingComments: 1
+StatementAttributeLikeMacros: [ "static_assert", "include" ]
+StatementMacros: [ "foreach", "Q_FOREACH", "BOOST_FOREACH" ]
+WhitespaceSensitiveMacros: [ "std_string", "string", "std_vector", "vector" ]

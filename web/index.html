@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpha WASM Playground</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:24px;max-width:980px}
+    textarea{width:100%;min-height:220px;font:14px/1.4 ui-monospace,Consolas,monospace}
+    pre{background:#111;color:#e6e6e6;padding:12px;border-radius:8px;overflow:auto;min-height:80px}
+    .row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+    button{padding:10px 14px;border-radius:8px;border:1px solid #444;background:#0b6;cursor:pointer}
+    button.secondary{background:#eee}
+    .muted{color:#555}
+  </style>
+</head>
+<body>
+  <h1>Alpha WASM Playground (WAT)</h1>
+  <p class="muted">Alpha can emit WebAssembly Text via <code>alpha --wasm program.alpha out.wat</code>. Paste WAT below and run it in the browser (WebAssembly API). For full Alpha-in-browser compilation, pair this with a hosted compiler service or a WASI build.</p>
+  <div class="row">
+    <button id="run">Run WAT</button>
+    <button id="sample" class="secondary">Load sample WAT</button>
+  </div>
+  <label>WAT</label>
+  <textarea id="wat"></textarea>
+  <label>Output</label>
+  <pre id="out"></pre>
+  <script>
+    const sample = `(module
+  (func (export "main") (result i32)
+    i32.const 42)
+)`;
+    const watEl = document.getElementById('wat');
+    const out = document.getElementById('out');
+    watEl.value = sample;
+    document.getElementById('sample').onclick = () => { watEl.value = sample; out.textContent=''; };
+    document.getElementById('run').onclick = async () => {
+      out.textContent = '';
+      try {
+        // Browser can't compile WAT text directly without a WAT->WASM assembler.
+        // Use the WABT JS library when available; otherwise show clear instructions.
+        if (window.WabtModule) {
+          const wabt = await window.WabtModule();
+          const mod = wabt.parseWat('inline.wat', watEl.value);
+          const { buffer } = mod.toBinary({log:false});
+          const { instance } = await WebAssembly.instantiate(buffer, {});
+          const res = instance.exports.main ? instance.exports.main() : '(no main export)';
+          out.textContent = String(res);
+          mod.destroy();
+        } else {
+          out.textContent = 'WAT text needs a WAT->WASM assembler in-browser (e.g. WABT.js).\n\nOptions:\n1) Load WABT.js and click Run.\n2) Compile locally: alpha --wasm prog.alpha out.wat\n   then: wat2wasm out.wat -o out.wasm (or use wasmtime).';
+        }
+      } catch (e) { out.textContent = 'Error: ' + (e && e.message ? e.message : e); }
+    };
+  </script>
+  <!-- Optional: load WABT.js to assemble WAT in-browser -->
+  <script async src="https://cdn.jsdelivr.net/npm/wabt@1.0.36/index.js"></script>
+  <script>
+    // wabt CDN exposes WabtModule global when ready
+    window.addEventListener('load', () => {
+      if (typeof WabtModule === 'function') { window.WabtModule = WabtModule; }
+    });
+  </script>
+</body>
+</html>

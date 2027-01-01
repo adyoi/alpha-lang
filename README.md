@@ -7,8 +7,8 @@ interpreter written in **C11**. It is a working prototype meant to explore a
 tiny, safe, predictable language core: C-familiar syntax with automatic memory,
 bounds-checked access, and explicit runtime errors.
 
-See [`ASSUMPTIONS.md`](docs/ASSUMPTIONS.md) for the design goals and explicit
-assumptions, and [`LANGUAGE.md`](docs/LANGUAGE.md) for the language reference.
+See [`ASSUMPTIONS.md`](ASSUMPTIONS.md) for the design goals and explicit
+assumptions, and [`LANGUAGE.md`](LANGUAGE.md) for the language reference.
 
 ```c
 int factorial(int n) {
@@ -52,7 +52,7 @@ cmake --build build
 Windows (MinGW-w64 gcc):
 
 ```bat
-build.bat
+build.ps1
 REM or explicitly:
 gcc -std=c11 -O2 -Wall -Wextra -o alpha.exe src\main.c src\lexer.c src\parser.c src\interp.c src\arena.c src\bytecode.c src\vm.c src\compiler_bc.c src\ir.c src\aot.c src\jit.c -lm -luser32 -lshell32
 ```
@@ -128,7 +128,7 @@ sh tests/run_tests.sh ./alpha
 ctest --test-dir build
 ```
 
-Current status: see the latest entry in [`CHANGELOG.md`](docs/CHANGELOG.md) for the
+Current status: see the latest entry in [`CHANGELOG.md`](CHANGELOG.md) for the
 current version and test count.
 
 ## Libraries (scaffold)
@@ -140,14 +140,22 @@ OS/network/GUI/crypto capabilities require future runtime bindings.
 Security: no hand-rolled crypto; PQC must use validated FIPS 203/204/205
 implementations (ML-KEM, ML-DSA, SLH-DSA).
 
+
+## WASM / PQC / Platform
+
+- **WASM emit**: `alpha --wasm program.alpha out.wat` (self-contained WAT subset). Demo: `web/index.html`.
+- **PQC foundation (zero-dep, C11)**: SHA3-256/512 + SHAKE256 builtins (`sha3_256`, `sha3_512`, `shake256`) backed by FIPS 202 Keccak (`src/pqc.c`).
+- **Socket foundation (zero-dep)**: TCP/UDP/DNS builtins (`tcp_*`, `udp_*`, `dns_resolve`) via `src/net.c` (WinSock2/POSIX).
+- **Readiness docs**: `SYSTEMS_READINESS.md`, `PQC.md`, `PLATFORM_READINESS.md`.
+
 ## Documentation
 
-`docs/` holds a **GitBook-style documentation site** generated from the
-project markdown, zero dependencies (PowerShell generator + HTML/CSS/JS):
+`docs/` holds a **GitBook-style documentation site** (generated HTML/CSS/JS),
+served by GitHub Pages directly from `docs/`:
 
 ```sh
-powershell -ExecutionPolicy Bypass -File docs\build_docs.ps1
-# output: docs/  (GitHub Pages serves docs/index.html)
+powershell -ExecutionPolicy Bypass -File build_docs.ps1
+# output: docs/  (index.html + pages + assets/)
 ```
 
 Pages: Home, Getting Started, CLI Reference, Language Reference,
@@ -162,7 +170,7 @@ Alpha-Language/
   README.md         this file (GitHub front page)
   CONTRIBUTING.md   ground rules + release checklist
   LICENSE           MIT
-  CMakeLists.txt    plus build.bat / build.sh / Makefile
+  CMakeLists.txt    plus build.ps1 / build.sh / Makefile
   .github/          CI workflow (Ubuntu + Windows build and test)
   src/              lexer, parser, AST, interpreter, bytecode compiler, VM, IR, AOT, JIT
   tests/            valid/ + invalid/ golden tests + runners (.ps1 / .sh) + fixtures
@@ -170,13 +178,12 @@ Alpha-Language/
   libs/             pure-Alpha library helpers + scaffolds
   apps/             example applications
   benchmarks/       interpreter vs VM vs AOT benchmark programs + runner
-  docs/             documentation home (GitHub Pages serves it):
-                      *.md             source docs (LANGUAGE, BUILTINS, AUDIT, ...)
-                      build_docs.ps1   the static-site generator
-                      pages/           handcrafted fragments (home, cli, testing, samples)
-                      *.html           the generated site pages
+  *.md              reference docs at repo root (LANGUAGE, BUILTINS, AUDIT, ...)
+  build_docs.ps1    static-site generator (embeds handcrafted pages)
+  docs/             documentation site (GitHub Pages serves it):
+                      *.html           generated site pages
                       assets/          generated css/js (style, app, search)
   build/            CMake build output (gitignored)
 ```
 
-Full reference: [`LANGUAGE.md`](docs/LANGUAGE.md). Builtin functions: [`BUILTINS.md`](docs/BUILTINS.md).
+Full reference: [`LANGUAGE.md`](LANGUAGE.md). Builtin functions: [`BUILTINS.md`](BUILTINS.md).

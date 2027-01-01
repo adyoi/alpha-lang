@@ -3,26 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audit · Alpha 0.1.252</title>
-<meta name="description" content="Audit · Alpha language docs (v0.1.252)">
+<title>Audit &middot; Alpha 0.1.253</title>
+<meta name="description" content="Audit - Alpha language docs (v0.1.253)">
 <meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f1115">
 <script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235c9dff'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='42' font-weight='700' fill='white'>%CE%B1</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='42' font-weight='700' fill='white'>%CE%B1</text></svg>">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
-  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.252</span></a>
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="logo" aria-hidden="true">&alpha;</span>
+    <span class="brand-name">Alpha</span>
+    <span class="ver">0.1.253</span>
+  </a>
   <span class="spacer"></span>
-  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5v2.6M12 19.9v2.6M1.5 12h2.6M19.9 12h2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button>
+  <button type="button" id="theme-toggle" class="icon-btn theme-btn" aria-label="Switch to light theme" title="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+  </button>
 </header>
 <div class="layout">
   <nav class="sidebar" id="sidebar" aria-label="Documentation">
     <div class="search">
       <label class="sr-only" for="search-box">Search the docs</label>
-      <input id="search-box" type="search" placeholder="Search docs" autocomplete="off">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search-box" type="search" placeholder="Search docs..." autocomplete="off" spellcheck="false">
+      </div>
       <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
     </div>
     <ul class="nav-list">
@@ -52,6 +65,9 @@
         <p class="nav-head" id="navgroup-project">Project</p>
         <ul class="nav-items" aria-labelledby="navgroup-project">
           <li><a class="nav-link" href="roadmap.html">Roadmap</a></li>
+          <li><a class="nav-link" href="systems.html">Systems Readiness</a></li>
+          <li><a class="nav-link" href="pqc.html">PQC Readiness</a></li>
+          <li><a class="nav-link" href="platform.html">Web / Desktop / Mobile</a></li>
           <li><a class="nav-link" href="testing.html">Testing</a></li>
           <li><a class="nav-link" href="audit.html" aria-current="page">Audit</a></li>
           <li><a class="nav-link" href="assumptions.html">Assumptions</a></li>
@@ -96,7 +112,7 @@
 <p>Overall health: <strong>healthy</strong>. The CMake build and the full gcc command in the README succeed; <strong>272/272 tests pass</strong>; 8/8 examples run; every CLI path (interpreter, VM, AOT+gcc, disasm, verify, check, <code>-e</code>, REPL, jit) smoke-tests OK. The problems found are <em>stale artifacts</em> (build scripts, 2 old Alpha files, document mojibake) and code <em>debt</em> (monolith switch, VM/interp semantic duplication), not functional bugs in the main paths.</p>
 <hr>
 <h2 id="2-architecture-pipeline">2. Architecture &amp; Pipeline</h2>
-<pre class="code"><code>source.alpha
+<div class="code-wrap"><pre class="code"><code>source.alpha
   → lexer.c   (tokenizer, 807 lines; ~70 C-style alias keywords, ${} interpolation,
               raw strings, char literals, hex/bin/oct, digit separators, __COUNTER__ etc.)
   → parser.c  (recursive descent, 1,249 lines; setjmp errors; precedence table;
@@ -111,7 +127,7 @@
   │     → aot.c (147; emits C containing bytecode + a mini-VM loop, NOT native codegen)
   │     → jit.c (3 lines; stub, jit_available()=0 → --jit ≡ --vm)
   └── main.c (242; CLI: 10 modes, whole-program VM→interp fallback)
-</code></pre>
+</code></pre></div>
 <p>Value model: tagged struct (<code>value.h</code>); strings = arena-immutable <code>char*</code>; arrays = reference-shared; <strong>no map/dict</strong> (objects = arrays of <code>[key,value]</code> pairs); <strong>no closures</strong> (functions see globals + parameters); memory = bump arena, freed once at exit (leak-by-design).</p>
 <hr>
 <h2 id="3-inventory-verification">3. Inventory &amp; Verification</h2>
@@ -146,7 +162,7 @@
 <h3 id="a-broken-stale-fix-first">A. Broken / stale (fix first)</h3>
 <ol>
 <li>**<code>build.bat</code>, <code>build.sh</code>, <code>Makefile</code> broken.** All three compile only 5 of the 11 sources (<code>main, lexer, parser, interp, arena</code>) → the link fails because <code>main.c</code> references VM/IR/AOT/JIT symbols. The README documents the correct full gcc command; only CMake and the README work. (Verified: 8 undefined-symbol link errors.)</li>
-<li>**<code>apps/windows_shell.alpha</code> does not parse.** Added in v0.1.175, the app assumes syntax that does not exist: untyped parameters (<code>func join_from(arr, start, sep)</code> → parse error line 23), <code>__VERSION__</code> (not in the lexer), and <code>cwd()</code> (not a builtin; only the internal helper <code>get_cwd_arena</code>). No test runs it → a bug latent since birth.</li>
+<li>**<code>apps/windows_shell.alpha</code> does not parse.** Added in v0.1.175, the app assumes syntax that does not exist: untyped parameters (<code>func join_from(arr, start, sep)</code> → parse error line 23), <code>0.1.253</code> (not in the lexer), and <code>cwd()</code> (not a builtin; only the internal helper <code>get_cwd_arena</code>). No test runs it → a bug latent since birth.</li>
 <li>**<code>libs/os/process.alpha</code> potentially broken**: <code>os_cwd()</code> calls <code>cwd()</code> which is not a builtin → runtime error when called. Not covered by tests (only <code>libs/os/fs.alpha</code> is, via <code>232_os_fs_lib</code>).</li>
 <li><strong>CHANGELOG.md mojibake</strong>: 219 of 4,491 lines (old entries, from line 260) have UTF-8→CP1252 double-encoding (<code>â€"</code>, <code>Â£?</code> and similar; 2,791 lines are fine). New entries (0.1.239+) are clean. <strong>ASSUMPTIONS.md line 102</strong> too (<code>â€"</code>).</li>
 <li><strong>LANGUAGE.md stale header</strong>: says "v0.1.204 prototype" while the project is v0.1.245 (the builtin table is mostly current).</li>
@@ -185,7 +201,7 @@
 <p><strong>P1, fix what is broken:</strong></p>
 <ol>
 <li><code>build.bat</code>/<code>build.sh</code>/<code>Makefile</code>: add the 6 missing sources (<code>bytecode.c vm.c compiler_bc.c ir.c aot.c jit.c</code> plus <code>-luser32 -lshell32</code> on Windows), matching README/CMake; or drop all three and point at CMake.</li>
-<li><code>apps/windows_shell.alpha</code>: type the parameters, replace <code>__VERSION__</code> and <code>cwd()</code> (or add a <code>cwd()</code> builtin and a <code>__VERSION__</code> macro), then smoke-run. <code>libs/os/process.alpha</code>: same for <code>os_cwd()</code>. Add tests so it does not go stale again.</li></ol>
+<li><code>apps/windows_shell.alpha</code>: type the parameters, replace <code>0.1.253</code> and <code>cwd()</code> (or add a <code>cwd()</code> builtin and a <code>0.1.253</code> macro), then smoke-run. <code>libs/os/process.alpha</code>: same for <code>os_cwd()</code>. Add tests so it does not go stale again.</li></ol>
 <p><strong>P2, docs:</strong></p>
 <ol>
 <li>Repair the CHANGELOG mojibake (re-encode 219 old lines) and ASSUMPTIONS.md:102.</li>
@@ -218,9 +234,9 @@
 <p>All P1/P2 findings fixed, plus the safe P3 items, in release v0.1.246:</p>
 <ul>
 <li><strong>Build</strong>: <code>build.bat</code> / <code>build.sh</code> / <code>Makefile</code> now compile 11 sources (verified: the full README gcc command exits 0; CMake unchanged).</li>
-<li>**<code>apps/windows_shell.alpha</code>**: typed parameters, command-index off-by-one fixed, <code>exit(rc)</code>, <code>cwd()</code>/<code>__VERSION__</code>; covered by test 254.</li>
+<li>**<code>apps/windows_shell.alpha</code>**: typed parameters, command-index off-by-one fixed, <code>exit(rc)</code>, <code>cwd()</code>/<code>0.1.253</code>; covered by test 254.</li>
 <li>**<code>libs/os/process.alpha</code>**: <code>os_getenv</code> nil-safe; <code>os_cwd()</code> via the new <code>cwd()</code> builtin; covered by test 253.</li>
-<li><strong>New builtins</strong>: <code>cwd()</code>, <code>now()</code>; the <code>__VERSION__</code> macro; <code>src/version.h</code> as the single source of version (used by <code>--version</code>, the lexer, CMake).</li>
+<li><strong>New builtins</strong>: <code>cwd()</code>, <code>now()</code>; the <code>0.1.253</code> macro; <code>src/version.h</code> as the single source of version (used by <code>--version</code>, the lexer, CMake).</li>
 <li><strong>VM parity (roadmap Phase 2 COMPLETE)</strong>: <code>try</code>/<code>catch</code>/<code>finally</code> in the VM and AOT (<code>PUSH_HANDLER</code>/<code>THROW</code>/<code>POP_HANDLER</code>/<code>POP_HANDLERS</code>/<code>FIN_DONE</code>/ <code>EXIT_MAIN</code>); runtime-error and <code>throw</code> dispatch to handlers; pending-return resumed at <code>FIN_DONE</code>; handler delta for <code>break</code>/<code>continue</code>; <code>main()</code> exit code in the VM; <code>print</code>/<code>println</code> no longer shadow user functions. Tests 255/256 plus an AOT smoke (gcc) identical to the interpreter.</li>
 <li>**<code>rand()</code>/<code>rand_int()</code>/<code>shuffle()</code>/<code>pick()</code>**: seeded from the clock on first use unless <code>srand()</code> is called.</li>
 <li><strong>Misc</strong>: <code>token_kind_name</code> completed (11 kinds); the <code>from_base</code> dead assignment removed; <code>--jit</code> reports the fallback; <code>--aot-c</code> reports the failed write path; usage documents <code>-h</code>/<code>-v</code>/<code>--eval</code>.</li>
@@ -281,12 +297,14 @@
     </nav>
 
     <footer class="pagefoot">
-      <p>Generated from <code>docs\AUDIT.md</code></p>
-      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.252</p>
+      <p class="foot-meta">Generated from <code>AUDIT.md</code></p>
+      <p class="foot-meta">Alpha 0.1.253 &middot; Built with <code>build_docs.ps1</code></p>
     </footer>
   </main>
 </div>
 <script src="assets/search.js"></script>
-<script src="assets/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

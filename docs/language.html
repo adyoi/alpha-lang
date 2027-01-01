@@ -3,26 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Language Reference · Alpha 0.1.252</title>
-<meta name="description" content="Language Reference · Alpha language docs (v0.1.252)">
+<title>Language Reference &middot; Alpha 0.1.253</title>
+<meta name="description" content="Language Reference - Alpha language docs (v0.1.253)">
 <meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f1115">
 <script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235c9dff'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='42' font-weight='700' fill='white'>%CE%B1</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='42' font-weight='700' fill='white'>%CE%B1</text></svg>">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
-  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.252</span></a>
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="logo" aria-hidden="true">&alpha;</span>
+    <span class="brand-name">Alpha</span>
+    <span class="ver">0.1.253</span>
+  </a>
   <span class="spacer"></span>
-  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5v2.6M12 19.9v2.6M1.5 12h2.6M19.9 12h2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button>
+  <button type="button" id="theme-toggle" class="icon-btn theme-btn" aria-label="Switch to light theme" title="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+  </button>
 </header>
 <div class="layout">
   <nav class="sidebar" id="sidebar" aria-label="Documentation">
     <div class="search">
       <label class="sr-only" for="search-box">Search the docs</label>
-      <input id="search-box" type="search" placeholder="Search docs" autocomplete="off">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search-box" type="search" placeholder="Search docs..." autocomplete="off" spellcheck="false">
+      </div>
       <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
     </div>
     <ul class="nav-list">
@@ -52,6 +65,9 @@
         <p class="nav-head" id="navgroup-project">Project</p>
         <ul class="nav-items" aria-labelledby="navgroup-project">
           <li><a class="nav-link" href="roadmap.html">Roadmap</a></li>
+          <li><a class="nav-link" href="systems.html">Systems Readiness</a></li>
+          <li><a class="nav-link" href="pqc.html">PQC Readiness</a></li>
+          <li><a class="nav-link" href="platform.html">Web / Desktop / Mobile</a></li>
           <li><a class="nav-link" href="testing.html">Testing</a></li>
           <li><a class="nav-link" href="audit.html">Audit</a></li>
           <li><a class="nav-link" href="assumptions.html">Assumptions</a></li>
@@ -102,7 +118,7 @@
 <li><strong>Identifiers</strong>: <code>[A-Za-z_][A-Za-z0-9_]*</code>.</li>
 <li><strong>Keywords</strong>: <code>int float bool string void array func var if else while do for return break continue true false const switch case default null in try catch throw finally enum import</code>.</li>
 <li><strong>C-compatibility aliases</strong> (accepted, mapped to the core or no-ops): <code>_Bool</code>, <code>NULL</code>, <code>nil</code>, <code>char</code>/<code>double</code>/<code>long</code>/<code>short</code>/<code>signed</code>/<code>unsigned</code>, <code>static</code>/<code>extern</code>/<code>volatile</code>/<code>auto</code>/<code>register</code>/<code>inline</code>/<code>restrict</code>/ <code>_Thread_local</code>/<code>_Atomic</code>/<code>_Noreturn</code>, <code>_Static_assert</code>/<code>static_assert</code>, <code>sizeof</code>/<code>_Alignof</code>/<code>typedef</code>, iso646 <code>and</code>/<code>or</code>/<code>not</code>/<code>not_eq</code>.</li>
-<li><strong>Compile-time macros</strong>: <code>__LINE__</code>, <code>__FILE__</code>, <code>__ALPHA__</code>, <code>__COUNTER__</code>, <code>__STDC__</code>, <code>__VERSION__</code> (the version string, e.g. <code>"0.1.246"</code>).</li>
+<li><strong>Compile-time macros</strong>: <code>__LINE__</code>, <code>__FILE__</code>, <code>__ALPHA__</code>, <code>__COUNTER__</code>, <code>__STDC__</code>, <code>0.1.253</code> (the version string, e.g. <code>"0.1.246"</code>).</li>
 <li><strong>Comments</strong>: <code>// line</code> and <code>/* block */</code>. Block comments do not nest.</li>
 <li><strong>Integers</strong>: <code>[0-9]+</code>. 64-bit signed (<code>long long</code>); overflow wraps (C behavior in practice).</li>
 <li><strong>Floats</strong>: <code>1.5</code>, <code>1.</code>, <code>1e3</code>, <code>2.5e-2</code>. IEEE-754 double.</li>
@@ -186,7 +202,7 @@
 <li><code>string</code> by content; <code>bool</code> by value; <code>array</code> <strong>structural</strong> (recursive), also <code>true</code> for the same array reference; <code>func</code> by identity; <code>nil == nil</code>.</li></ul>
 <hr>
 <h2 id="4-statements">4. Statements</h2>
-<pre class="code"><code>;                                  empty statement (no-op)
+<div class="code-wrap"><pre class="code"><code>;                                  empty statement (no-op)
 expr;                              expression statement
 type name;                         declaration with default
 type name = expr;                  declaration with initializer
@@ -213,14 +229,14 @@ return [expr];                     inside functions
 break;                             innermost loop (or end current `switch` case chain)
 continue;                          innermost loop (runs `post` in `for`; inside `switch`, targets enclosing loop)
 import "path.alpha";               load another Alpha source file (v0.1.137)
-</code></pre>
+</code></pre></div>
 <h3 id="switch-v012"><code>switch</code> (v0.1.2)</h3>
-<pre class="code"><code>switch (expr) {
+<div class="code-wrap"><pre class="code"><code>switch (expr) {
     case expr: stmt...            ; break optional; C-style fallthrough otherwise
     case expr1, expr2, ...: ...   ; multi-value case (v0.1.153)
     default: stmt...              ; at most one; may appear anywhere
 }
-</code></pre>
+</code></pre></div>
 <ul>
 <li><code>expr</code> evaluated once; <code>case</code> expressions evaluated in order; equality uses <code>==</code>. No match + no <code>default</code> =&gt; nothing.</li>
 <li><strong>C-style fallthrough</strong>: after a case body, control continues to the next case unless <code>break</code>. Consecutive <code>case</code> labels share a body.</li>
@@ -229,9 +245,9 @@ import "path.alpha";               load another Alpha source file (v0.1.137)
 <p>Lexical, block-scoped. Inner blocks may <strong>shadow</strong> outer names. Hoisted <strong>top-level</strong> functions see <strong>globals</strong> plus their parameters. Anonymous function expressions and nested (runtime-defined) named functions <strong>capture their defining environment</strong> (closures, v0.1.247): calls run in a child of the captured env, so enclosing locals and parameters are visible; loop bodies get a fresh env per iteration. Top-level function declarations are <strong>hoisted</strong>: a function may call another declared later, and recursion/mutual recursion work.</p>
 <hr>
 <h3 id="import-v01137"><code>import</code> (v0.1.137)</h3>
-<pre class="code"><code class="lang-alpha">import "lib.alpha";
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">alpha</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-clike" data-lang="alpha">import "lib.alpha";
 import "utils/math.alpha";
-</code></pre>
+</code></pre></div>
 <ul>
 <li>Loads and executes another <code>.alpha</code> source file.</li>
 <li>Path is a string literal; relative paths resolve against the importing file's directory (absolute paths are supported).</li>
@@ -243,8 +259,8 @@ import "utils/math.alpha";
 <h2 id="5-functions">5. Functions</h2>
 <ul>
 <li>Parameters may have <strong>default values</strong> (v0.1.141): <code>int f(int a, int b = 10) { ... }</code>. Missing trailing arguments use defaults (evaluated at call time). Required parameters cannot follow default parameters.</li></ul>
-<pre class="code"><code>retType name(paramType p1, paramType p2, ...) { body }
-</code></pre>
+<div class="code-wrap"><pre class="code"><code>retType name(paramType p1, paramType p2, ...) { body }
+</code></pre></div>
 <ul>
 <li><code>retType</code>: <code>int float bool string array func void</code>.</li>
 <li>Parameters are passed by value; <strong>arrays are reference-shared</strong> (mutations to an array argument are visible to the caller).</li>
@@ -255,8 +271,8 @@ import "utils/math.alpha";
 <hr>
 <h2 id="structs-and-methods-v01248">Structs and methods (v0.1.248)</h2>
 <p>User-defined record types with ordered, typed fields.</p>
-<pre class="code"><code>struct Point { int x; int y; }
-</code></pre>
+<div class="code-wrap"><pre class="code"><code>struct Point { int x; int y; }
+</code></pre></div>
 <ul>
 <li><strong>Fields</strong>: C-style declarations (<code>type name;</code> one per line). Field types may be any Alpha type, including other structs (nesting).</li>
 <li><strong>Literals</strong>: <code>Point{1, 2}</code> (positional, declaration order) and <code>Point{x: 1, y: 2}</code> (keyed). Positional and keyed may be mixed, positional values fill the remaining fields in order. Unset fields get their type's zero value (<code>0</code>, <code>0.0</code>, <code>false</code>, <code>""</code>, <code>[]</code>, <code>nil</code>).</li>
@@ -268,27 +284,27 @@ import "utils/math.alpha";
 <li><strong>Limits (v0.1.248)</strong>: <code>TYPE_STRUCT</code> checks accept any struct (field types are checked, the struct identity is not); the bytecode VM/AOT fall back to the interpreter for struct literals, field access, and method calls (enum <code>Name.MEMBER</code> access still compiles); no pointers/receivers-by-reference; recursive struct fields are allowed but zero-initialize to <code>nil</code> (no cycles).</li></ul>
 <h2 id="typed-effects-v01251">Typed effects (v0.1.251)</h2>
 <p>A function can declare the error kinds it raises with a <code>fails</code> clause:</p>
-<pre class="code"><code class="lang-alpha">int read_config(string path) fails ConfigError, IoError {
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">alpha</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-clike" data-lang="alpha">int read_config(string path) fails ConfigError, IoError {
     if (!starts_with(path, "cfg:")) { throw "ConfigError: bad path"; }
     return 42;
 }
-</code></pre>
+</code></pre></div>
 <p>The clause is documentation the runtime enforces. A call to a <code>fails</code> function must be <strong>handled</strong> or <strong>propagated</strong>:</p>
 <ul>
 <li><strong>Handled</strong>: the call is inside a <code>try</code> (the <code>try/catch</code> catches it).</li>
 <li><strong>Propagated</strong>: the calling function declares the same effects, passing them up:</li></ul>
-<pre class="code"><code class="lang-alpha">int load(string path) fails ConfigError, IoError {
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">alpha</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-clike" data-lang="alpha">int load(string path) fails ConfigError, IoError {
     return read_config(path);   // covered: load declares the same effects
 }
-</code></pre>
+</code></pre></div>
 <p>An uncovered call is a runtime error naming the effect:</p>
-<pre class="code"><code class="lang-text">alpha: runtime error at line N: unhandled effect: read_config may fail
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-plain" data-lang="text">alpha: runtime error at line N: unhandled effect: read_config may fail
 with ConfigError, IoError (call it inside try, or declare the same fails
 on the caller)
-</code></pre>
+</code></pre></div>
 <p><code>effects(f)</code> returns a function's declared kinds as an array: <code>effects(read_config)</code> prints <code>["ConfigError", "IoError"]</code>; a function with no <code>fails</code> clause returns <code>[]</code>.</p>
 <p>**Service injection (<code>needs</code>/<code>provide</code>, v0.1.252).** A function declares the services it uses with a <code>needs</code> clause; <code>provide</code> binds an implementation:</p>
-<pre class="code"><code class="lang-alpha">provide greeter = func(string name) { return "Hello, " + name + "!"; };
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">alpha</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-clike" data-lang="alpha">provide greeter = func(string name) { return "Hello, " + name + "!"; };
 
 string report(string name) needs greeter {
     return greeter(name);
@@ -298,7 +314,7 @@ println(report("Alpha"));   // Hello, Alpha!
 
 provide greeter = func(string name) { return "[test] " + name; };
 println(report("Alpha"));   // [test] Alpha
-</code></pre>
+</code></pre></div>
 <p>At call time each needed service is resolved from the registry and injected into the call scope; a missing service is a runtime error (<code>service 'x' is not provided</code>). Re-providing rebinds it.</p>
 <p><strong>Limits (v0.1.252)</strong>: enforcement is interpreter-only (the VM/AOT treat <code>fails</code>/<code>needs</code>/<code>provide</code> as metadata and fall back as usual); error kinds and service names are bare identifiers (no declared types yet).</p>
 <h2 id="6-built-in-functions">6. Built-in functions</h2>
@@ -478,12 +494,12 @@ println(report("Alpha"));   // [test] Alpha
 <li>Usage error (no file): prints usage (exit 2).</li></ul>
 <hr>
 <h2 id="9-entry-point-cli">9. Entry point &amp; CLI</h2>
-<pre class="code"><code>alpha &lt;file.alpha&gt; [args...]
-</code></pre>
+<div class="code-wrap"><pre class="code"><code>alpha &lt;file.alpha&gt; [args...]
+</code></pre></div>
 <p>Top-level statements run first (in order), then <code>int main()</code> if defined. <code>args()</code> returns the <code>args...</code>. <code>main</code>'s <code>int</code> return sets exit code.</p>
 <hr>
 <h2 id="10-grammar-ebnf-sketch">10. Grammar (EBNF sketch)</h2>
-<pre class="code"><code>program      = { stmt } ;
+<div class="code-wrap"><pre class="code"><code>program      = { stmt } ;
 stmt         = block | if | while | doWhile | for | switch | return | break | continue
              | funcDecl | varDecl | exprStmt ;
 block        = "{" { stmt } "}" ;
@@ -518,7 +534,7 @@ call         = "(" [ expr { "," expr } ] ")" ;
 index        = "[" expr "]" ;
 primary      = INT | FLOAT | STRING | "true" | "false" | IDENT
              | "(" expr ")" | "[" [ expr { "," expr } ] "]" ;
-</code></pre>
+</code></pre></div>
 
     </article>
     <nav class="prevnext" aria-label="Page pagination">
@@ -527,12 +543,14 @@ primary      = INT | FLOAT | STRING | "true" | "false" | IDENT
     </nav>
 
     <footer class="pagefoot">
-      <p>Generated from <code>docs\LANGUAGE.md</code></p>
-      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.252</p>
+      <p class="foot-meta">Generated from <code>LANGUAGE.md</code></p>
+      <p class="foot-meta">Alpha 0.1.253 &middot; Built with <code>build_docs.ps1</code></p>
     </footer>
   </main>
 </div>
 <script src="assets/search.js"></script>
-<script src="assets/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

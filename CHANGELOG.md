@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.253] - 2027-01-01
+
+- WASM: ported `--wasm` WAT emitter (`src/wasm.c/h`) + `alpha --wasm <file> <out.wat>` (bytecode/IR verified before emit).
+- PQC foundation: pure-C FIPS 202 SHA3/SHAKE (`src/pqc.c/h`) + interp builtins `sha3_256`, `sha3_512`, `shake256` (zero deps).
+- Net/socket foundation: cross-platform TCP/UDP/DNS primitives (`src/net.c/h`) + interp builtins `tcp_*`, `udp_*`, `dns_resolve` (WinSock2/POSIX).
+- Tooling: `.clang-format`, `tools/format`, `tools/lint`.
+- Docs/site: GitHub Pages redesigned (HTML5/CSS3/JS + Prism.js), generator at root; added Systems/PQC/Platform readiness pages; `web/` WASM playground demo.
+- Tests: 290_pqc_sha3, 291_net_socket; golden suite green.
+
+
 All notable changes to the Alpha language and its interpreter are documented
 here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).

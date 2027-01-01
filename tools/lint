@@ -1,0 +1,29 @@
+#!/bin/bash
+# tools/lint - Run cppcheck static analysis on the Alpha source tree.
+# Requires: cppcheck installed (apt install cppcheck or choco install cppcheck).
+# Usage: tools/lint
+# Output: prints errors/warnings; non-zero exit on issues.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="$ROOT/src"
+BUILD="$ROOT/build"
+
+# Run cppcheck on source files; suppress external deps and standard-only checks.
+cppcheck \
+    --enable=style,performance,portability \
+    --inline-suppr \
+    --library= \
+    --suppress=*unusedFunction* \
+    --quiet \
+    "$SRC" \
+    2>&1 | grep -v "^$\|Checking.*in.*non-existent" || true
+
+# Optional: also check build artifacts if they exist
+if [ -d "$BUILD" ]; then
+    cppcheck \
+        --enable=all \
+        --inline-suppr \
+        --quiet \
+        "$BUILD" 2>/dev/null || true

@@ -3,26 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Changelog · Alpha 0.1.252</title>
-<meta name="description" content="Changelog · Alpha language docs (v0.1.252)">
+<title>Changelog &middot; Alpha 0.1.253</title>
+<meta name="description" content="Changelog - Alpha language docs (v0.1.253)">
 <meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f1115">
 <script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235c9dff'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='42' font-weight='700' fill='white'>%CE%B1</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='42' font-weight='700' fill='white'>%CE%B1</text></svg>">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
-  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&alpha;</span><span class="brand-name">Alpha</span><span class="ver">0.1.252</span></a>
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="logo" aria-hidden="true">&alpha;</span>
+    <span class="brand-name">Alpha</span>
+    <span class="ver">0.1.253</span>
+  </a>
   <span class="spacer"></span>
-  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5v2.6M12 19.9v2.6M1.5 12h2.6M19.9 12h2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button>
+  <button type="button" id="theme-toggle" class="icon-btn theme-btn" aria-label="Switch to light theme" title="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+  </button>
 </header>
 <div class="layout">
   <nav class="sidebar" id="sidebar" aria-label="Documentation">
     <div class="search">
       <label class="sr-only" for="search-box">Search the docs</label>
-      <input id="search-box" type="search" placeholder="Search docs" autocomplete="off">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search-box" type="search" placeholder="Search docs..." autocomplete="off" spellcheck="false">
+      </div>
       <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
     </div>
     <ul class="nav-list">
@@ -52,6 +65,9 @@
         <p class="nav-head" id="navgroup-project">Project</p>
         <ul class="nav-items" aria-labelledby="navgroup-project">
           <li><a class="nav-link" href="roadmap.html">Roadmap</a></li>
+          <li><a class="nav-link" href="systems.html">Systems Readiness</a></li>
+          <li><a class="nav-link" href="pqc.html">PQC Readiness</a></li>
+          <li><a class="nav-link" href="platform.html">Web / Desktop / Mobile</a></li>
           <li><a class="nav-link" href="testing.html">Testing</a></li>
           <li><a class="nav-link" href="audit.html">Audit</a></li>
           <li><a class="nav-link" href="assumptions.html">Assumptions</a></li>
@@ -63,6 +79,7 @@
     <section class="toc" aria-labelledby="tochead">
       <p class="nav-head" id="tochead">On this page</p>
       <ul>
+        <li><a class="lv2" href="#01253-2027-01-01">[0.1.253] - 2027-01-01</a></li>
         <li><a class="lv2" href="#01252-2027-01-01">[0.1.252] - 2027-01-01</a></li>
         <li><a class="lv3" href="#added">Added</a></li>
         <li><a class="lv3" href="#notes">Notes</a></li>
@@ -855,6 +872,14 @@
   <main class="content" id="main">
     <article class="doc">
 <h1 id="changelog">Changelog</h1>
+<h2 id="01253-2027-01-01">[0.1.253] - 2027-01-01</h2>
+<ul>
+<li>WASM: ported <code>--wasm</code> WAT emitter (<code>src/wasm.c/h</code>) + <code>alpha --wasm &lt;file&gt; &lt;out.wat&gt;</code> (bytecode/IR verified before emit).</li>
+<li>PQC foundation: pure-C FIPS 202 SHA3/SHAKE (<code>src/pqc.c/h</code>) + interp builtins <code>sha3_256</code>, <code>sha3_512</code>, <code>shake256</code> (zero deps).</li>
+<li>Net/socket foundation: cross-platform TCP/UDP/DNS primitives (<code>src/net.c/h</code>) + interp builtins <code>tcp_*</code>, <code>udp_*</code>, <code>dns_resolve</code> (WinSock2/POSIX).</li>
+<li>Tooling: <code>.clang-format</code>, <code>tools/format</code>, <code>tools/lint</code>.</li>
+<li>Docs/site: GitHub Pages redesigned (HTML5/CSS3/JS + Prism.js), generator at root; added Systems/PQC/Platform readiness pages; <code>web/</code> WASM playground demo.</li>
+<li>Tests: 290_pqc_sha3, 291_net_socket; golden suite green.</li></ul>
 <p>All notable changes to the Alpha language and its interpreter are documented here. The format follows <a href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener">Keep a Changelog</a> and the project uses <a href="https://semver.org/" target="_blank" rel="noopener">Semantic Versioning</a>.</p>
 <hr>
 <h2 id="01252-2027-01-01">[0.1.252] - 2027-01-01</h2>
@@ -945,13 +970,13 @@
 <li>**<code>main()</code> exit code in the VM**: the auto-called <code>main()</code> result now sets the process exit code (<code>BC_OP_EXIT_MAIN</code> + <code>vm_exit_code()</code>), matching the interpreter.</li>
 <li>**<code>cwd()</code> builtin**, current working directory (<code>getcwd</code>/<code>_getcwd</code>).</li>
 <li>**<code>now()</code> builtin**, epoch seconds (<code>int</code>).</li>
-<li>**<code>__VERSION__</code> macro**, string literal of the current version; new <code>src/version.h</code> is the single source of truth (used by <code>--version</code>, the lexer macro, and CMake).</li>
+<li>**<code>0.1.253</code> macro**, string literal of the current version; new <code>src/version.h</code> is the single source of truth (used by <code>--version</code>, the lexer macro, and CMake).</li>
 <li><strong>Library completion</strong> (pure Alpha, no bindings needed): <code>common/log</code> (levelled logging), <code>common/strings</code> (+<code>str_count</code>, <code>str_is_palindrome</code>, <code>str_truncate</code>, <code>str_pad_center</code>, <code>str_squish</code>, <code>str_snake_to_camel</code>, <code>str_camel_to_snake</code>), <code>common/result</code> (+<code>ok_str</code>, <code>ok_bool</code>, <code>unwrap_or_str</code>, <code>unwrap_or_bool</code>), <code>os/path</code> (<code>path_is_absolute/dirname/basename/ext/stem/join/normalize</code>), <code>os/env</code>, <code>os/time</code>, <code>web/middleware</code> (pipeline contract), <code>web/form</code> (query parse/get/set + encode), <code>network/dns</code>, <code>desktop/events</code>, <code>router/interfaces</code>.</li>
 <li><strong>Tests</strong>: <code>253_os_process_lib</code>, <code>254_windows_shell_app</code>, <code>255_try_catch_vm</code>, <code>256_try_finally_vm</code>, <code>257_libs_common_more</code>, <code>258_libs_web_more</code>, <code>259_libs_os_more</code>, suite now <strong>279 tests</strong> (258 valid incl. 41 VM, 21 invalid).</li></ul>
 <h3 id="fixed-1">Fixed</h3>
 <ul>
 <li><strong>Build scripts</strong>: <code>build.bat</code> / <code>build.sh</code> / <code>Makefile</code> compiled only 5 of 11 sources (undefined references at link). They now match CMake/README.</li>
-<li>**<code>apps/windows_shell.alpha</code>**: untyped parameters (a parse error since v0.1.175, the app had never run), command-index off-by-one, dead <code>rc</code> handling (now <code>exit(rc)</code>), and <code>cwd()</code>/<code>__VERSION__</code> wiring.</li>
+<li>**<code>apps/windows_shell.alpha</code>**: untyped parameters (a parse error since v0.1.175, the app had never run), command-index off-by-one, dead <code>rc</code> handling (now <code>exit(rc)</code>), and <code>cwd()</code>/<code>0.1.253</code> wiring.</li>
 <li>**<code>libs/os/process.alpha</code>**: <code>os_getenv</code> is nil-safe; <code>os_cwd()</code> works via the new <code>cwd()</code> builtin.</li>
 <li><strong>VM/interpreter consistency</strong>: a user function/local named <code>print</code> or <code>println</code> is no longer silently shadowed by the VM's print opcodes; <code>rand()</code>/<code>rand_int()</code>/<code>shuffle()</code>/<code>pick()</code> seed from the clock on first use unless <code>srand()</code> was called.</li>
 <li>**<code>from_base</code>**: dead assignment removed.</li>
@@ -3576,12 +3601,14 @@
     </nav>
 
     <footer class="pagefoot">
-      <p>Generated from <code>docs\CHANGELOG.md</code></p>
-      <p>Generated by <code>docs/build_docs.ps1</code> · Alpha 0.1.252</p>
+      <p class="foot-meta">Generated from <code>CHANGELOG.md</code></p>
+      <p class="foot-meta">Alpha 0.1.253 &middot; Built with <code>build_docs.ps1</code></p>
     </footer>
   </main>
 </div>
 <script src="assets/search.js"></script>
-<script src="assets/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

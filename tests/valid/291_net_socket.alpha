@@ -1,0 +1,4 @@
+﻿println(dns_resolve("localhost") != nil);
+var u = udp_socket();
+println(u >= 0);
+println(tcp_close(u) == 0);

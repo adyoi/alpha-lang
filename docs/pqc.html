@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQC Readiness &middot; Alpha 0.1.253</title>
+<meta name="description" content="PQC Readiness - Alpha language docs (v0.1.253)">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f1115">
+<script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='42' font-weight='700' fill='white'>%CE%B1</text></svg>">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="logo" aria-hidden="true">&alpha;</span>
+    <span class="brand-name">Alpha</span>
+    <span class="ver">0.1.253</span>
+  </a>
+  <span class="spacer"></span>
+  <button type="button" id="theme-toggle" class="icon-btn theme-btn" aria-label="Switch to light theme" title="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Documentation">
+    <div class="search">
+      <label class="sr-only" for="search-box">Search the docs</label>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search-box" type="search" placeholder="Search docs..." autocomplete="off" spellcheck="false">
+      </div>
+      <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
+    </div>
+    <ul class="nav-list">
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-home">Home</p>
+        <ul class="nav-items" aria-labelledby="navgroup-home">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-start">Start</p>
+        <ul class="nav-items" aria-labelledby="navgroup-start">
+          <li><a class="nav-link" href="getting-started.html">Getting Started</a></li>
+          <li><a class="nav-link" href="cli.html">CLI Reference</a></li>
+          <li><a class="nav-link" href="samples.html">Samples</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-language">Language</p>
+        <ul class="nav-items" aria-labelledby="navgroup-language">
+          <li><a class="nav-link" href="language.html">Language Reference</a></li>
+          <li><a class="nav-link" href="builtins.html">Builtins</a></li>
+          <li><a class="nav-link" href="libraries.html">Libraries</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-head" id="navgroup-project">Project</p>
+        <ul class="nav-items" aria-labelledby="navgroup-project">
+          <li><a class="nav-link" href="roadmap.html">Roadmap</a></li>
+          <li><a class="nav-link" href="systems.html">Systems Readiness</a></li>
+          <li><a class="nav-link" href="pqc.html" aria-current="page">PQC Readiness</a></li>
+          <li><a class="nav-link" href="platform.html">Web / Desktop / Mobile</a></li>
+          <li><a class="nav-link" href="testing.html">Testing</a></li>
+          <li><a class="nav-link" href="audit.html">Audit</a></li>
+          <li><a class="nav-link" href="assumptions.html">Assumptions</a></li>
+          <li><a class="nav-link" href="changelog.html">Changelog</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <section class="toc" aria-labelledby="tochead">
+      <p class="nav-head" id="tochead">On this page</p>
+      <ul>
+        <li><a class="lv2" href="#what-ships-now">What ships now</a></li>
+        <li><a class="lv2" href="#example">Example</a></li>
+        <li><a class="lv2" href="#roadmap-zero-dep-c11">Roadmap (zero-dep, C11)</a></li>
+        <li><a class="lv2" href="#constraints">Constraints</a></li>
+      </ul>
+    </section>
+
+  </nav>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <main class="content" id="main">
+    <article class="doc">
+<h1 id="alpha-pqc-post-quantum-cryptography-readiness">Alpha PQC (Post-Quantum Cryptography) Readiness</h1>
+<p>Status: <strong>foundation (v0.1.253)</strong>, zero external dependencies, pure C11.</p>
+<h2 id="what-ships-now">What ships now</h2>
+<ul>
+<li><code>src/pqc.c</code> / <code>src/pqc.h</code>: FIPS 202 Keccak-f[1600] (pure C, no deps).</li>
+<li><ul>
+<li><code>sha3_256(string) -&gt; string</code> (hex)</li>
+<li><code>sha3_512(string) -&gt; string</code> (hex)</li>
+<li><code>shake256(string, out_len) -&gt; string</code> (hex, <code>out_len</code> 0..4096)</li></ul>
+</li></ul>
+<p>SHA3/SHAKE are the hash/XOF primitives used by NIST PQC standards (ML-KEM / FIPS 203, ML-DSA / FIPS 204, SLH-DSA / FIPS 205).</p>
+<h2 id="example">Example</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">alpha</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-clike" data-lang="alpha">println(sha3_256("abc"));
+println(sha3_512("abc"));
+println(shake256("abc", 32));
+</code></pre></div>
+<h2 id="roadmap-zero-dep-c11">Roadmap (zero-dep, C11)</h2>
+<ol>
+<li>SHA3/SHAKE builtins (done, interp). Wire to VM/AOT/WASM builtin dispatch.</li>
+<li>ML-KEM-768 (FIPS 203) keygen/encaps/decaps - pure C, constant-time where feasible.</li>
+<li>ML-DSA (FIPS 204) sign/verify.</li>
+<li>SLH-DSA (FIPS 205) sign/verify (stateless hash-based).</li>
+<li>Hybrid TLS-style KEM combiner (X25519 + ML-KEM) for migration.</li></ol>
+<h2 id="constraints">Constraints</h2>
+<ul>
+<li>Core remains zero external dependencies (C11).</li>
+<li>Constant-time discipline required before claiming production PQC.</li>
+<li>Every PQC builtin must behave consistently across interp/VM/AOT/WASM (or fail explicitly).</li></ul>
+
+    </article>
+    <nav class="prevnext" aria-label="Page pagination">
+      <a href="systems.html" rel="prev"><span class="pn-label">Previous</span>Systems Readiness</a>
+      <a class="next" href="platform.html" rel="next"><span class="pn-label">Next</span>Web / Desktop / Mobile</a>
+    </nav>
+
+    <footer class="pagefoot">
+      <p class="foot-meta">Generated from <code>PQC.md</code></p>
+      <p class="foot-meta">Alpha 0.1.253 &middot; Built with <code>build_docs.ps1</code></p>
+    </footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

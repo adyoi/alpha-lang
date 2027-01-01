@@ -12,6 +12,7 @@
 #include "aot.h"
 #include "jit.h"
 #include "ir.h"
+#include "wasm.h"
 #include "version.h"
 
 static void print_usage(FILE *out) {
@@ -23,6 +24,7 @@ static void print_usage(FILE *out) {
         "  alpha --vm <file.alpha> [args...]     Run via bytecode VM (subset; fallback)\n"
         "  alpha --jit <file.alpha> [args...]    JIT mode (fallback to VM/interpreter; scaffold)\n"
         "  alpha --aot-c <file.alpha> <out.c>    Emit AOT C (self-contained subset)\n"
+        "  alpha --wasm <file.alpha> <out.wat>   Emit WAT (self-contained subset)\n"
         "  alpha --disasm <file.alpha>           Disassemble bytecode subset\n"
         "  alpha --verify <file.alpha>           Verify bytecode stack balance\n"
         "  alpha --check <file.alpha>            Parse only (no execution)\n"
@@ -75,11 +77,13 @@ int main(int argc, char **argv) {
     int use_vm = 0;
     int use_jit = 0;
     int use_aot = 0;
+    int use_wasm = 0;
     int use_disasm = 0;
     int use_verify = 0;
     int use_check = 0;
     int use_eval = 0;
     const char *aot_out = NULL;
+    const char *wasm_out = NULL;
     const char *path = arg1;
     int arg_offset = 2;
     if (strcmp(arg1, "--vm") == 0) {
@@ -97,6 +101,12 @@ int main(int argc, char **argv) {
         use_aot = 1;
         path = argv[2];
         aot_out = argv[3];
+        arg_offset = 4;
+    } else if (strcmp(arg1, "--wasm") == 0) {
+        if (argc < 4) { print_usage(stderr); return 2; }
+        use_wasm = 1;
+        path = argv[2];
+        wasm_out = argv[3];
         arg_offset = 4;
     } else if (strcmp(arg1, "--disasm") == 0) {
         if (argc < 3) { print_usage(stderr); return 2; }
@@ -207,6 +217,25 @@ int main(int argc, char **argv) {
             chunk_free(&chunk);
         } else {
             fprintf(stderr, "alpha: AOT compile failed (unsupported subset)\n");
+            rc = 2;
+        }
+    } else if (use_wasm) {
+        Chunk chunk;
+        if (bc_compile_program(&prog, &chunk) == 0) {
+            IRModule *irm = ir_from_bc(&chunk);
+            int vok = -1;
+            if (irm) { ir_optimize(irm); vok = ir_verify(irm); ir_free(irm); }
+            if (vok != 0) {
+                fprintf(stderr, "alpha: WASM aborted: bytecode verification failed\n");
+                rc = 2;
+            } else {
+                rc = (wasm_emit_wat(&chunk, wasm_out) == 0) ? 0 : 2;
+                if (rc == 0) printf("WAT emitted: %s\n", wasm_out);
+                else fprintf(stderr, "alpha: cannot write '%s'\n", wasm_out);
+            }
+            chunk_free(&chunk);
+        } else {
+            fprintf(stderr, "alpha: WASM compile failed (unsupported subset)\n");
             rc = 2;
         }
     } else if (use_vm || use_jit) {

@@ -1,0 +1,4 @@
+﻿println(sha3_256("abc"));
+println(sha3_512("abc"));
+println(shake256("abc", 4));
+println(len(sha3_256("")));
