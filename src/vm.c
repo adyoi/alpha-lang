@@ -1517,6 +1517,11 @@ static int vm_builtin(VM *vm, uint8_t id, uint8_t argc) {
             long long r = alpha_proc_wait(args[0].as.integer);
             vm->sp-=argc; push(vm,int_val(r)); return 0;
         }
+        case BC_B_PROC_POLL: {
+            if (argc != 1 || args[0].kind != VAL_INT) { VM_BUILTIN_FAIL("proc_poll expects int") }
+            long long r = alpha_proc_poll(args[0].as.integer);
+            vm->sp-=argc; push(vm,int_val(r)); return 0;
+        }
     }
 }
 

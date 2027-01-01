@@ -172,7 +172,8 @@ typedef enum {
     BC_B_ENV,
     BC_B_PROC_RUN,
     BC_B_PROC_SPAWN,
-    BC_B_PROC_WAIT
+    BC_B_PROC_WAIT,
+    BC_B_PROC_POLL
 } BcBuiltin;
 
 typedef struct {

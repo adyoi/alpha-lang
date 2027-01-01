@@ -2,6 +2,27 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
+
+static char* alpha_deps_lookup(const char* name){
+    /* minimal manifest: alpha.deps lines "name = value" */
+    FILE* f = fopen("alpha.deps","rb");
+    if(!f) return NULL;
+    static char val[1024];
+    char line[1200];
+    while(fgets(line,sizeof(line),f)){
+        char* p=line; while(*p==' '||*p=='\t') p++;
+        if(*p=='#' || *p=='\n' || *p==0) continue;
+        char* eq=strchr(p,'='); if(!eq) continue;
+        *eq=0; char* k=p; char* v=eq+1;
+        /* trim */
+        char* ke=eq-1; while(ke>=k && (*ke==' '||*ke=='\t'||*ke=='\r'||*ke=='\n')) *ke--=0;
+        while(*v==' '||*v=='\t') v++;
+        char* ve=v+strlen(v); while(ve>v && (ve[-1]==' '||ve[-1]=='\t'||ve[-1]=='\r'||ve[-1]=='\n'||ve[-1]=='"')) { ve--; *ve=0; }
+        if(*v=='"') v++;
+        if(strcmp(k,name)==0){ snprintf(val,sizeof(val),"%s",v); fclose(f); return val; }
+    }
+    fclose(f); return NULL;
+}
 #ifdef _WIN32
 #include <windows.h>
 static char g_err[256];
@@ -23,6 +44,11 @@ static void* try_open_with_ext(const char* base){
 void* alpha_dl_open(const char* path){
     void* h = try_open_with_ext(path);
     if(h) return h;
+    /* manifest lookup */
+    {
+        char* mv = alpha_deps_lookup(path);
+        if(mv){ h = try_open_with_ext(mv); if(h) return h; }
+    }
     /* search ALPHA_LIB_PATH (semicolon-separated) for bare names */
     const char* lp = getenv("ALPHA_LIB_PATH");
     if(lp && lp[0] && path && !strchr(path,'/') && !strchr(path,'\\')){
@@ -63,6 +89,10 @@ static void* try_open_with_ext(const char* base){
 void* alpha_dl_open(const char* path){
     void* h = try_open_with_ext(path);
     if(h) return h;
+    {
+        char* mv = alpha_deps_lookup(path);
+        if(mv){ h = try_open_with_ext(mv); if(h) return h; }
+    }
     const char* lp = getenv("ALPHA_LIB_PATH");
     if(lp && lp[0] && path && !strchr(path,'/')){
         char buf[1024];

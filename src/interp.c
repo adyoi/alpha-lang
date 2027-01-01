@@ -510,7 +510,7 @@ typedef enum {
     B_SLEEP_MS, B_CLOCK_MS,
     B_C_OPEN, B_C_CLOSE, B_C_SYM, B_C_CALL_INT, B_C_CALL_DOUBLE, B_C_CALL_STRING, B_C_DLERROR,
     B_ENV,
-    B_PROC_RUN, B_PROC_SPAWN, B_PROC_WAIT,
+    B_PROC_RUN, B_PROC_SPAWN, B_PROC_WAIT, B_PROC_POLL,
     B_COUNT
 } BuiltinId;
 
@@ -804,6 +804,7 @@ static const BuiltinDef BUILTINS[] = {
     {"proc_run", B_PROC_RUN, 1},
     {"proc_spawn", B_PROC_SPAWN, 1},
     {"proc_wait", B_PROC_WAIT, 1},
+    {"proc_poll", B_PROC_POLL, 1},
     {NULL, 0, 0}
 };
 
@@ -3295,6 +3296,11 @@ static Value call_builtin(Func *fn, Value *args, size_t n, int line) {
             check_arity(fn->name, 1, n, line);
             if (args[0].kind != VAL_INT) rt_error(line, "proc_wait() expects int");
             return make_int(alpha_proc_wait(args[0].as.integer));
+        }
+        case B_PROC_POLL: {
+            check_arity(fn->name, 1, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "proc_poll() expects int");
+            return make_int(alpha_proc_poll(args[0].as.integer));
         }
         case B_EXIT: {
             check_arity(fn->name, 1, n, line);

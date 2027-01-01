@@ -182,6 +182,7 @@ static int builtin_id(const char *name, size_t argc) {
     if (strcmp(name, "proc_run") == 0 && argc == 1) return BC_B_PROC_RUN;
     if (strcmp(name, "proc_spawn") == 0 && argc == 1) return BC_B_PROC_SPAWN;
     if (strcmp(name, "proc_wait") == 0 && argc == 1) return BC_B_PROC_WAIT;
+    if (strcmp(name, "proc_poll") == 0 && argc == 1) return BC_B_PROC_POLL;
     return -1;
 }
 

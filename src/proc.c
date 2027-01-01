@@ -33,6 +33,15 @@ long long alpha_proc_wait(long long pid){
     CloseHandle(h);
     return (long long)code;
 }
+long long alpha_proc_poll(long long pid){
+    if(pid==0) return -1;
+    HANDLE h = (HANDLE)(intptr_t)pid;
+    DWORD r = WaitForSingleObject(h, 0);
+    if(r == WAIT_TIMEOUT) return -2;
+    DWORD code=0; GetExitCodeProcess(h, &code);
+    CloseHandle(h);
+    return (long long)code;
+}
 #else
 #include <unistd.h>
 #include <sys/wait.h>
@@ -56,6 +65,14 @@ long long alpha_proc_spawn(const char* cmd){
 long long alpha_proc_wait(long long pid){
     if(pid<=0) return -1;
     int status=0; pid_t r = waitpid((pid_t)pid, &status, 0);
+    if(r < 0) return -1;
+    if(WIFEXITED(status)) return (long long)WEXITSTATUS(status);
+    return -1;
+}
+long long alpha_proc_poll(long long pid){
+    if(pid<=0) return -1;
+    int status=0; pid_t r = waitpid((pid_t)pid, &status, WNOHANG);
+    if(r == 0) return -2;
     if(r < 0) return -1;
     if(WIFEXITED(status)) return (long long)WEXITSTATUS(status);
     return -1;

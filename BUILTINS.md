@@ -257,6 +257,7 @@ Platform builtins: `win32_msgbox` and `win32_shell_open` are available on Window
 | `proc_run` |  | 1 |
 | `proc_spawn` |  | 1 |
 | `proc_wait` |  | 1 |
+| `proc_poll` |  | 1 |
 
 ## C interop (FFI, OS loader)
 
