@@ -1,0 +1,4 @@
+var h = c_open("__no_such_lib__");
+println(h == 0);
+println(c_close(0) == -1);
+println(len(c_dlerror()) >= 0);

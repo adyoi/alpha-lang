@@ -1,10 +1,18 @@
 #include "vm.h"
+#include "pqc.h"
+#include "net.h"
+#include "ffi.h"
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
 #include <stdlib.h>
 #include <ctype.h>
 #include <stdarg.h>
+#include <stdint.h>
+#include <time.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 #define STACK_MAX 4096
 #define FRAME_MAX 512
@@ -149,6 +157,9 @@ static Value make_int_v(long long n) { Value v; v.kind = VAL_INT; v.as.integer =
 static Value make_float_v(double d) { Value v; v.kind = VAL_FLOAT; v.as.number = d; return v; }
 static Value make_bool_v(int b) { Value v; v.kind = VAL_BOOL; v.as.boolean = b ? 1 : 0; return v; }
 static Value make_nil_v(void) { Value v; v.kind = VAL_NIL; v.as.integer = 0; return v; }
+static Value int_val(long long n) { return make_int_v(n); }
+static Value float_val(double d) { return make_float_v(d); }
+static Value str_val(const char *s) { Value v; v.kind = VAL_STRING; if(!s) s=""; size_t n=strlen(s); char *c=(char*)malloc(n+1); if(c){ memcpy(c,s,n+1); } v.as.string=c?c:""; return v; }
 
 static int as_num(Value v, double *out, int *is_int) {
     if (v.kind == VAL_INT) { *out = (double)v.as.integer; *is_int = 1; return 1; }
@@ -1358,6 +1369,133 @@ static int vm_builtin(VM *vm, uint8_t id, uint8_t argc) {
         }
         default:
             VM_BUILTIN_FAIL("unknown builtin %u", id);
+        case BC_B_SHA3_256: {
+            if (argc != 1 || args[0].kind != VAL_STRING) { VM_BUILTIN_FAIL("sha3_256 expects string") }
+            const char *in = args[0].as.string ? args[0].as.string : "";
+            uint8_t out[32]; char hex[65]; alpha_sha3_256((const uint8_t*)in, strlen(in), out); alpha_bytes_to_hex(out, 32, hex);
+            vm->sp -= argc; push(vm, str_val(hex)); return 0;
+        }
+        case BC_B_SHA3_512: {
+            if (argc != 1 || args[0].kind != VAL_STRING) { VM_BUILTIN_FAIL("sha3_512 expects string") }
+            const char *in = args[0].as.string ? args[0].as.string : "";
+            uint8_t out[64]; char hex[129]; alpha_sha3_512((const uint8_t*)in, strlen(in), out); alpha_bytes_to_hex(out, 64, hex);
+            vm->sp -= argc; push(vm, str_val(hex)); return 0;
+        }
+        case BC_B_SHAKE256: {
+            if (argc != 2 || args[0].kind != VAL_STRING || args[1].kind != VAL_INT) { VM_BUILTIN_FAIL("shake256 expects (string, int)") }
+            const char *in = args[0].as.string ? args[0].as.string : "";
+            int outlen = (int)args[1].as.integer; if (outlen < 0) outlen = 0;
+            uint8_t *outb = (uint8_t*)malloc((size_t)outlen); char *hex=(char*)malloc((size_t)outlen*2+1);
+            if(!outb || !hex){ free(outb); free(hex); VM_BUILTIN_FAIL("out of memory") }
+            alpha_shake256((const uint8_t*)in, strlen(in), outb, (size_t)outlen); alpha_bytes_to_hex(outb, (size_t)outlen, hex); free(outb);
+            Value v; v.kind=VAL_STRING; v.as.string=hex; vm->sp -= argc; push(vm, v); return 0;
+        }
+        case BC_B_TCP_CONNECT: {
+            if (argc != 2 || args[0].kind != VAL_STRING || args[1].kind != VAL_INT) { VM_BUILTIN_FAIL("tcp_connect expects (string,int)") }
+            char portbuf[32]; snprintf(portbuf, sizeof(portbuf), "%d", (int)args[1].as.integer);
+            long long fd = alpha_tcp_connect(args[0].as.string, portbuf, 5000); vm->sp-=argc; push(vm,int_val(fd)); return 0;
+        }
+        case BC_B_TCP_LISTEN: {
+            if (argc != 2 || args[0].kind != VAL_STRING || args[1].kind != VAL_INT) { VM_BUILTIN_FAIL("tcp_listen expects (string,int)") }
+            char portbuf[32]; snprintf(portbuf, sizeof(portbuf), "%d", (int)args[1].as.integer);
+            long long fd = alpha_tcp_listen(args[0].as.string, portbuf, 16); vm->sp-=argc; push(vm,int_val(fd)); return 0;
+        }
+        case BC_B_TCP_ACCEPT: {
+            if (argc != 1 || args[0].kind != VAL_INT) { VM_BUILTIN_FAIL("tcp_accept expects int") }
+            char peer[128]={0}; long long fd = alpha_tcp_accept((long long)args[0].as.integer, peer, (int)sizeof(peer)); vm->sp-=argc; push(vm,int_val(fd)); return 0;
+        }
+        case BC_B_TCP_SEND: {
+            if (argc != 2 || args[0].kind != VAL_INT || args[1].kind != VAL_STRING) { VM_BUILTIN_FAIL("tcp_send expects (int,string)") }
+            const char *sv = args[1].as.string?args[1].as.string:"";
+            long long n = alpha_tcp_send((long long)args[0].as.integer, sv, (int)strlen(sv)); vm->sp-=argc; push(vm,int_val(n)); return 0;
+        }
+        case BC_B_TCP_RECV: {
+            if (argc != 2 || args[0].kind != VAL_INT || args[1].kind != VAL_INT) { VM_BUILTIN_FAIL("tcp_recv expects (int,int)") }
+            int n = (int)args[1].as.integer; if (n < 0) n = 0; char *buf=(char*)malloc((size_t)n+1); if(!buf){ VM_BUILTIN_FAIL("out of memory") }
+            int r = alpha_tcp_recv((long long)args[0].as.integer, buf, n); if (r < 0) { free(buf); vm->sp-=argc; push(vm,str_val("")); return 0; }
+            buf[r]=0; Value v; v.kind=VAL_STRING; v.as.string=buf; vm->sp-=argc; push(vm,v); return 0;
+        }
+        case BC_B_TCP_CLOSE: {
+            if (argc != 1 || args[0].kind != VAL_INT) { VM_BUILTIN_FAIL("tcp_close expects int") }
+            int r = alpha_tcp_close((long long)args[0].as.integer); vm->sp-=argc; push(vm,int_val(r)); return 0;
+        }
+        case BC_B_UDP_SOCKET: {
+            vm->sp-=argc; push(vm,int_val(alpha_udp_socket())); return 0;
+        }
+        case BC_B_UDP_BIND: {
+            if (argc != 3 || args[0].kind != VAL_INT || args[1].kind != VAL_STRING || args[2].kind != VAL_INT) { VM_BUILTIN_FAIL("udp_bind expects (int,string,int)") }
+            char portbuf[32]; snprintf(portbuf, sizeof(portbuf), "%d", (int)args[2].as.integer);
+            int r = (int)alpha_udp_bind((long long)args[0].as.integer, args[1].as.string, portbuf); vm->sp-=argc; push(vm,int_val(r)); return 0;
+        }
+        case BC_B_UDP_SENDTO: {
+            if (argc != 4 || args[0].kind != VAL_INT || args[1].kind != VAL_STRING || args[2].kind != VAL_INT || args[3].kind != VAL_STRING) { VM_BUILTIN_FAIL("udp_sendto expects (int,string,int,string)") }
+            char portbuf[32]; snprintf(portbuf, sizeof(portbuf), "%d", (int)args[2].as.integer);
+            const char *sv=args[3].as.string?args[3].as.string:""; long long n=alpha_udp_sendto((long long)args[0].as.integer,args[1].as.string,portbuf,sv,(long long)strlen(sv)); vm->sp-=argc; push(vm,int_val(n)); return 0;
+        }
+        case BC_B_UDP_RECVFROM: {
+            if (argc != 2 || args[0].kind != VAL_INT || args[1].kind != VAL_INT) { VM_BUILTIN_FAIL("udp_recvfrom expects (int,int)") }
+            int n=(int)args[1].as.integer; if(n<0)n=0; char *buf=(char*)malloc((size_t)n+1); char host[128]={0}; char portbuf[32]={0}; if(!buf){ VM_BUILTIN_FAIL("out of memory") }
+            long long r=alpha_udp_recvfrom((long long)args[0].as.integer,buf,(long long)n,host,(int)sizeof(host),portbuf,(int)sizeof(portbuf)); if(r<0){ free(buf); vm->sp-=argc; push(vm,str_val("")); return 0; }
+            buf[r]=0; Array *arr=(Array*)malloc(sizeof(Array)); arr->cap=3; arr->len=3; arr->items=(Value*)malloc(3*sizeof(Value));
+            arr->items[0].kind=VAL_STRING; arr->items[0].as.string=buf;
+            { size_t hl=strlen(host); char *h=(char*)malloc(hl+1); memcpy(h,host,hl+1); arr->items[1].kind=VAL_STRING; arr->items[1].as.string=h; }
+            arr->items[2]=int_val(atoi(portbuf));
+            Value v; v.kind=VAL_ARRAY; v.as.array=arr; vm->sp-=argc; push(vm,v); return 0;
+        }
+        case BC_B_DNS_RESOLVE: {
+            if (argc != 1 || args[0].kind != VAL_STRING) { VM_BUILTIN_FAIL("dns_resolve expects string") }
+            char out[128]={0}; if(alpha_resolve(args[0].as.string?args[0].as.string:"", out, (int)sizeof(out))!=0){ vm->sp-=argc; push(vm, make_nil_v()); return 0; }
+            vm->sp-=argc; push(vm,str_val(out)); return 0;
+        }
+        case BC_B_SLEEP_MS: {
+            if (argc != 1 || args[0].kind != VAL_INT) { VM_BUILTIN_FAIL("sleep_ms expects int") }
+            long long ms=args[0].as.integer; if(ms<0) ms=0;
+#ifdef _WIN32
+            Sleep((DWORD)ms);
+#else
+            struct timespec ts; ts.tv_sec=(time_t)(ms/1000); ts.tv_nsec=(long)((ms%1000)*1000000); nanosleep(&ts,NULL);
+#endif
+            vm->sp-=argc; push(vm,int_val(ms)); return 0;
+        }
+        case BC_B_CLOCK_MS: {
+#ifdef _WIN32
+            long long ms=(long long)GetTickCount64();
+#else
+            struct timespec ts; clock_gettime(CLOCK_MONOTONIC,&ts); long long ms=(long long)ts.tv_sec*1000LL + (long long)ts.tv_nsec/1000000LL;
+#endif
+            vm->sp-=argc; push(vm,int_val(ms)); return 0;
+        }
+        case BC_B_C_OPEN: {
+            if (argc != 1 || args[0].kind != VAL_STRING) { VM_BUILTIN_FAIL("c_open expects string") }
+            void* h = alpha_dl_open(args[0].as.string?args[0].as.string:""); vm->sp-=argc; push(vm,int_val((long long)(intptr_t)h)); return 0;
+        }
+        case BC_B_C_CLOSE: {
+            if (argc != 1 || args[0].kind != VAL_INT) { VM_BUILTIN_FAIL("c_close expects int") }
+            int r = alpha_dl_close((void*)(intptr_t)args[0].as.integer); vm->sp-=argc; push(vm,int_val(r)); return 0;
+        }
+        case BC_B_C_SYM: {
+            if (argc != 2 || args[0].kind != VAL_INT || args[1].kind != VAL_STRING) { VM_BUILTIN_FAIL("c_sym expects (int,string)") }
+            void* sym = alpha_dl_sym((void*)(intptr_t)args[0].as.integer, args[1].as.string?args[1].as.string:""); vm->sp-=argc; push(vm,int_val((long long)(intptr_t)sym)); return 0;
+        }
+        case BC_B_C_CALL_INT: {
+            if (argc < 1 || args[0].kind != VAL_INT) { VM_BUILTIN_FAIL("c_call_int expects (int, ...)") }
+            long long a[6]={0,0,0,0,0,0};
+            for(size_t i=1;i<argc && i<=6;i++){ if(args[i].kind==VAL_INT) a[i-1]=args[i].as.integer; else if(args[i].kind==VAL_BOOL) a[i-1]=args[i].as.boolean?1:0; else if(args[i].kind==VAL_FLOAT) a[i-1]=(long long)args[i].as.number; else if(args[i].kind==VAL_STRING) a[i-1]=(long long)(intptr_t)args[i].as.string; else a[i-1]=0; }
+            long long r = alpha_ffi_call_int((void*)(intptr_t)args[0].as.integer,a[0],a[1],a[2],a[3],a[4],a[5]); vm->sp-=argc; push(vm,int_val(r)); return 0;
+        }
+        case BC_B_C_CALL_DOUBLE: {
+            if (argc < 1 || args[0].kind != VAL_INT) { VM_BUILTIN_FAIL("c_call_double expects (int, ...)") }
+            double a[4]={0,0,0,0}; for(size_t i=1;i<argc && i<=4;i++){ if(args[i].kind==VAL_FLOAT) a[i-1]=args[i].as.number; else if(args[i].kind==VAL_INT) a[i-1]=(double)args[i].as.integer; else a[i-1]=0; }
+            double r = alpha_ffi_call_double((void*)(intptr_t)args[0].as.integer,a[0],a[1],a[2],a[3]); vm->sp-=argc; push(vm,float_val(r)); return 0;
+        }
+        case BC_B_C_CALL_STRING: {
+            if (argc != 2 || args[0].kind != VAL_INT || args[1].kind != VAL_STRING) { VM_BUILTIN_FAIL("c_call_string expects (int,string)") }
+            const char* r = alpha_ffi_call_string((void*)(intptr_t)args[0].as.integer, args[1].as.string?args[1].as.string:"");
+            vm->sp-=argc; push(vm,str_val(r?r:"")); return 0;
+        }
+        case BC_B_C_DLERROR: {
+            const char* e = alpha_dl_error(); vm->sp-=argc; push(vm,str_val(e?e:"")); return 0;
+        }
     }
 }
 

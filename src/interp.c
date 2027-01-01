@@ -22,6 +22,7 @@
 #include "ast.h"
 #include "pqc.h"
 #include "net.h"
+#include "ffi.h"
 #include "parser.h"
 #include "value.h"
 
@@ -506,6 +507,7 @@ typedef enum {
     B_TCP_CONNECT, B_TCP_LISTEN, B_TCP_ACCEPT, B_TCP_SEND, B_TCP_RECV, B_TCP_CLOSE,
     B_UDP_SOCKET, B_UDP_BIND, B_UDP_SENDTO, B_UDP_RECVFROM, B_DNS_RESOLVE,
     B_SLEEP_MS, B_CLOCK_MS,
+    B_C_OPEN, B_C_CLOSE, B_C_SYM, B_C_CALL_INT, B_C_CALL_DOUBLE, B_C_CALL_STRING, B_C_DLERROR,
     B_COUNT
 } BuiltinId;
 
@@ -788,6 +790,13 @@ static const BuiltinDef BUILTINS[] = {
     {"dns_resolve", B_DNS_RESOLVE, 1},
     {"sleep_ms", B_SLEEP_MS, 1},
     {"clock_ms", B_CLOCK_MS, 0},
+    {"c_open", B_C_OPEN, 1},
+    {"c_close", B_C_CLOSE, 1},
+    {"c_sym", B_C_SYM, 2},
+    {"c_call_int", B_C_CALL_INT, -1},
+    {"c_call_double", B_C_CALL_DOUBLE, -1},
+    {"c_call_string", B_C_CALL_STRING, 2},
+    {"c_dlerror", B_C_DLERROR, 0},
     {NULL, 0, 0}
 };
 
@@ -3203,6 +3212,61 @@ static Value call_builtin(Func *fn, Value *args, size_t n, int line) {
             return make_int((long long)ts.tv_sec * 1000LL + (long long)ts.tv_nsec / 1000000LL);
 #endif
         }
+        case B_C_OPEN: {
+            check_arity(fn->name, 1, n, line);
+            Value p = require_string("c_open", args[0], line);
+            void* h = alpha_dl_open(p.as.string);
+            return make_int((long long)(intptr_t)h);
+        }
+        case B_C_CLOSE: {
+            check_arity(fn->name, 1, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "c_close() expects int handle");
+            return make_int(alpha_dl_close((void*)(intptr_t)args[0].as.integer));
+        }
+        case B_C_SYM: {
+            check_arity(fn->name, 2, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "c_sym() expects int handle");
+            Value name = require_string("c_sym", args[1], line);
+            void* sym = alpha_dl_sym((void*)(intptr_t)args[0].as.integer, name.as.string);
+            return make_int((long long)(intptr_t)sym);
+        }
+        case B_C_CALL_INT: {
+            if (n < 1) rt_error(line, "c_call_int() expects at least 1 arg (symbol handle)");
+            if (args[0].kind != VAL_INT) rt_error(line, "c_call_int() expects int symbol handle");
+            long long a[6] = {0,0,0,0,0,0};
+            for (size_t i = 1; i < n && i <= 6; i++) {
+                if (args[i].kind == VAL_INT) a[i-1] = args[i].as.integer;
+                else if (args[i].kind == VAL_BOOL) a[i-1] = args[i].as.boolean ? 1 : 0;
+                else if (args[i].kind == VAL_FLOAT) a[i-1] = (long long)args[i].as.number;
+                else if (args[i].kind == VAL_STRING) a[i-1] = (long long)(intptr_t)args[i].as.string;
+                else if (args[i].kind == VAL_NIL) a[i-1] = 0;
+                else rt_error(line, "c_call_int() unsupported arg type: %s", value_kind_name(args[i].kind));
+            }
+            return make_int(alpha_ffi_call_int((void*)(intptr_t)args[0].as.integer, a[0],a[1],a[2],a[3],a[4],a[5]));
+        }
+        case B_C_CALL_DOUBLE: {
+            if (n < 1) rt_error(line, "c_call_double() expects at least 1 arg (symbol handle)");
+            if (args[0].kind != VAL_INT) rt_error(line, "c_call_double() expects int symbol handle");
+            double a[4] = {0,0,0,0};
+            for (size_t i = 1; i < n && i <= 4; i++) {
+                if (args[i].kind == VAL_FLOAT) a[i-1] = args[i].as.number;
+                else if (args[i].kind == VAL_INT) a[i-1] = (double)args[i].as.integer;
+                else rt_error(line, "c_call_double() expects numeric args");
+            }
+            return make_float(alpha_ffi_call_double((void*)(intptr_t)args[0].as.integer, a[0],a[1],a[2],a[3]));
+        }
+        case B_C_CALL_STRING: {
+            check_arity(fn->name, 2, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "c_call_string() expects int symbol handle");
+            Value sarg = require_string("c_call_string", args[1], line);
+            const char* r = alpha_ffi_call_string((void*)(intptr_t)args[0].as.integer, sarg.as.string);
+            return make_string(arena_strdup(g_arena, r ? r : ""));
+        }
+        case B_C_DLERROR: {
+            check_arity(fn->name, 0, n, line);
+            const char* e = alpha_dl_error();
+            return make_string(arena_strdup(g_arena, e ? e : ""));
+        }
         case B_EXIT: {
             check_arity(fn->name, 1, n, line);
             int code = 0;
@@ -4327,6 +4391,19 @@ static void import_module(const char *import_path, int line) {
     }
 
     char *source = slurp_file(full);
+    if (!source && !path_is_abs(import_path)) {
+        /* dependency resolution fallbacks: ./deps/<path>, ./libs/<path>, cwd/deps/<path>, cwd/libs/<path> */
+        const char *prefixes[] = { "deps", "libs", NULL };
+        for (int pi = 0; pi < 4 && !source; pi++) {
+            const char *pre = prefixes[pi % 2];
+            const char *base2 = (pi < 2) ? dir : ".";
+            char *joined2 = path_join_arena(base2, pre);
+            char *joined3 = path_join_arena(joined2, import_path);
+            char *full2 = path_normalize_arena(joined3);
+            source = slurp_file(full2);
+            if (source) { full = full2; joined = joined3; }
+        }
+    }
     if (!source) rt_error(line, "cannot import '%s' (resolved to '%s')", import_path, full);
 
     /* stash source so it lives as long as program (parser may reference it indirectly? tokens copy text to arena) */

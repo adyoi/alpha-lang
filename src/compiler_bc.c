@@ -155,6 +155,29 @@ static int builtin_id(const char *name, size_t argc) {
     if (strcmp(name, "replace") == 0 && argc == 3) return BC_B_REPLACE;
     if (strcmp(name, "replace_once") == 0 && argc == 3) return BC_B_REPLACE_ONCE;
     if (strcmp(name, "split_once") == 0 && argc == 2) return BC_B_SPLIT_ONCE;
+    if (strcmp(name, "sha3_256") == 0 && argc == 1) return BC_B_SHA3_256;
+    if (strcmp(name, "sha3_512") == 0 && argc == 1) return BC_B_SHA3_512;
+    if (strcmp(name, "shake256") == 0 && argc == 2) return BC_B_SHAKE256;
+    if (strcmp(name, "tcp_connect") == 0 && argc == 2) return BC_B_TCP_CONNECT;
+    if (strcmp(name, "tcp_listen") == 0 && argc == 2) return BC_B_TCP_LISTEN;
+    if (strcmp(name, "tcp_accept") == 0 && argc == 1) return BC_B_TCP_ACCEPT;
+    if (strcmp(name, "tcp_send") == 0 && argc == 2) return BC_B_TCP_SEND;
+    if (strcmp(name, "tcp_recv") == 0 && argc == 2) return BC_B_TCP_RECV;
+    if (strcmp(name, "tcp_close") == 0 && argc == 1) return BC_B_TCP_CLOSE;
+    if (strcmp(name, "udp_socket") == 0 && argc == 0) return BC_B_UDP_SOCKET;
+    if (strcmp(name, "udp_bind") == 0 && argc == 3) return BC_B_UDP_BIND;
+    if (strcmp(name, "udp_sendto") == 0 && argc == 4) return BC_B_UDP_SENDTO;
+    if (strcmp(name, "udp_recvfrom") == 0 && argc == 2) return BC_B_UDP_RECVFROM;
+    if (strcmp(name, "dns_resolve") == 0 && argc == 1) return BC_B_DNS_RESOLVE;
+    if (strcmp(name, "sleep_ms") == 0 && argc == 1) return BC_B_SLEEP_MS;
+    if (strcmp(name, "clock_ms") == 0 && argc == 0) return BC_B_CLOCK_MS;
+    if (strcmp(name, "c_open") == 0 && argc == 1) return BC_B_C_OPEN;
+    if (strcmp(name, "c_close") == 0 && argc == 1) return BC_B_C_CLOSE;
+    if (strcmp(name, "c_sym") == 0 && argc == 2) return BC_B_C_SYM;
+    if (strcmp(name, "c_call_int") == 0 && argc >= 1) return BC_B_C_CALL_INT;
+    if (strcmp(name, "c_call_double") == 0 && argc >= 1) return BC_B_C_CALL_DOUBLE;
+    if (strcmp(name, "c_call_string") == 0 && argc == 2) return BC_B_C_CALL_STRING;
+    if (strcmp(name, "c_dlerror") == 0 && argc == 0) return BC_B_C_DLERROR;
     return -1;
 }
 

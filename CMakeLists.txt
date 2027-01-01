@@ -22,12 +22,16 @@ add_executable(alpha
     src/wasm.c
     src/pqc.c
     src/net.c
+    src/ffi.c
     src/jit.c
 )
 
 if(NOT MSVC)
     target_compile_options(alpha PRIVATE -Wall -Wextra)
     target_link_libraries(alpha PRIVATE m)
+    if(NOT WIN32)
+        target_link_libraries(alpha PRIVATE dl)
+    endif()
 endif()
 
 if(WIN32)

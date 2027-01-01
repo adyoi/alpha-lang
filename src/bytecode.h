@@ -145,7 +145,30 @@ typedef enum {
     BC_B_LINES,
     BC_B_REPLACE,
     BC_B_REPLACE_ONCE,
-    BC_B_SPLIT_ONCE
+    BC_B_SPLIT_ONCE,
+    BC_B_SHA3_256,
+    BC_B_SHA3_512,
+    BC_B_SHAKE256,
+    BC_B_TCP_CONNECT,
+    BC_B_TCP_LISTEN,
+    BC_B_TCP_ACCEPT,
+    BC_B_TCP_SEND,
+    BC_B_TCP_RECV,
+    BC_B_TCP_CLOSE,
+    BC_B_UDP_SOCKET,
+    BC_B_UDP_BIND,
+    BC_B_UDP_SENDTO,
+    BC_B_UDP_RECVFROM,
+    BC_B_DNS_RESOLVE,
+    BC_B_SLEEP_MS,
+    BC_B_CLOCK_MS,
+    BC_B_C_OPEN,
+    BC_B_C_CLOSE,
+    BC_B_C_SYM,
+    BC_B_C_CALL_INT,
+    BC_B_C_CALL_DOUBLE,
+    BC_B_C_CALL_STRING,
+    BC_B_C_DLERROR
 } BcBuiltin;
 
 typedef struct {

@@ -193,7 +193,12 @@ void chunk_disasm(const Chunk *c, const char *name) {
                     "zip", "take", "drop", "chunk",
                     "median", "variance", "stdev", "mode",
                     "insert", "remove", "swap", "assert", "is_empty", "coalesce", "compact",
-                    "words", "lines", "replace", "replace_once", "split_once"};
+                    "words", "lines", "replace", "replace_once", "split_once",
+                    "sha3_256", "sha3_512", "shake256",
+                    "tcp_connect", "tcp_listen", "tcp_accept", "tcp_send", "tcp_recv", "tcp_close",
+                    "udp_socket", "udp_bind", "udp_sendto", "udp_recvfrom", "dns_resolve",
+                    "sleep_ms", "clock_ms",
+                    "c_open", "c_close", "c_sym", "c_call_int", "c_call_double", "c_call_string", "c_dlerror"};
                 uint8_t id = c->code[off + 1];
                 uint8_t argc = c->code[off + 2];
                 printf("%-16s %4u %s argc=%u\n", "BC_OP_BUILTIN", id,

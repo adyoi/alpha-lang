@@ -213,3 +213,50 @@ Arity is the number of arguments; **variadic** means the builtin accepts a varia
 
 Platform builtins: `win32_msgbox` and `win32_shell_open` are available on Windows builds only. `cwd()` and `now()` work on all platforms (`getcwd`/`_getcwd`, `time`). `rand()` is seeded from the clock on first use unless `srand()` was called.
 
+## Crypto / PQC (FIPS 202, zero-dep)
+
+| Name | Aliases | Arity |
+|---|---|---:|
+| `sha3_256` |  | 1 |
+| `sha3_512` |  | 1 |
+| `shake256` |  | 2 |
+
+## Networking (zero-dep, WinSock2/POSIX)
+
+| Name | Aliases | Arity |
+|---|---|---:|
+| `tcp_connect` |  | 2 |
+| `tcp_listen` |  | 2 |
+| `tcp_accept` |  | 1 |
+| `tcp_send` |  | 2 |
+| `tcp_recv` |  | 2 |
+| `tcp_close` |  | 1 |
+| `udp_socket` |  | 0 |
+| `udp_bind` |  | 3 |
+| `udp_sendto` |  | 4 |
+| `udp_recvfrom` |  | 2 |
+| `dns_resolve` |  | 1 |
+
+## Time / Concurrency helpers
+
+| Name | Aliases | Arity |
+|---|---|---:|
+| `clock_ms` |  | 0 |
+| `sleep_ms` |  | 1 |
+
+## C interop (FFI, OS loader)
+
+| Name | Aliases | Arity |
+|---|---|---:|
+| `c_open` |  | 1 |
+| `c_close` |  | 1 |
+| `c_sym` |  | 2 |
+| `c_call_int` |  | variadic |
+| `c_call_double` |  | variadic |
+| `c_call_string` |  | 2 |
+| `c_dlerror` |  | 0 |
+
+Notes:
+- C FFI uses the OS dynamic loader only (`LoadLibrary`/GetProcAddress on Windows, `dlopen`/dlsym on POSIX). No external dependency is added to core.
+- `c_call_int(sym, ...)` passes up to 6 integer/pointer-ish args; `c_call_double` passes up to 4 numeric args.
+- Networking builtins are available on platforms with WinSock2/POSIX sockets.

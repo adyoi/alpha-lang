@@ -49,10 +49,20 @@ long long alpha_tcp_accept(long long fd, char *peer, int peer_len){
     return (long long)c;
 }
 long long alpha_tcp_send(long long fd, const char *buf, long long len){
-    if(len<0) return -1; long long sent=0; while(sent<len){ int n=send((sock_t)fd, buf+sent, (int)((len-sent)>8192?8192:(len-sent)), 0); if(n<=0) return -1; sent+=n; } return sent;
+    if (len < 0) return -1;
+    long long sent = 0;
+    while (sent < len) {
+        int n = send((sock_t)fd, buf + sent, (int)((len - sent) > 8192 ? 8192 : (len - sent)), 0);
+        if (n <= 0) return -1;
+        sent += n;
+    }
+    return sent;
 }
 long long alpha_tcp_recv(long long fd, char *buf, long long len){
-    if(len<=0) return -1; int n=recv((sock_t)fd, buf, (int)(len>65536?65536:len), 0); if(n<0) return -1; return (long long)n;
+    if (len <= 0) return -1;
+    int n = recv((sock_t)fd, buf, (int)(len > 65536 ? 65536 : len), 0);
+    if (n < 0) return -1;
+    return (long long)n;
 }
 long long alpha_tcp_close(long long fd){ if(fd<0) return -1; return closesocket((sock_t)fd)==0?0:-1; }
 long long alpha_udp_socket(void){ if(alpha_net_init()!=0) return -1; sock_t fd=socket(AF_INET,SOCK_DGRAM,0); return (fd==INVALID_SOCK)?-1:(long long)fd; }
@@ -71,7 +81,9 @@ long long alpha_udp_sendto(long long fd, const char *host, const char *port, con
 long long alpha_udp_recvfrom(long long fd, char *buf, long long len, char *host, int host_len, char *port, int port_len){
     struct sockaddr_storage ss; socklen_t sl=(socklen_t)sizeof(ss);
     int n=recvfrom((sock_t)fd, buf, (int)(len>65536?65536:len), 0, (struct sockaddr*)&ss,&sl);
-    if(n<0) return -1; if(host && host_len>0) host[0]=0; if(port && port_len>0) port[0]=0;
+    if (n < 0) return -1;
+    if (host && host_len > 0) host[0] = 0;
+    if (port && port_len > 0) port[0] = 0;
     char h[128]={0}, s[32]={0}; if(getnameinfo((struct sockaddr*)&ss,sl,h,sizeof(h),s,sizeof(s),NI_NUMERICHOST|NI_NUMERICSERV)==0){ if(host&&host_len>0) snprintf(host,(size_t)host_len,"%s",h); if(port&&port_len>0) snprintf(port,(size_t)port_len,"%s",s); }
     return (long long)n;
 }

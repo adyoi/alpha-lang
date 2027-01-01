@@ -79,6 +79,15 @@
       </li>
     </ul>
 
+    <section class="toc" aria-labelledby="tochead">
+      <p class="nav-head" id="tochead">On this page</p>
+      <ul>
+        <li><a class="lv2" href="#crypto-pqc-fips-202-zero-dep">Crypto / PQC (FIPS 202, zero-dep)</a></li>
+        <li><a class="lv2" href="#networking-zero-dep-winsock2posix">Networking (zero-dep, WinSock2/POSIX)</a></li>
+        <li><a class="lv2" href="#time-concurrency-helpers">Time / Concurrency helpers</a></li>
+        <li><a class="lv2" href="#c-interop-ffi-os-loader">C interop (FFI, OS loader)</a></li>
+      </ul>
+    </section>
 
   </nav>
   <div class="scrim" id="scrim" aria-hidden="true"></div>
@@ -300,6 +309,70 @@
 </tbody>
 </table>
 <p>Platform builtins: <code>win32_msgbox</code> and <code>win32_shell_open</code> are available on Windows builds only. <code>cwd()</code> and <code>now()</code> work on all platforms (<code>getcwd</code>/<code>_getcwd</code>, <code>time</code>). <code>rand()</code> is seeded from the clock on first use unless <code>srand()</code> was called.</p>
+<h2 id="crypto-pqc-fips-202-zero-dep">Crypto / PQC (FIPS 202, zero-dep)</h2>
+<table>
+<thead>
+<tr><th>Name</th><th>Aliases</th><th>Arity</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>sha3_256</code></td><td></td><td>1</td></tr>
+<tr><td><code>sha3_512</code></td><td></td><td>1</td></tr>
+<tr><td><code>shake256</code></td><td></td><td>2</td></tr>
+</tbody>
+</table>
+<h2 id="networking-zero-dep-winsock2posix">Networking (zero-dep, WinSock2/POSIX)</h2>
+<table>
+<thead>
+<tr><th>Name</th><th>Aliases</th><th>Arity</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>tcp_connect</code></td><td></td><td>2</td></tr>
+<tr><td><code>tcp_listen</code></td><td></td><td>2</td></tr>
+<tr><td><code>tcp_accept</code></td><td></td><td>1</td></tr>
+<tr><td><code>tcp_send</code></td><td></td><td>2</td></tr>
+<tr><td><code>tcp_recv</code></td><td></td><td>2</td></tr>
+<tr><td><code>tcp_close</code></td><td></td><td>1</td></tr>
+<tr><td><code>udp_socket</code></td><td></td><td>0</td></tr>
+<tr><td><code>udp_bind</code></td><td></td><td>3</td></tr>
+<tr><td><code>udp_sendto</code></td><td></td><td>4</td></tr>
+<tr><td><code>udp_recvfrom</code></td><td></td><td>2</td></tr>
+<tr><td><code>dns_resolve</code></td><td></td><td>1</td></tr>
+</tbody>
+</table>
+<h2 id="time-concurrency-helpers">Time / Concurrency helpers</h2>
+<table>
+<thead>
+<tr><th>Name</th><th>Aliases</th><th>Arity</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>clock_ms</code></td><td></td><td>0</td></tr>
+<tr><td><code>sleep_ms</code></td><td></td><td>1</td></tr>
+</tbody>
+</table>
+<h2 id="c-interop-ffi-os-loader">C interop (FFI, OS loader)</h2>
+<table>
+<thead>
+<tr><th>Name</th><th>Aliases</th><th>Arity</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>c_open</code></td><td></td><td>1</td></tr>
+<tr><td><code>c_close</code></td><td></td><td>1</td></tr>
+<tr><td><code>c_sym</code></td><td></td><td>2</td></tr>
+<tr><td><code>c_call_int</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>c_call_double</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>c_call_string</code></td><td></td><td>2</td></tr>
+<tr><td><code>c_dlerror</code></td><td></td><td>0</td></tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li>C FFI uses the OS dynamic loader only (<code>LoadLibrary</code>/GetProcAddress on Windows, <code>dlopen</code>/dlsym on POSIX). No external dependency is added to core.</li>
+<li><code>c_call_int(sym, ...)</code> passes up to 6 integer/pointer-ish args; <code>c_call_double</code> passes up to 4 numeric args.</li>
+<li>Networking builtins are available on platforms with WinSock2/POSIX sockets.</li></ul>
 
     </article>
     <nav class="prevnext" aria-label="Page pagination">

@@ -1,0 +1,35 @@
+#include "ffi.h"
+#include <string.h>
+#include <stdio.h>
+#ifdef _WIN32
+#include <windows.h>
+static char g_err[256];
+static void set_err(const char* msg){ snprintf(g_err,sizeof(g_err),"%s",msg?msg:"error"); }
+const char* alpha_dl_error(void){ return g_err; }
+void* alpha_dl_open(const char* path){ HMODULE h = LoadLibraryA(path); if(!h) set_err("LoadLibrary failed"); else g_err[0]=0; return (void*)h; }
+void* alpha_dl_sym(void* handle, const char* name){ FARPROC p = GetProcAddress((HMODULE)handle, name); if(!p) set_err("GetProcAddress failed"); else g_err[0]=0; return (void*)(intptr_t)p; }
+int alpha_dl_close(void* handle){ if(!handle) return -1; return FreeLibrary((HMODULE)handle) ? 0 : -1; }
+#else
+#include <dlfcn.h>
+const char* alpha_dl_error(void){ const char* e = dlerror(); return e?e:""; }
+void* alpha_dl_open(const char* path){ dlerror(); void* h = dlopen(path, RTLD_NOW|RTLD_LOCAL); return h; }
+void* alpha_dl_sym(void* handle, const char* name){ dlerror(); return dlsym(handle, name); }
+int alpha_dl_close(void* handle){ if(!handle) return -1; return dlclose(handle); }
+#endif
+
+long long alpha_ffi_call_int(void* fn, long long a0, long long a1, long long a2, long long a3, long long a4, long long a5){
+    typedef long long (*F)(long long,long long,long long,long long,long long,long long);
+    if(!fn) return 0;
+    return ((F)fn)(a0,a1,a2,a3,a4,a5);
+}
+double alpha_ffi_call_double(void* fn, double a0, double a1, double a2, double a3){
+    typedef double (*F)(double,double,double,double);
+    if(!fn) return 0.0;
+    return ((F)fn)(a0,a1,a2,a3);
+}
+const char* alpha_ffi_call_string(void* fn, const char* a0){
+    typedef const char* (*F)(const char*);
+    if(!fn) return "";
+    const char* r = ((F)fn)(a0);
+    return r ? r : "";
+}
