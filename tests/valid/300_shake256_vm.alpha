@@ -1,0 +1,1 @@
+println(len(shake256("abc", 16)) == 32);
