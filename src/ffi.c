@@ -1,18 +1,60 @@
 #include "ffi.h"
 #include <string.h>
+#include <stdlib.h>
 #include <stdio.h>
 #ifdef _WIN32
 #include <windows.h>
 static char g_err[256];
 static void set_err(const char* msg){ snprintf(g_err,sizeof(g_err),"%s",msg?msg:"error"); }
 const char* alpha_dl_error(void){ return g_err; }
-void* alpha_dl_open(const char* path){ HMODULE h = LoadLibraryA(path); if(!h) set_err("LoadLibrary failed"); else g_err[0]=0; return (void*)h; }
+static void* try_open_abs(const char* path){ HMODULE h = LoadLibraryA(path); if(h) g_err[0]=0; return (void*)h; }
+void* alpha_dl_open(const char* path){
+    void* h = try_open_abs(path);
+    if(h) return h;
+    /* search ALPHA_LIB_PATH (semicolon-separated) for bare names */
+    const char* lp = getenv("ALPHA_LIB_PATH");
+    if(lp && lp[0] && path && !strchr(path,'/') && !strchr(path,'\\')){
+        char buf[1024];
+        const char* p = lp;
+        while(*p){
+            const char* sep=p; while(*sep && *sep!=';') sep++;
+            size_t n=(size_t)(sep-p);
+            if(n>0 && n < sizeof(buf)-strlen(path)-2){
+                memcpy(buf,p,n); buf[n]=0;
+                char full[1200]; snprintf(full,sizeof(full),"%s\\%s",buf,path);
+                h = try_open_abs(full); if(h) return h;
+            }
+            if(!*sep) break; p=sep+1;
+        }
+    }
+    set_err("LoadLibrary failed"); return NULL;
+}
 void* alpha_dl_sym(void* handle, const char* name){ FARPROC p = GetProcAddress((HMODULE)handle, name); if(!p) set_err("GetProcAddress failed"); else g_err[0]=0; return (void*)(intptr_t)p; }
 int alpha_dl_close(void* handle){ if(!handle) return -1; return FreeLibrary((HMODULE)handle) ? 0 : -1; }
 #else
 #include <dlfcn.h>
 const char* alpha_dl_error(void){ const char* e = dlerror(); return e?e:""; }
-void* alpha_dl_open(const char* path){ dlerror(); void* h = dlopen(path, RTLD_NOW|RTLD_LOCAL); return h; }
+static void* try_open_abs(const char* path){ dlerror(); return dlopen(path, RTLD_NOW|RTLD_LOCAL); }
+void* alpha_dl_open(const char* path){
+    void* h = try_open_abs(path);
+    if(h) return h;
+    const char* lp = getenv("ALPHA_LIB_PATH");
+    if(lp && lp[0] && path && !strchr(path,'/')){
+        char buf[1024];
+        const char* p = lp;
+        while(*p){
+            const char* sep=p; while(*sep && *sep!=':' && *sep!=';') sep++;
+            size_t n=(size_t)(sep-p);
+            if(n>0 && n < sizeof(buf)-strlen(path)-2){
+                memcpy(buf,p,n); buf[n]=0;
+                char full[1200]; snprintf(full,sizeof(full),"%s/%s",buf,path);
+                h = try_open_abs(full); if(h) return h;
+            }
+            if(!*sep) break; p=sep+1;
+        }
+    }
+    return NULL;
+}
 void* alpha_dl_sym(void* handle, const char* name){ dlerror(); return dlsym(handle, name); }
 int alpha_dl_close(void* handle){ if(!handle) return -1; return dlclose(handle); }
 #endif
