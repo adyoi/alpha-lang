@@ -8,8 +8,20 @@ static char g_err[256];
 static void set_err(const char* msg){ snprintf(g_err,sizeof(g_err),"%s",msg?msg:"error"); }
 const char* alpha_dl_error(void){ return g_err; }
 static void* try_open_abs(const char* path){ HMODULE h = LoadLibraryA(path); if(h) g_err[0]=0; return (void*)h; }
+static void* try_open_with_ext(const char* base){
+    void* h = try_open_abs(base); if(h) return h;
+    /* if no obvious extension, try common ones */
+    const char* dot = strrchr(base, '.');
+    const char* slash = strrchr(base, '\\');
+    if(!slash) slash = strrchr(base, '/');
+    if(!dot || (slash && dot < slash)){
+        char buf[1200];
+        snprintf(buf,sizeof(buf),"%s.dll",base); h=try_open_abs(buf); if(h) return h;
+    }
+    return NULL;
+}
 void* alpha_dl_open(const char* path){
-    void* h = try_open_abs(path);
+    void* h = try_open_with_ext(path);
     if(h) return h;
     /* search ALPHA_LIB_PATH (semicolon-separated) for bare names */
     const char* lp = getenv("ALPHA_LIB_PATH");
@@ -22,7 +34,7 @@ void* alpha_dl_open(const char* path){
             if(n>0 && n < sizeof(buf)-strlen(path)-2){
                 memcpy(buf,p,n); buf[n]=0;
                 char full[1200]; snprintf(full,sizeof(full),"%s\\%s",buf,path);
-                h = try_open_abs(full); if(h) return h;
+                h = try_open_with_ext(full); if(h) return h;
             }
             if(!*sep) break; p=sep+1;
         }
@@ -35,8 +47,21 @@ int alpha_dl_close(void* handle){ if(!handle) return -1; return FreeLibrary((HMO
 #include <dlfcn.h>
 const char* alpha_dl_error(void){ const char* e = dlerror(); return e?e:""; }
 static void* try_open_abs(const char* path){ dlerror(); return dlopen(path, RTLD_NOW|RTLD_LOCAL); }
+static void* try_open_with_ext(const char* base){
+    void* h = try_open_abs(base); if(h) return h;
+    const char* dot = strrchr(base, '.');
+    const char* slash = strrchr(base, '/');
+    if(!dot || (slash && dot < slash)){
+        char buf[1200];
+        snprintf(buf,sizeof(buf),"%s.so",base); h=try_open_abs(buf); if(h) return h;
+        snprintf(buf,sizeof(buf),"lib%s.so",base); h=try_open_abs(buf); if(h) return h;
+        snprintf(buf,sizeof(buf),"%s.dylib",base); h=try_open_abs(buf); if(h) return h;
+        snprintf(buf,sizeof(buf),"lib%s.dylib",base); h=try_open_abs(buf); if(h) return h;
+    }
+    return NULL;
+}
 void* alpha_dl_open(const char* path){
-    void* h = try_open_abs(path);
+    void* h = try_open_with_ext(path);
     if(h) return h;
     const char* lp = getenv("ALPHA_LIB_PATH");
     if(lp && lp[0] && path && !strchr(path,'/')){
@@ -48,7 +73,7 @@ void* alpha_dl_open(const char* path){
             if(n>0 && n < sizeof(buf)-strlen(path)-2){
                 memcpy(buf,p,n); buf[n]=0;
                 char full[1200]; snprintf(full,sizeof(full),"%s/%s",buf,path);
-                h = try_open_abs(full); if(h) return h;
+                h = try_open_with_ext(full); if(h) return h;
             }
             if(!*sep) break; p=sep+1;
         }

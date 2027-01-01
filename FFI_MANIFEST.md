@@ -15,7 +15,8 @@ Builtins:
 
 `c_open` search:
 1. exact path
-2. if bare filename: `ALPHA_LIB_PATH` entries (`;` on Windows, `:` on POSIX)
+2. if bare filename (no extension): also try `.dll` (Windows) / `.so`, `lib*.so`, `.dylib`, `lib*.dylib` (POSIX)
+3. if bare filename: search `ALPHA_LIB_PATH` entries (`;` on Windows, `:` on POSIX)
 
 ## Manifest (planned, simple)
 
