@@ -3,42 +3,42 @@
    Dark default, light alternate. Neutral surfaces + one accent.
    ========================================================== */
 :root, [data-theme="dark"] {
-  --bg: #0f1115;
-  --bg-subtle: #151820;
-  --bg-muted: #1b1f2a;
-  --bg-elev: #1e2330;
-  --fg: #eef2f8;
-  --fg-muted: #b7c0cf;
-  --fg-faint: #8691a3;
-  --border: #2a3140;
-  --border-strong: #3a4458;
-  --accent: #4da3ff;
-  --accent-soft: rgba(77, 163, 255, 0.12);
-  --accent-fg: #8cc2ff;
-  --code-bg: #141821;
-  --code-fg: #e6edf6;
-  --shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.25);
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.2);
+  --bg: #0b0b0b;
+  --bg-subtle: #141414;
+  --bg-muted: #1c1c1c;
+  --bg-elev: #1a1a1a;
+  --fg: #f5f5f5;
+  --fg-muted: #cfcfcf;
+  --fg-faint: #a3a3a3;
+  --border: #2e2e2e;
+  --border-strong: #4a4a4a;
+  --accent: #ffffff;
+  --accent-soft: rgba(255,255,255,0.08);
+  --accent-fg: #ffffff;
+  --code-bg: #111111;
+  --code-fg: #f0f0f0;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.35);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.25);
   --radius: 10px;
   --topbar-h: 60px;
 }
 [data-theme="light"] {
   --bg: #ffffff;
-  --bg-subtle: #f7f8fa;
-  --bg-muted: #f0f3f6;
+  --bg-subtle: #f7f7f7;
+  --bg-muted: #f0f0f0;
   --bg-elev: #ffffff;
-  --fg: #1a1f2b;
-  --fg-muted: #4b5565;
-  --fg-faint: #667085;
-  --border: #dbe1ea;
-  --border-strong: #c3ccd8;
-  --accent: #0969da;
-  --accent-soft: rgba(9, 105, 218, 0.08);
-  --accent-fg: #0550ae;
-  --code-bg: #f6f8fa;
-  --code-fg: #1f2937;
-  --shadow: 0 1px 2px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.08);
-  --shadow-sm: 0 1px 2px rgba(16,24,40,.05);
+  --fg: #111111;
+  --fg-muted: #444444;
+  --fg-faint: #666666;
+  --border: #d9d9d9;
+  --border-strong: #bfbfbf;
+  --accent: #111111;
+  --accent-soft: rgba(0,0,0,0.06);
+  --accent-fg: #000000;
+  --code-bg: #f6f6f6;
+  --code-fg: #111111;
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -77,6 +77,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   background: #111111; color: #ffffff; font-size: 19px; font-weight: 700;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
 }
+[data-theme="light"] .logo { background: #ffffff; color: #111111; border: 1px solid #111111; box-shadow: none; }
 .brand-name { font-weight: 700; }
 .ver { font-size: 11px; font-weight: 600; color: var(--fg-muted); background: var(--bg-muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; letter-spacing: 0.01em; }
 .spacer { flex: 1; }
@@ -192,6 +193,7 @@ a.nav-link.active, a.nav-link[aria-current="page"] { color: var(--accent); backg
 /* Home */
 .hero { text-align: center; padding: 28px 0 20px; margin-bottom: 8px; }
 .hero .big-logo { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 18px; background: #111111; color: #ffffff; font-size: 42px; font-weight: 700; margin-bottom: 20px; line-height: 1; padding-bottom: 0.3em; box-shadow: 0 8px 24px rgba(47,127,224,.25), inset 0 1px 0 rgba(255,255,255,.25); }
+[data-theme="light"] .hero .big-logo { background: #ffffff; color: #111111; border: 1px solid #111111; box-shadow: none; }
 .hero h1 { border: none; margin: 0 0 10px; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.03em; padding-bottom: 0; }
 .hero .tagline { color: var(--fg-muted); font-size: 1.1rem; line-height: 1.7; max-width: 680px; margin: 0 auto 18px; }
 .hero-meta { color: var(--fg-faint); font-size: 0.92rem; line-height: 1.7; margin-left: auto; margin-right: auto; text-align: center; margin-top: 0; margin-bottom: 20px; }
