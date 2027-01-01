@@ -53,7 +53,7 @@ if (Test-Path $chlog) {
 # page table: slug, title, sidebar group, source markdown (or hand fragment)
 $pages = @(
   @{ slug = 'index';           title = 'Home';              group = 'Home';     src = $null; hand = 'home' },
-  @{ slug = 'getting-started'; title = 'Getting Started';   group = 'Start';    src = 'README.md'; hand = $null },
+  @{ slug = 'getting-started'; title = 'Getting Started';   group = 'Start';    src = 'README.md'; hand = 'getting-started' },
   @{ slug = 'cli';             title = 'CLI Reference';     group = 'Start';    src = $null; hand = 'cli' },
   @{ slug = 'samples';         title = 'Samples';           group = 'Start';    src = $null; hand = 'samples' },
   @{ slug = 'language';        title = 'Language Reference'; group = 'Language'; src = 'LANGUAGE.md'; hand = $null },
@@ -430,8 +430,8 @@ body {
 }
 a[href], button, summary, label[for] { cursor: pointer; }
 button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
-a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px; }
-a:hover { text-decoration-color: var(--accent); }
+a { color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
+a:hover { text-decoration: underline; }
 img, svg { display: block; }
 ::selection { background: var(--accent); color: #fff; }
 a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
@@ -571,7 +571,7 @@ a.nav-link.active, a.nav-link[aria-current="page"] { color: var(--accent); backg
 
 /* Home */
 .hero { text-align: center; padding: 28px 0 20px; margin-bottom: 8px; }
-.hero .big-logo { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 18px; background: #111111; color: #ffffff; font-size: 42px; font-weight: 700; margin-bottom: 20px; line-height: 1; padding-bottom: 0.3em; box-shadow: 0 8px 24px rgba(47,127,224,.25), inset 0 1px 0 rgba(255,255,255,.25); }
+.hero .big-logo { display: inline-flex; align-items: center; justify-content: center; width: 98px; height: 98px; border-radius: 18px; background: #111111; color: #ffffff; font-size: 42px; font-weight: 700; margin-bottom: 20px; line-height: 1; padding-bottom: 0.3em; }
 [data-theme="light"] .hero .big-logo { background: #ffffff; color: #111111; border: 1px solid #111111; box-shadow: none; }
 .hero h1 { border: none; margin: 0 0 10px; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.03em; padding-bottom: 0; }
 .hero .tagline { color: var(--fg-muted); font-size: 1.1rem; line-height: 1.7; max-width: 680px; margin: 0 auto 18px; }
@@ -579,8 +579,8 @@ a.nav-link.active, a.nav-link[aria-current="page"] { color: var(--accent); backg
 .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; border: 1px solid var(--border); text-decoration: none; transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease; }
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
-.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-.btn-primary:hover { filter: brightness(1.05); color: #fff; }
+.btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn-primary:hover { opacity: 0.88; color: var(--bg); }
 .btn-secondary { background: var(--bg-muted); color: var(--fg); }
 .btn-secondary:hover { border-color: var(--border-strong); background: var(--bg-elev); }
 
@@ -651,7 +651,7 @@ $appJs = @'
   function apply(t) {
     root.setAttribute('data-theme', t);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0f1115' : '#ffffff');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0b0b0b' : '#ffffff');
     try { localStorage.setItem('alpha-theme', t); } catch (e) {}
     if (btn) {
       btn.innerHTML = (t === 'dark' ? SUN : MOON);
@@ -885,6 +885,62 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 # build every page
 $searchModel = New-Object System.Collections.ArrayList
+
+$frag_getting_started = @'
+<div class="doc-hero">
+  <p align="center"><img src="logo.svg" alt="Alpha logo" width="120" height="120"></p>
+  <h1 align="center">Getting Started</h1>
+  <p align="center"><strong>A small, dependency-free C-like language in C11.</strong></p>
+</div>
+<p>Alpha is a small, C-like programming language with a tree-walking interpreter written in C11. The core is intentionally dependency-free and portable: C-familiar syntax, automatic memory, bounds-checked access, and explicit runtime errors.</p>
+<ul>
+  <li>Reference: <a href="language.html">Language</a> | <a href="builtins.html">Builtins</a> | <a href="assumptions.html">Assumptions</a> | <a href="changelog.html">Changelog</a></li>
+  <li>Readiness: <a href="platform.html">Platform</a> | <a href="pqc.html">PQC</a> | <a href="systems.html">Systems</a></li>
+</ul>
+<h2 id="highlights">Highlights</h2>
+<ul>
+  <li><strong>C-like syntax</strong>: <code>int x = 5;</code>, <code>{ }</code> blocks, <code>if/else</code>, <code>while</code>, <code>for</code>, <code>return</code>, <code>&amp;&amp; || !</code>, comments.</li>
+  <li><strong>Safe semantics</strong>: no manual memory management, bounds-checked indexing, explicit runtime errors, immutable strings.</li>
+  <li><strong>Types</strong>: <code>int</code>, <code>float</code>, <code>bool</code>, <code>string</code>, <code>array</code>, <code>func</code>, <code>void</code>, <code>struct</code>.</li>
+  <li><strong>Multiple execution paths</strong>: interpreter, bytecode VM (<code>--vm</code>), AOT C (<code>--aot-c</code>), WASM WAT (<code>--wasm</code>), disasm/verify, JIT scaffold.</li>
+  <li><strong>Effects/capabilities</strong>: typed <code>effects</code> + <code>needs/provide</code>.</li>
+  <li><strong>Zero-dep foundations</strong>: SHA3/SHAKE PQC builtins and TCP/UDP/DNS socket builtins (WinSock2/POSIX).</li>
+</ul>
+<h2 id="build">Build</h2>
+<p>Requires a <strong>C11 compiler</strong>.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">cmake -S . -B build
+cmake --build build
+# binary: build/alpha (Windows: build/alpha.exe)</code></pre></div>
+<p>Windows (MinGW-w64):</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">powershell</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-powershell" data-lang="powershell">powershell -ExecutionPolicy Bypass -File build.ps1</code></pre></div>
+<h2 id="run">Run</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">alpha path/to/program.alpha              # interpreter (default)
+alpha --vm path/to/program.alpha         # bytecode VM (subset)
+alpha --aot-c path/to/program.alpha out.c
+alpha --wasm path/to/program.alpha out.wat
+alpha --disasm path/to/program.alpha
+alpha --verify path/to/program.alpha
+alpha --check path/to/program.alpha
+alpha -e 'println(2 + 3);'
+alpha --repl
+alpha --version</code></pre></div>
+<h2 id="wasm-pqc-sockets">WASM / PQC / Sockets</h2>
+<ul>
+  <li><strong>WASM</strong>: <code>alpha --wasm program.alpha out.wat</code> (self-contained WAT subset). Demo: <code>web/index.html</code>.</li>
+  <li><strong>PQC (FIPS 202, zero-dep)</strong>: <code>sha3_256(str)</code>, <code>sha3_512(str)</code>, <code>shake256(str, out_len)</code>.</li>
+  <li><strong>Sockets (zero-dep)</strong>: <code>tcp_connect/listen/accept/send/recv/close</code>, <code>udp_socket/bind/sendto/recvfrom</code>, <code>dns_resolve</code>.</li>
+</ul>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">alpha</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-clike" data-lang="alpha">println(sha3_256("abc"));
+var fd = udp_socket();
+println(fd &gt;= 0);
+tcp_close(fd);</code></pre></div>
+<h2 id="testing">Testing</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">powershell</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-powershell" data-lang="powershell">powershell -ExecutionPolicy Bypass -File tests/run_tests.ps1 -Alpha .\build\alpha.exe</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">sh tests/run_tests.sh ./build/alpha</code></pre></div>
+<h2 id="documentation">Documentation</h2>
+<p>Source markdown lives at the repo root; regenerate the GitHub Pages site with:</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">powershell -ExecutionPolicy Bypass -File build_docs.ps1</code></pre></div>
+'@
 
 $frag_home = @'
 <section class="hero">
@@ -1171,7 +1227,7 @@ for ($pi = 0; $pi -lt $pages.Count; $pi++) {
   $toc = $null
   $footSrc = ''
   if ($p.hand) {
-    $fragMap = @{ home = $frag_home; cli = $frag_cli; samples = $frag_samples; testing = $frag_testing }
+    $fragMap = @{ home = $frag_home; cli = $frag_cli; samples = $frag_samples; testing = $frag_testing; 'getting-started' = $frag_getting_started }
     $body = $fragMap[$p.hand]
     if (-not $body) { $body = "<p>Missing embedded page: $($p.hand)</p>" }
     # handcrafted pages still get an "On this page" TOC and search headings

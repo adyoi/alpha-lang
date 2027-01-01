@@ -1,13 +1,16 @@
-<p align="center"><img src="docs/assets/logo.svg" alt="Alpha logo" width="120" height="120"></p>
+<p align="center">
+  <img src="logo.svg" alt="Alpha logo" width="120" height="120">
+</p>
 
 # Alpha
 
-<p align="center"><strong>A small, dependency-free C-like language in C11.</strong></p>
+
+**A small, dependency-free C-like language in C11.**
 
 Alpha is a small, C-like programming language with a tree-walking interpreter written in C11. The core is intentionally dependency-free and portable: C-familiar syntax, automatic memory, bounds-checked access, and explicit runtime errors.
 
-- Reference: [LANGUAGE.md](LANGUAGE.md) · [BUILTINS.md](BUILTINS.md) · [ASSUMPTIONS.md](ASSUMPTIONS.md) · [CHANGELOG.md](CHANGELOG.md)
-- Readiness: [PLATFORM_READINESS.md](PLATFORM_READINESS.md) · [PQC.md](PQC.md) · [SYSTEMS_READINESS.md](SYSTEMS_READINESS.md)
+- Reference: [LANGUAGE.md](LANGUAGE.md) | [BUILTINS.md](BUILTINS.md) | [ASSUMPTIONS.md](ASSUMPTIONS.md) | [CHANGELOG.md](CHANGELOG.md)
+- Readiness: [PLATFORM_READINESS.md](PLATFORM_READINESS.md) | [PQC.md](PQC.md) | [SYSTEMS_READINESS.md](SYSTEMS_READINESS.md)
 
 ```c
 int factorial(int n) {

@@ -505,6 +505,7 @@ typedef enum {
     B_SHA3_256, B_SHA3_512, B_SHAKE256,
     B_TCP_CONNECT, B_TCP_LISTEN, B_TCP_ACCEPT, B_TCP_SEND, B_TCP_RECV, B_TCP_CLOSE,
     B_UDP_SOCKET, B_UDP_BIND, B_UDP_SENDTO, B_UDP_RECVFROM, B_DNS_RESOLVE,
+    B_SLEEP_MS, B_CLOCK_MS,
     B_COUNT
 } BuiltinId;
 
@@ -785,6 +786,8 @@ static const BuiltinDef BUILTINS[] = {
     {"udp_sendto", B_UDP_SENDTO, 4},
     {"udp_recvfrom", B_UDP_RECVFROM, 2},
     {"dns_resolve", B_DNS_RESOLVE, 1},
+    {"sleep_ms", B_SLEEP_MS, 1},
+    {"clock_ms", B_CLOCK_MS, 0},
     {NULL, 0, 0}
 };
 
@@ -3179,6 +3182,26 @@ static Value call_builtin(Func *fn, Value *args, size_t n, int line) {
             char out[128]={0};
             if (alpha_resolve(host.as.string, out, (int)sizeof(out)) != 0) return make_nil();
             return make_string(arena_strdup(g_arena, out));
+        }
+        case B_SLEEP_MS: {
+            check_arity(fn->name, 1, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "sleep_ms() ms must be int");
+            long long ms = args[0].as.integer; if (ms < 0) ms = 0;
+#ifdef _WIN32
+            Sleep((DWORD)ms);
+#else
+            struct timespec ts; ts.tv_sec = (time_t)(ms / 1000); ts.tv_nsec = (long)((ms % 1000) * 1000000); nanosleep(&ts, NULL);
+#endif
+            return make_int(ms);
+        }
+        case B_CLOCK_MS: {
+            check_arity(fn->name, 0, n, line);
+#ifdef _WIN32
+            return make_int((long long)GetTickCount64());
+#else
+            struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
+            return make_int((long long)ts.tv_sec * 1000LL + (long long)ts.tv_nsec / 1000000LL);
+#endif
         }
         case B_EXIT: {
             check_arity(fn->name, 1, n, line);

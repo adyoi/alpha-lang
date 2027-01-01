@@ -112,8 +112,8 @@
   <div class="scrim" id="scrim" aria-hidden="true"></div>
   <main class="content" id="main">
     <article class="doc">
-<h1 id="alpha-systems-firmware-readiness-v01254">Alpha ΓÇö Systems / Firmware Readiness (v0.1.254+)</h1>
-<p><strong>Status:</strong> proposal (scope only ΓÇö no implementation yet) <strong>Target version:</strong> v0.1.254 (first systems release), with follow-ups through v0.1.255 <strong>Precedes:</strong> PQC bindings (FIPS 203/204/205) and algebraic data types <strong>Follows:</strong> WebAssembly target (v0.1.253) <strong>Directive:</strong> make Alpha ready for Kernel / Firmware / bare-metal development ("jadikan Alpha untuk ready untuk development Kernel, Firmware, etc")</p>
+<h1 id="alpha-systems-firmware-readiness-v01254">Alpha — Systems / Firmware Readiness (v0.1.254+)</h1>
+<p><strong>Status:</strong> proposal (scope only — no implementation yet) <strong>Target version:</strong> v0.1.254 (first systems release), with follow-ups through v0.1.255 <strong>Precedes:</strong> PQC bindings (FIPS 203/204/205) and algebraic data types <strong>Follows:</strong> WebAssembly target (v0.1.253) <strong>Directive:</strong> make Alpha ready for Kernel / Firmware / bare-metal development ("jadikan Alpha untuk ready untuk development Kernel, Firmware, etc")</p>
 <p>This document is a design scope, not an implementation. It fixes <em>what</em> the systems profile must provide and <em>where</em> it lives in the repo, so that v0.1.254 can be built and gated by tests. It deliberately writes no C; the C is written during implementation.</p>
 <hr>
 <h2 id="0-goals-non-goals">0. Goals / non-goals</h2>
@@ -137,14 +137,14 @@
 <h3 id="11-current-state-baseline">1.1 Current state (baseline)</h3>
 <ul>
 <li><code>int</code> is <strong>64-bit signed</strong> (<code>long long</code>) everywhere (lexer/parser/interp/VM/AOT).</li>
-<li>Overflow on <code>int</code> follows the host C compiler; signed overflow is UB in C but "wraps in practice" (<code>docs/LANGUAGE.md</code> ┬º2/┬º7, <code>docs/ASSUMPTIONS.md</code> ┬º3).</li>
-<li>No fixed-width types exist. C-compat aliases (<code>char</code>, <code>short</code>, <code>signed</code>, <code>unsigned</code>, <code>long</code>, <code>double</code>) are accepted as <strong>aliases/no-ops</strong> (<code>docs/LANGUAGE.md</code> ┬º1) ΓÇö they do not give width or semantics.</li>
-<li>Value slots are <strong>32 bytes</strong> with <code>kind + payload</code> (<code>i64/f64/ptr/len</code>); arrays carry a header (<code>items/len/cap</code>). <code>sizeof</code>/<code>_Alignof</code> report host sizes (<code>docs/LANGUAGE.md</code> ┬º5).</li>
+<li>Overflow on <code>int</code> follows the host C compiler; signed overflow is UB in C but "wraps in practice" (<code>docs/LANGUAGE.md</code> §2/§7, <code>docs/ASSUMPTIONS.md</code> §3).</li>
+<li>No fixed-width types exist. C-compat aliases (<code>char</code>, <code>short</code>, <code>signed</code>, <code>unsigned</code>, <code>long</code>, <code>double</code>) are accepted as <strong>aliases/no-ops</strong> (<code>docs/LANGUAGE.md</code> §1) — they do not give width or semantics.</li>
+<li>Value slots are <strong>32 bytes</strong> with <code>kind + payload</code> (<code>i64/f64/ptr/len</code>); arrays carry a header (<code>items/len/cap</code>). <code>sizeof</code>/<code>_Alignof</code> report host sizes (<code>docs/LANGUAGE.md</code> §5).</li>
 <li>Literals: decimal, hex <code>0x</code>, binary <code>0b</code>, octal <code>0o</code>, digit separators <code>_</code>, C11 suffixes <code>u/l/ll</code> (v0.1.47). Suffixes currently map to <code>int</code>/<code>long</code>.</li></ul>
 <h3 id="12-types-to-add">1.2 Types to add</h3>
 <p><code>u8, u16, u32, u64, i8, i16, i32, i64</code>. Sizes in bytes: 1/2/4/8. No padding, exact width, two's complement for signed (defined, not UB).</p>
 <h3 id="13-syntax-proposal">1.3 Syntax proposal</h3>
-<p>Primary form is <strong>Alpha-consistent</strong> with the existing <code>int x = 1;</code> style (no new <code>let</code> keyword ΓÇö <code>var</code> already means "inferred"; adding <code>let</code> would touch the reserved-word list for little gain). A TS-style annotation sugar is offered for <code>var</code>/<code>const</code> and desugars to the primary form.</p>
+<p>Primary form is <strong>Alpha-consistent</strong> with the existing <code>int x = 1;</code> style (no new <code>let</code> keyword — <code>var</code> already means "inferred"; adding <code>let</code> would touch the reserved-word list for little gain). A TS-style annotation sugar is offered for <code>var</code>/<code>const</code> and desugars to the primary form.</p>
 <div class="code-wrap"><div class="code-bar"><span class="code-lang">alpha</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-clike" data-lang="alpha">// primary (C-consistent, type prefix)
 u32  flags   = 0x0000_000F;
 u8   baud    = 115200;          // error if the literal does not fit u8
@@ -162,13 +162,13 @@ i64  now_ticks(void) { ... }
 </code></pre></div>
 <p>Notes:</p>
 <ul>
-<li><code>let</code> is <strong>not</strong> introduced in v0.1.254; if the user's <code>let x: u32 = 1;</code> preference must be honored exactly, add <code>let</code> as a pure alias for <code>var</code> with an optional <code>: Type</code> annotation ΓÇö decide in review, default = no <code>let</code>.</li>
+<li><code>let</code> is <strong>not</strong> introduced in v0.1.254; if the user's <code>let x: u32 = 1;</code> preference must be honored exactly, add <code>let</code> as a pure alias for <code>var</code> with an optional <code>: Type</code> annotation — decide in review, default = no <code>let</code>.</li>
 <li>Bare <code>u8 x;</code> (no initializer) is allowed (zero-valued), matching <code>int x;</code> semantics.</li>
 <li>C-compat aliases are <em>not</em> promoted to widths: <code>unsigned x</code> stays <code>int</code> unless the user writes <code>u32</code>. (Avoids silent width changes.)</li></ul>
 <h3 id="14-semantics">1.4 Semantics</h3>
 <ul>
 <li><strong>Default value:</strong> <code>0</code> (all integer widths). No float.</li>
-<li><strong>Assignment / passing / returning:</strong> same-width assignment is exact and lossless. Widening (<code>i8 -&gt; i32</code>) is implicit and value-preserving. <strong>Narrowing is never implicit</strong> (<code>i32 -&gt; u8</code> is an error) ΓÇö require an explicit conversion (see 1.5). This prevents the classic firmware bugs.</li>
+<li><strong>Assignment / passing / returning:</strong> same-width assignment is exact and lossless. Widening (<code>i8 -&gt; i32</code>) is implicit and value-preserving. <strong>Narrowing is never implicit</strong> (<code>i32 -&gt; u8</code> is an error) — require an explicit conversion (see 1.5). This prevents the classic firmware bugs.</li>
 <li><strong>Integer literal range:</strong> a literal that does not fit the declared width is a compile/parse-time error where the width is known at the declaration (<code>u8 baud = 115200;</code> -&gt; error). Out-of-range negative into unsigned is an error unless wrapped explicitly.</li>
 <li><strong>Truthiness:</strong> fixed-width ints use the same truthiness as <code>int</code> (0 falsey).</li>
 <li><strong>Equality/comparison:</strong> same width compares numerically; mixed signed/unsigned comparisons are <strong>errors</strong> (no silent sign-extension surprises) unless the user inserts an explicit conversion. Cross-width comparisons promote to the wider width with sign handled by a defined rule (signed vs unsigned of the same rank: compare as unsigned after a documented conversion).</li>
@@ -185,10 +185,10 @@ i64 c = i64(1.9);           // float -&gt; signed: truncate toward zero
 u8  d = 300 as u8;          // 44
 i32 e = u32(-1) as i32;     // -1 (bit-preserving reinterpretation)
 </code></pre></div>
-<p>Conversion rules (proposed, documented in <code>LANGUAGE.md</code> ┬º2):</p>
+<p>Conversion rules (proposed, documented in <code>LANGUAGE.md</code> §2):</p>
 <ul>
 <li><code>int</code> (64-bit signed) &lt;-&gt; fixed width: value conversion; narrowing truncates modulo the width; widening sign/zero-extends by signedness of the source. This is explicit-only (no implicit narrowing).</li>
-<li>float -&gt; integer: truncate toward zero (C cast semantics); if the value is NaN/out of range for the target, it is a <strong>runtime error</strong> in checked mode and wraps/ saturates per the profile (default: error for float-&gt;int out of range, because silent corruption is the enemy here ΓÇö see 5).</li>
+<li>float -&gt; integer: truncate toward zero (C cast semantics); if the value is NaN/out of range for the target, it is a <strong>runtime error</strong> in checked mode and wraps/ saturates per the profile (default: error for float-&gt;int out of range, because silent corruption is the enemy here — see 5).</li>
 <li>integer -&gt; float: exact if representable, else rounded (same as current int -&gt; float widening).</li>
 <li>bool -&gt; integer: <code>true</code> = 1, <code>false</code> = 0 (explicit conversion only).</li>
 <li>Reinterpretation (<code>as</code> same width, different signedness) is bit-preserving and never invokes runtime logic.</li></ul>
@@ -200,7 +200,7 @@ i32 e = u32(-1) as i32;     // -1 (bit-preserving reinterpretation)
 <h2 id="2-freestanding-aot">2. Freestanding AOT</h2>
 <h3 id="21-current-state-baseline">2.1 Current state (baseline)</h3>
 <ul>
-<li><code>--aot-c</code> (<code>src/aot.c</code>, <code>aot_emit_c</code>) emits <strong>self-contained C that embeds the bytecode and runs it in a small VM</strong> (opcodes 0ΓÇô64, <code>V</code> 32-byte value, <code>Arr</code> header, fixed <code>st[4096]</code>/<code>g[256]</code>/<code>HC[64]</code> arrays, frame arrays). It currently includes <code>&lt;stdio.h&gt; &lt;string.h&gt; &lt;stdlib.h&gt; &lt;math.h&gt; &lt;ctype.h&gt;</code> and uses libc <code>malloc/realloc/free/printf/fprintf/snprintf/exit/strlen/ memcpy/memset/sqrt/pow/fmod/toupper/tolower/isspace</code>.</li>
+<li><code>--aot-c</code> (<code>src/aot.c</code>, <code>aot_emit_c</code>) emits <strong>self-contained C that embeds the bytecode and runs it in a small VM</strong> (opcodes 0–64, <code>V</code> 32-byte value, <code>Arr</code> header, fixed <code>st[4096]</code>/<code>g[256]</code>/<code>HC[64]</code> arrays, frame arrays). It currently includes <code>&lt;stdio.h&gt; &lt;string.h&gt; &lt;stdlib.h&gt; &lt;math.h&gt; &lt;ctype.h&gt;</code> and uses libc <code>malloc/realloc/free/printf/fprintf/snprintf/exit/strlen/ memcpy/memset/sqrt/pow/fmod/toupper/tolower/isspace</code>.</li>
 <li>The VM subset (not a direct native codegen) is the engine; this is a <em>feature</em> for inspectability and portability, not a limitation to remove for v0.1.254.</li>
 <li>The WASM target (v0.1.253, <code>src/wasm.c</code>) also emits a bytecode-embedded VM but with <strong>host imports</strong> for I/O and math (<code>prim_int/prim_float/prim_str/ prim_nl/prim_err</code>, <code>fmt_float</code>, <code>f64_pow/f64_round/f64_rem</code> in <code>tests/wasm/run.js</code>). Freestanding AOT must let those imports become inlined/stubbed or memory accesses, depending on target.</li></ul>
 <h3 id="22-what-can-be-stripped-vs-what-must-remain">2.2 What can be stripped vs. what must remain</h3>
@@ -211,12 +211,12 @@ i32 e = u32(-1) as i32;     // -1 (bit-preserving reinterpretation)
 </thead>
 <tbody>
 <tr><td>libc headers</td><td><code>stdio/string/stdlib/math/ctype</code></td><td>Remove includes; provide <code>runtime/freestanding_runtime.[ch]</code></td></tr>
-<tr><td><code>malloc/realloc/free</code></td><td>used by builtins &amp; string alloc</td><td>Replace with owned allocator (bump/pool) per ┬º3; no libc heap</td></tr>
+<tr><td><code>malloc/realloc/free</code></td><td>used by builtins &amp; string alloc</td><td>Replace with owned allocator (bump/pool) per §3; no libc heap</td></tr>
 <tr><td><code>printf/fprintf/snprintf</code></td><td>output + error formatting</td><td>Replace with tiny formatter or direct <code>alpha_putc</code>/<code>alpha_write</code>; errors go to a panic sink, not stderr</td></tr>
 <tr><td><code>exit</code></td><td>error/unwind exit</td><td>Replace with <code>alpha_panic</code>/<code>alpha_exit</code> hook (never returns or longjmps to a fault handler)</td></tr>
 <tr><td><code>ctype</code> (<code>isspace</code>/<code>toupper</code>/<code>tolower</code>)</td><td>string builtins</td><td>Implement via explicit lookup/arithmetic (or a tiny table)</td></tr>
 <tr><td><code>math.h</code> (<code>sqrt/pow/fmod</code>)</td><td>float builtins</td><td>Keep only if the target has float math; otherwise provide soft-float stubs or gate float builtins behind a target flag. Do <strong>not</strong> pull in full libc math.</td></tr>
-<tr><td><code>memcpy/memset</code></td><td>many builtins</td><td>Provide small implementations (compiler builtins or runtime), aligned per ┬º3</td></tr>
+<tr><td><code>memcpy/memset</code></td><td>many builtins</td><td>Provide small implementations (compiler builtins or runtime), aligned per §3</td></tr>
 <tr><td>Fixed arrays <code>st/g/HC/fret/fbase/hbase</code></td><td>compile-time constants</td><td>Make <strong>configurable</strong> (macro/CLI) and place in a defined region; for kernel, static arrays or linker-script sections</td></tr>
 <tr><td><code>main(void)</code> / exit code</td><td><code>int main</code>, <code>EXIT_MAIN</code></td><td>Provide <code>alpha_kernel_entry()</code> (returns int or void) and a startup stub; exit-code semantics change for firmware (no process exit; reset/halt instead)</td></tr>
 <tr><td>VM stack overflow</td><td>fixed <code>st[4096]</code></td><td>Keep fixed but configurable; optional bounds check -&gt; panic (already error-prone; make it a panic, not silent wrap)</td></tr>
@@ -224,11 +224,11 @@ i32 e = u32(-1) as i32;     // -1 (bit-preserving reinterpretation)
 </table>
 <p><strong>Must remain (the runtime contract):</strong></p>
 <ol>
-<li><strong>Allocator</strong> (owned; ┬º3) + optional <code>alpha_alloc_free</code>/<code>alpha_reset</code>.</li>
-<li><strong>Panic / abort path</strong> with a message sink (<code>alpha_panic</code>) that the target maps to a trap/bailout ΓÇö no libc <code>exit</code>.</li>
+<li><strong>Allocator</strong> (owned; §3) + optional <code>alpha_alloc_free</code>/<code>alpha_reset</code>.</li>
+<li><strong>Panic / abort path</strong> with a message sink (<code>alpha_panic</code>) that the target maps to a trap/bailout — no libc <code>exit</code>.</li>
 <li><strong>Minimal I/O</strong>: <code>alpha_putc</code>/<code>alpha_write</code> to the target's console/UART/ semihosting; optional formatted output built on top. These are the <em>only</em> host touches (like the WASM <code>prim_*</code> imports, but inlined/stubbed).</li>
 <li>**<code>memcpy/memset</code>** (or rely on compiler builtins).</li>
-<li>The <strong>VM/engine + Value/Arr runtime</strong> unchanged in spirit (bytecode-embedded, inspectable) ΓÇö v0.1.254 keeps the VM and swaps its <em>runtime leaves</em>.</li></ol>
+<li>The <strong>VM/engine + Value/Arr runtime</strong> unchanged in spirit (bytecode-embedded, inspectable) — v0.1.254 keeps the VM and swaps its <em>runtime leaves</em>.</li></ol>
 <h3 id="23-design-decision-to-lock-in">2.3 Design decision to lock in</h3>
 <ul>
 <li><strong>VM-mode freestanding (default for v0.1.254).</strong> Reuse the existing bytecode-embedded VM; replace only the libc leaves (allocator, I/O, panic, math). Rationale: zero new codegen risk, keeps the four-engine inspectability story, and the VM is already portable. A <strong>direct-native AOT</strong> (no VM) is a later optimization (v0.1.255+), not a prerequisite.</li>
@@ -236,13 +236,13 @@ i32 e = u32(-1) as i32;     // -1 (bit-preserving reinterpretation)
 <h3 id="24-entry-point-startup">2.4 Entry point &amp; startup</h3>
 <ul>
 <li>Define a firmware entry that the target startup calls: <code>int alpha_kernel_entry(void)</code> (or <code>void</code> with a <code>halt</code> on return).</li>
-<li>Top-level Alpha statements run before it (or the entry is the only thing that runs) ΓÇö pick one in the scope doc's open questions; default: same as host (top-level then entry), with a freestanding <code>main</code> shim that calls the entry and then halts/returns.</li>
+<li>Top-level Alpha statements run before it (or the entry is the only thing that runs) — pick one in the scope doc's open questions; default: same as host (top-level then entry), with a freestanding <code>main</code> shim that calls the entry and then halts/returns.</li>
 <li><code>exit(code)</code> in freestanding maps to <code>alpha_exit</code> (halt/reset) or is an error; document the mapping.</li></ul>
 <hr>
 <h2 id="3-memory-model">3. Memory model</h2>
 <h3 id="31-current-state-baseline">3.1 Current state (baseline)</h3>
 <ul>
-<li><strong>Interpreter:</strong> arena (<code>src/arena.c</code>) ΓÇö 8192-byte blocks, 16-byte alignment, freed once at exit (<code>arena_free_all</code>). No GC, no manual <code>free</code> in Alpha source.</li>
+<li><strong>Interpreter:</strong> arena (<code>src/arena.c</code>) — 8192-byte blocks, 16-byte alignment, freed once at exit (<code>arena_free_all</code>). No GC, no manual <code>free</code> in Alpha source.</li>
 <li><strong>AOT-C / VM:</strong> libc <code>malloc/realloc/free</code> per builtin/string (not an arena); arrays are <code>Arr{items, len, cap}</code> (24-byte header) of 32-byte <code>V</code> slots; strings are <code>malloc</code>'d C strings.</li>
 <li>No raw pointers, no null deref in Alpha source; <code>null</code> is not dereferenceable.</li>
 <li>Alignment: arena 16; <code>V</code> needs 8 (i64/double/ptr); <code>Arr</code> 8.</li></ul>
@@ -250,9 +250,9 @@ i32 e = u32(-1) as i32;     // -1 (bit-preserving reinterpretation)
 <ul>
 <li><strong>No GC</strong> (already true). <strong>No ownership/borrowing</strong> in v0.1.254.</li>
 <li><ul>
-<li><code>alpha_alloc(size)</code> ΓÇö bump allocator from a static region or a pool; returns aligned pointer; <strong>no free</strong> (or free = no-op) by default for firmware.</li>
-<li><code>alpha_alloc_free(p)</code> ΓÇö no-op for bump; real free only if a pool is used (opt-in).</li>
-<li><code>alpha_reset()</code> ΓÇö reset the bump pointer for periodic/task scopes (bounded, documented as "free everything since last reset").</li>
+<li><code>alpha_alloc(size)</code> — bump allocator from a static region or a pool; returns aligned pointer; <strong>no free</strong> (or free = no-op) by default for firmware.</li>
+<li><code>alpha_alloc_free(p)</code> — no-op for bump; real free only if a pool is used (opt-in).</li>
+<li><code>alpha_reset()</code> — reset the bump pointer for periodic/task scopes (bounded, documented as "free everything since last reset").</li>
 <li>Optional <strong>static buffers</strong>: Alpha <code>static</code>/global arrays live in <code>.bss</code>/ <code>.data</code> via the C emitter; no heap needed for them.</li></ul>
 </li>
 <li><strong>Address spaces / memory map</strong> (documented, not enforced by the language in v0.1.254): flash/ROM (read-only), RAM data+bss, stack, heap/region. The emitter places globals/static data in the appropriate section; the link script (target-supplied) defines the regions. Alpha does not invent a linker script.</li>
@@ -261,24 +261,24 @@ i32 e = u32(-1) as i32;     // -1 (bit-preserving reinterpretation)
 <li><code>u8/i8</code>: 1; <code>u16/i16</code>: 2; <code>u32/i32</code>: 4; <code>u64/i64</code>: 8 (natural).</li>
 <li><code>V</code> slots: 8 (must hold i64/double/ptr); arrays of <code>V</code> aligned to 8.</li>
 <li><code>Arr</code> header: 8; <code>alpha_alloc</code> returns 8-aligned (or 16 for the arena path).</li>
-<li>Struct fields: C-style natural alignment (<code>docs/LANGUAGE.md</code> ┬º5 already reports host <code>StructValue</code> size/align).</li>
-<li>Mismatched/under-aligned accesses are a runtime error (or a compile error when statically known) ΓÇö never silent corruption.</li></ul>
+<li>Struct fields: C-style natural alignment (<code>docs/LANGUAGE.md</code> §5 already reports host <code>StructValue</code> size/align).</li>
+<li>Mismatched/under-aligned accesses are a runtime error (or a compile error when statically known) — never silent corruption.</li></ul>
 </li>
 <li><strong>No GC, no hidden allocation</strong> in expressions where avoidable: builtins that allocate (e.g. <code>push</code> growth, string concat, <code>range</code>) are documented as allocating; firmware targets should prefer fixed-size/static patterns and the docs will flag allocating builtins.</li></ul>
 <h3 id="33-runtime-surface-to-add-runtimefreestandingruntimech">3.3 Runtime surface to add (<code>runtime/freestanding_runtime.[ch]</code>)</h3>
 <p>Propose (no C yet): <code>alpha_alloc</code>, <code>alpha_alloc_free</code>, <code>alpha_reset</code>, <code>alpha_putc</code>, <code>alpha_write</code>, <code>alpha_panic</code>, <code>alpha_exit</code>, <code>alpha_memcpy</code>, <code>alpha_memset</code>, <code>alpha_now</code>/<code>alpha_ticks</code> (timing stub, target-supplied), <code>alpha_*_ioctl</code>/driver hooks (target-supplied). These are the only host boundary in freestanding mode; everything else is in Alpha/the emitted VM.</p>
 <hr>
 <h2 id="4-unsigned-semantics">4. Unsigned semantics</h2>
-<p>Currently <code>int</code> is signed 64-bit; <code>/</code> truncates toward zero, <code>%</code> is integer (C sign-of-dividend), division/modulo by zero is a runtime error (<code>docs/ASSUMPTIONS.md</code> ┬º3). For fixed-width unsigned, define explicitly:</p>
+<p>Currently <code>int</code> is signed 64-bit; <code>/</code> truncates toward zero, <code>%</code> is integer (C sign-of-dividend), division/modulo by zero is a runtime error (<code>docs/ASSUMPTIONS.md</code> §3). For fixed-width unsigned, define explicitly:</p>
 <ul>
 <li>**<code>/</code>, <code>%</code> (unsigned):** unsigned division/modulo; result in <code>[0, b-1]</code> for <code>%</code>; no sign handling. Division/modulo by zero is a <strong>runtime error</strong> (same as signed; never UB).</li>
 <li><ul>
 <li>Unsigned <code>&lt;&lt;</code>: shift left, low bits zero; <code>&gt;&gt;</code>: <strong>logical</strong> (zero-fill).</li>
-<li>Signed <code>&gt;&gt;</code>: <strong>arithmetic</strong> (sign-fill) ΓÇö define explicitly (C leaves it implementation-defined; Alpha picks arithmetic for determinism).</li>
+<li>Signed <code>&gt;&gt;</code>: <strong>arithmetic</strong> (sign-fill) — define explicitly (C leaves it implementation-defined; Alpha picks arithmetic for determinism).</li>
 <li>Signed <code>&lt;&lt;</code>: defined as modular/wrapping for fixed-width (no UB), matching the unsigned shift modulo 2^N.</li>
 <li><strong>Shift count &gt;= width:</strong> currently C UB; Alpha must define. Proposal: <strong>runtime error</strong> by default (safe), with a <code>--shift-mask</code> profile option to mask to <code>width-1</code> (x86-style) for targets that need it. Document both; default = error.</li></ul>
 </li>
-<li><strong>Comparisons:</strong> <code>u32 a &lt; u32 b</code> is unsigned. Mixed signed/unsigned comparisons are errors (┬º1.4) to avoid implicit conversions; use explicit <code>as</code>/conversion.</li>
+<li><strong>Comparisons:</strong> <code>u32 a &lt; u32 b</code> is unsigned. Mixed signed/unsigned comparisons are errors (§1.4) to avoid implicit conversions; use explicit <code>as</code>/conversion.</li>
 <li><strong>Constants:</strong> expose width limits, e.g. <code>U8_MAX</code>, <code>U16_MAX</code>, ..., <code>I8_MIN</code>, ... (or <code>limits.u8.max</code> style), plus <code>sizeof</code>/<code>_Alignof</code>. Add to <code>BUILTINS.md</code>/docs.</li>
 <li><strong>Division/modulo edge:</strong> <code>INT64_MIN / -1</code> and <code>INT64_MIN % -1</code> overflow (UB in C). For fixed-width, define as wrapping (<code>u64</code> fine; <code>i64</code> wraps to <code>INT64_MIN</code> / <code>0</code>) in wrap mode, and panics in checked mode. Document.</li></ul>
 <p>Examples (expected, to be pinned by tests):</p>
@@ -295,20 +295,20 @@ u8  f = 1 &gt;&gt; 1;          // 0
 <li><strong>Current:</strong> <code>int</code> overflow follows host C; signed overflow is UB in C but "wraps in practice" (<code>docs/LANGUAGE.md</code>, <code>docs/ASSUMPTIONS.md</code>). Not trapped.</li>
 <li><ul>
 <li><strong>Fixed-width unsigned:</strong> wraps mod 2^N (well-defined, always).</li>
-<li><strong>Fixed-width signed:</strong> <strong>wraps mod 2^N by default</strong> (define two's complement; the emitted C must avoid UB ΓÇö use unsigned intermediates or <code>-fwrapv</code>/manual ops). This removes the "wraps in practice" ambiguity.</li>
+<li><strong>Fixed-width signed:</strong> <strong>wraps mod 2^N by default</strong> (define two's complement; the emitted C must avoid UB — use unsigned intermediates or <code>-fwrapv</code>/manual ops). This removes the "wraps in practice" ambiguity.</li>
 <li>**Legacy <code>int</code> (64-bit signed):** keep current behavior (host C) for backwards compatibility, but document that it is <em>not</em> guaranteed and recommend fixed-width in firmware. (Do not silently change existing tests.)</li>
 <li><ul>
 <li>Operators or builtins: <code>+?</code>, <code>-?</code>, <code>*?</code> (or a <code>checked</code> context) that <strong>panic/abort</strong> (via <code>alpha_panic</code>) on overflow instead of wrapping.</li>
 <li>A compile-time/pragma switch, e.g. <code>--checked</code> or a pragma, applied to a translation unit/function; per-site opt-in preferred so existing code compiles unchanged.</li>
 <li>Checked division/modulo: also catch <code>INT_MIN / -1</code>, divide by zero, and float-&gt;int out-of-range/NaN (see 1.5).</li></ul>
 </li>
-<li><strong>Float overflow/Inf/NaN:</strong> keep current (runtime errors for <code>/0.0</code> per ASSUMPTIONS; float overflow to inf is host-dependent ΓÇö document and optionally gate in checked mode).</li></ul>
+<li><strong>Float overflow/Inf/NaN:</strong> keep current (runtime errors for <code>/0.0</code> per ASSUMPTIONS; float overflow to inf is host-dependent — document and optionally gate in checked mode).</li></ul>
 </li>
-<li><strong>Configuration:</strong> a "profile" concept ΓÇö <code>host</code> (current), <code>firmware-wrap</code> (default for fixed-width: wrap), <code>firmware-checked</code> (checked arithmetic), selectable via CLI/build flag and recorded in emitted C comments/metadata so the build is reproducible. Do not change defaults for existing <code>int</code> code.</li></ul>
+<li><strong>Configuration:</strong> a "profile" concept — <code>host</code> (current), <code>firmware-wrap</code> (default for fixed-width: wrap), <code>firmware-checked</code> (checked arithmetic), selectable via CLI/build flag and recorded in emitted C comments/metadata so the build is reproducible. Do not change defaults for existing <code>int</code> code.</li></ul>
 <hr>
 <h2 id="6-new-test-structure">6. New test structure</h2>
 <p>Current harness (<code>tests/run_tests.sh</code> / <code>run_tests.ps1</code>, wired into CTest via <code>CMakeLists.txt</code>): <code>tests/valid/NNN_*.alpha</code> + <code>.expected</code> (stdout golden; <code>*_vm</code> runs under <code>--vm</code>), <code>tests/invalid/NNN_*.alpha</code> + <code>.expected_msg</code> (stderr substring). WASM: <code>tests/wasm/run.js</code> (Node). CONTRIBUTING gates on the suite + version bump + CHANGELOG + docs rebuild.</p>
-<p>Proposed addition ΓÇö a <code>tests/systems/</code> suite (runner <code>tests/systems/run.sh</code> / <code>.ps1</code>, plus a CTest registration):</p>
+<p>Proposed addition — a <code>tests/systems/</code> suite (runner <code>tests/systems/run.sh</code> / <code>.ps1</code>, plus a CTest registration):</p>
 <ul>
 <li><ul>
 <li>fixed-width literals/defaults/round-trips (<code>u8/u16/u32/u64/i8/i16/i32/i64</code>);</li>
@@ -320,18 +320,18 @@ u8  f = 1 &gt;&gt; 1;          // 0
 </li>
 <li><ul>
 <li>out-of-range literal into narrow width (e.g. <code>u8 x = 300;</code>);</li>
-<li>implicit narrowing (<code>i32 -&gt; u8</code> assignment) if it is an error per ┬º1.4;</li>
+<li>implicit narrowing (<code>i32 -&gt; u8</code> assignment) if it is an error per §1.4;</li>
 <li>shift count &gt;= width (default error mode);</li>
 <li>unchecked narrowing/float-&gt;int out-of-range in checked mode;</li>
 <li>division/modulo by zero on fixed width (already covered generally; add fixed-width twins).</li></ul>
 </li>
 <li><ul>
 <li>emit freestanding C (<code>--aot-freestanding</code>), compile with <code>-ffreestanding -nostdlib</code> (or the documented recipe) and link the runtime + shim; assert it builds and runs;</li>
-<li>assert the emitted C <strong>does not</strong> include <code>&lt;stdio.h&gt;/&lt;stdlib.h&gt;/...</code> and does not call libc <code>malloc/printf/exit</code> (grep the emitted C) ΓÇö a cheap "no libc" regression test;</li>
+<li>assert the emitted C <strong>does not</strong> include <code>&lt;stdio.h&gt;/&lt;stdlib.h&gt;/...</code> and does not call libc <code>malloc/printf/exit</code> (grep the emitted C) — a cheap "no libc" regression test;</li>
 <li>optional: run on <code>qemu-system-&lt;target&gt;</code> if available (not required for CI; guard with <code>which qemu-system-*</code>).</li></ul>
 </li>
 <li><ol>
-<li>Numeric semantics match ┬º1.4/┬º4/┬º5 exactly (wrap/shift/unsigned divmod/ conversions) on the **interpreter, VM (<code>--vm</code>), and AOT-C** where supported ΓÇö parity, per CONTRIBUTING rule 3 (message parity).</li>
+<li>Numeric semantics match §1.4/§4/§5 exactly (wrap/shift/unsigned divmod/ conversions) on the **interpreter, VM (<code>--vm</code>), and AOT-C** where supported — parity, per CONTRIBUTING rule 3 (message parity).</li>
 <li>Freestanding build succeeds and is libc-free (grep/inspection) and runs via the shim with correct output/exit code.</li>
 <li>Deterministic output (no ASLR/time dependence); <code>alpha_now</code>/<code>alpha_ticks</code> not asserted to specific values.</li>
 <li>Panic/abort path produces the expected message and non-zero exit.</li>
@@ -342,24 +342,24 @@ u8  f = 1 &gt;&gt; 1;          // 0
 <h2 id="7-documentation">7. Documentation</h2>
 <p>New/updated files (all under <code>docs/</code> unless noted):</p>
 <ul>
-<li>**<code>docs/SYSTEMS_READINESS.md</code>** ΓÇö this scope doc; on implementation, promote to the reference ("Systems profile: freestanding AOT, fixed-width integers, memory model, overflow policy, testing").</li>
+<li>**<code>docs/SYSTEMS_READINESS.md</code>** — this scope doc; on implementation, promote to the reference ("Systems profile: freestanding AOT, fixed-width integers, memory model, overflow policy, testing").</li>
 <li><ul>
-<li>┬º2 Types: add fixed-width table (size/align/default), conversion rules, narrowing-is-error, <code>as</code>/conversion functions.</li>
-<li>┬º3 Expressions: unsigned shifts/division/modulo semantics, shift-count rule, overflow/wrapping operators and checked mode; <code>INT_MIN/-1</code>.</li>
-<li>┬º7 Memory &amp; safety: systems memory model (┬º3.2), allocating builtins, freestanding entry/exit mapping.</li>
-<li>┬º9/CLI: <code>--aot-freestanding</code>, firmware entry, profiles (<code>host</code>/ <code>firmware-wrap</code>/<code>firmware-checked</code>).</li>
-<li>┬º10 Grammar: fixed-width types, conversion syntax, annotation sugar.</li>
-<li>┬º8 Errors: new messages (narrowing, shift count, checked overflow, freestanding panic).</li>
+<li>§2 Types: add fixed-width table (size/align/default), conversion rules, narrowing-is-error, <code>as</code>/conversion functions.</li>
+<li>§3 Expressions: unsigned shifts/division/modulo semantics, shift-count rule, overflow/wrapping operators and checked mode; <code>INT_MIN/-1</code>.</li>
+<li>§7 Memory &amp; safety: systems memory model (§3.2), allocating builtins, freestanding entry/exit mapping.</li>
+<li>§9/CLI: <code>--aot-freestanding</code>, firmware entry, profiles (<code>host</code>/ <code>firmware-wrap</code>/<code>firmware-checked</code>).</li>
+<li>§10 Grammar: fixed-width types, conversion syntax, annotation sugar.</li>
+<li>§8 Errors: new messages (narrowing, shift count, checked overflow, freestanding panic).</li>
 <li>Add a short "Freestanding / firmware" subsection cross-linking this doc.</li></ul>
 </li>
 <li>**<code>docs/BUILTINS.md</code>**: add conversion helpers (<code>to_u8/...</code>, <code>as</code> notes), width predicates (if adopted), limits constants (<code>U8_MAX</code>, ...), <code>alpha_*</code> runtime contract (freestanding), and note which are freestanding-safe.</li>
-<li>**<code>docs/ASSUMPTIONS.md</code>**: new ┬º"Systems profile assumptions": freestanding (no libc), VM-mode default, fixed-width wrap default + checked opt-in, shift-count error default, no GC/no ownership in v0.1.254, test shim approach.</li>
+<li>**<code>docs/ASSUMPTIONS.md</code>**: new §"Systems profile assumptions": freestanding (no libc), VM-mode default, fixed-width wrap default + checked opt-in, shift-count error default, no GC/no ownership in v0.1.254, test shim approach.</li>
 <li>**<code>docs/COMPILER_VM_ROADMAP.md</code>**: add a "Systems / Freestanding AOT (v0.1.254)" phase before PQC; note WASM host-import vs freestanding-inlined contrast; keep "no LLVM/cargo" and "no hand-rolled crypto".</li>
 <li>**<code>README.md</code>**: mention systems readiness, the new CLI flag, <code>tests/systems/</code>, and that firmware targets link an owned runtime (zero deps).</li>
 <li>**<code>docs/CHANGELOG.md</code>**: add <code>## [0.1.254]</code> entry (Keep-a-Changelog) when implemented (CONTRIBUTING rule 4); bump <code>src/version.h</code> and <code>CMakeLists.txt</code>.</li>
 <li><strong>Docs site</strong>: <code>docs/build_docs.ps1</code> picks up new/edited md; update <code>docs/pages/</code> fragments (testing/cli) to describe <code>tests/systems/</code> and the freestanding flag (CONTRIBUTING rule 5: regenerate with <code>powershell -ExecutionPolicy Bypass -File docs\build_docs.ps1</code>).</li>
 <li>**<code>CONTRIBUTING.md</code>**: add a release-checklist item for the systems suite (<code>tests/systems/run.sh</code> green + freestanding "no libc" grep) and note the profile flag/version bump.</li>
-<li>Optional: <code>docs/LIBRARIES.md</code> ΓÇö note that pure-Alpa helpers remain valid, but OS/network/crypto need target bindings; firmware drivers are host stubs.</li></ul>
+<li>Optional: <code>docs/LIBRARIES.md</code> — note that pure-Alpa helpers remain valid, but OS/network/crypto need target bindings; firmware drivers are host stubs.</li></ul>
 <hr>
 <h2 id="8-sequencing-milestones">8. Sequencing / milestones</h2>
 <table>
@@ -368,11 +368,11 @@ u8  f = 1 &gt;&gt; 1;          // 0
 </tr>
 </thead>
 <tbody>
-<tr><td>M0 ΓÇö scope &amp; skeleton</td><td>v0.1.254 (this doc)</td><td>Freeze types/semantics/profiles; add <code>tests/systems/</code> scaffolding + runner; no language change yet</td><td>Doc reviewed; runner runs empty suite</td></tr>
-<tr><td>M1 ΓÇö fixed-width types</td><td>v0.1.254</td><td><code>u8..u64/i8..i64</code>, conversions, literal range, narrowing-error; interpreter + VM parity; goldens</td><td><code>tests/systems/valid</code>+<code>invalid</code> green; <code>--vm</code> parity</td></tr>
-<tr><td>M2 ΓÇö freestanding AOT</td><td>v0.1.254/255</td><td><code>--aot-freestanding</code>, owned runtime (allocator/IO/panic/mem), libc-free build; host shim; "no libc" grep</td><td>Freestanding build+run green; grep passes</td></tr>
-<tr><td>M3 ΓÇö overflow profiles &amp; unsigned polish</td><td>v0.1.255</td><td>Wrap default (fixed-width), checked operators/flag, shift-count policy, limits constants</td><td>M1/M2 still green; checked-mode tests green</td></tr>
-<tr><td>M4 ΓÇö docs &amp; site</td><td>with M1ΓÇôM3</td><td>Promote scope to reference; regenerate site; CHANGELOG/version</td><td>Site builds; CONTRIBUTING checklist</td></tr>
+<tr><td>M0 — scope &amp; skeleton</td><td>v0.1.254 (this doc)</td><td>Freeze types/semantics/profiles; add <code>tests/systems/</code> scaffolding + runner; no language change yet</td><td>Doc reviewed; runner runs empty suite</td></tr>
+<tr><td>M1 — fixed-width types</td><td>v0.1.254</td><td><code>u8..u64/i8..i64</code>, conversions, literal range, narrowing-error; interpreter + VM parity; goldens</td><td><code>tests/systems/valid</code>+<code>invalid</code> green; <code>--vm</code> parity</td></tr>
+<tr><td>M2 — freestanding AOT</td><td>v0.1.254/255</td><td><code>--aot-freestanding</code>, owned runtime (allocator/IO/panic/mem), libc-free build; host shim; "no libc" grep</td><td>Freestanding build+run green; grep passes</td></tr>
+<tr><td>M3 — overflow profiles &amp; unsigned polish</td><td>v0.1.255</td><td>Wrap default (fixed-width), checked operators/flag, shift-count policy, limits constants</td><td>M1/M2 still green; checked-mode tests green</td></tr>
+<tr><td>M4 — docs &amp; site</td><td>with M1–M3</td><td>Promote scope to reference; regenerate site; CHANGELOG/version</td><td>Site builds; CONTRIBUTING checklist</td></tr>
 </tbody>
 </table>
 <p>(PQC and ADT/pattern-matching remain later, per <code>COMPILER_VM_ROADMAP.md</code>.)</p>
@@ -391,7 +391,7 @@ u8  f = 1 &gt;&gt; 1;          // 0
 <ul>
 <li>Fixed-width types parse, typecheck (shallow, as existing), and run on interpreter + VM with matching goldens; narrowing/out-of-range are errors.</li>
 <li><code>--aot-freestanding</code> emits libc-free C that builds with <code>-ffreestanding -nostdlib</code> against the owned runtime and runs via the host shim with correct output/exit code; the "no libc" grep passes.</li>
-<li>Wrap default and checked-mode semantics pinned by tests; unsigned divmod/ shifts per ┬º4; <code>INT_MIN/-1</code> defined.</li>
+<li>Wrap default and checked-mode semantics pinned by tests; unsigned divmod/ shifts per §4; <code>INT_MIN/-1</code> defined.</li>
 <li><code>tests/systems/</code> integrated with <code>run_tests.sh</code>/<code>run_tests.ps1</code>/CTest and CONTRIBUTING checklist; docs updated; CHANGELOG/version bumped; site rebuilt.</li>
 <li>Zero dependencies preserved; no LLVM/crypto changes.</li></ul>
 

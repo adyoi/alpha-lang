@@ -11,7 +11,7 @@
   function apply(t) {
     root.setAttribute('data-theme', t);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0f1115' : '#ffffff');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0b0b0b' : '#ffffff');
     try { localStorage.setItem('alpha-theme', t); } catch (e) {}
     if (btn) {
       btn.innerHTML = (t === 'dark' ? SUN : MOON);
