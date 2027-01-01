@@ -508,7 +508,7 @@ typedef enum {
     B_TCP_CONNECT, B_TCP_LISTEN, B_TCP_ACCEPT, B_TCP_SEND, B_TCP_RECV, B_TCP_CLOSE,
     B_UDP_SOCKET, B_UDP_BIND, B_UDP_SENDTO, B_UDP_RECVFROM, B_DNS_RESOLVE,
     B_SLEEP_MS, B_CLOCK_MS,
-    B_C_OPEN, B_C_CLOSE, B_C_SYM, B_C_CALL_INT, B_C_CALL_DOUBLE, B_C_CALL_STRING, B_C_DLERROR,
+    B_C_OPEN, B_C_CLOSE, B_C_SYM, B_C_CALL_INT, B_C_CALL_DOUBLE, B_C_CALL_STRING, B_C_DLERROR, B_C_CALL,
     B_ENV,
     B_PROC_RUN, B_PROC_SPAWN, B_PROC_WAIT, B_PROC_POLL,
     B_COUNT
@@ -800,6 +800,7 @@ static const BuiltinDef BUILTINS[] = {
     {"c_call_double", B_C_CALL_DOUBLE, -1},
     {"c_call_string", B_C_CALL_STRING, 2},
     {"c_dlerror", B_C_DLERROR, 0},
+    {"c_call", B_C_CALL, -1},
     {"env", B_ENV, 1},
     {"proc_run", B_PROC_RUN, 1},
     {"proc_spawn", B_PROC_SPAWN, 1},
@@ -3274,6 +3275,26 @@ static Value call_builtin(Func *fn, Value *args, size_t n, int line) {
             check_arity(fn->name, 0, n, line);
             const char* e = alpha_dl_error();
             return make_string(arena_strdup(g_arena, e ? e : ""));
+        }
+        case B_C_CALL: {
+            if (n < 2) rt_error(line, "c_call() expects (sig, sym, ...args)");
+            Value sig = require_string("c_call", args[0], line);
+            if (args[1].kind != VAL_INT) rt_error(line, "c_call() expects int symbol handle");
+            const char* s = sig.as.string ? sig.as.string : "";
+            char ret = s[0] ? s[0] : 'v';
+            const char* a = (s[0] && s[1]) ? s+1 : "";
+            size_t ai = 0;
+            long long ia[6]={0,0,0,0,0,0}; double da[4]={0,0,0,0}; const char* sa = NULL;
+            for (size_t i=2;i<n;i++){
+                char k = a[ai] ? a[ai] : 'i'; ai++;
+                if (k=='s'){ if(args[i].kind!=VAL_STRING) rt_error(line,"c_call() arg %zu expects string", i-1); sa = args[i].as.string; ia[0]=(long long)(intptr_t)sa; }
+                else if (k=='d'){ double dv = (args[i].kind==VAL_FLOAT)?args[i].as.number: (args[i].kind==VAL_INT)?(double)args[i].as.integer:0.0; if(ai-1 < 4) da[ai-1]=dv; }
+                else { long long iv = (args[i].kind==VAL_INT)?args[i].as.integer:(args[i].kind==VAL_BOOL)?(args[i].as.boolean?1:0):(args[i].kind==VAL_FLOAT)?(long long)args[i].as.number:(args[i].kind==VAL_STRING)?(long long)(intptr_t)args[i].as.string:0; if(ai-1 < 6) ia[ai-1]=iv; }
+            }
+            if (ret=='d') return make_float(alpha_ffi_call_double((void*)(intptr_t)args[1].as.integer, da[0],da[1],da[2],da[3]));
+            if (ret=='s') { const char* r = alpha_ffi_call_string((void*)(intptr_t)args[1].as.integer, sa?sa:""); return make_string(arena_strdup(g_arena, r?r:"")); }
+            /* i or v */
+            { long long r = alpha_ffi_call_int((void*)(intptr_t)args[1].as.integer, ia[0],ia[1],ia[2],ia[3],ia[4],ia[5]); if(ret=='v') return make_nil(); return make_int(r); }
         }
         case B_ENV: {
             check_arity(fn->name, 1, n, line);

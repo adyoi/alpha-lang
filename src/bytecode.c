@@ -199,7 +199,7 @@ void chunk_disasm(const Chunk *c, const char *name) {
                     "udp_socket", "udp_bind", "udp_sendto", "udp_recvfrom", "dns_resolve",
                     "sleep_ms", "clock_ms",
                     "c_open", "c_close", "c_sym", "c_call_int", "c_call_double", "c_call_string", "c_dlerror",
-                    "env", "proc_run", "proc_spawn", "proc_wait", "proc_poll"};
+                    "env", "proc_run", "proc_spawn", "proc_wait", "proc_poll", "c_call"};
                 uint8_t id = c->code[off + 1];
                 uint8_t argc = c->code[off + 2];
                 printf("%-16s %4u %s argc=%u\n", "BC_OP_BUILTIN", id,

@@ -1497,6 +1497,21 @@ static int vm_builtin(VM *vm, uint8_t id, uint8_t argc) {
         case BC_B_C_DLERROR: {
             const char* e = alpha_dl_error(); vm->sp-=argc; push(vm,str_val(e?e:"")); return 0;
         }
+        case BC_B_C_CALL: {
+            if (argc < 2 || args[0].kind != VAL_STRING || args[1].kind != VAL_INT) { VM_BUILTIN_FAIL("c_call expects (sig, sym, ...)") }
+            const char* sig = args[0].as.string ? args[0].as.string : "";
+            char ret = sig[0] ? sig[0] : 'v';
+            const char* asig = (sig[0] && sig[1]) ? sig+1 : "";
+            size_t ai=0; long long ia[6]={0,0,0,0,0,0}; double da[4]={0,0,0,0}; const char* sa=NULL;
+            for(size_t i=2;i<argc;i++){ char k = asig[ai]?asig[ai]:'i'; ai++;
+                if(k=='s'){ sa = (args[i].kind==VAL_STRING)?args[i].as.string:""; ia[0]=(long long)(intptr_t)sa; }
+                else if(k=='d'){ double dv = (args[i].kind==VAL_FLOAT)?args[i].as.number:(args[i].kind==VAL_INT)?(double)args[i].as.integer:0.0; if(ai-1<4) da[ai-1]=dv; }
+                else { long long iv=(args[i].kind==VAL_INT)?args[i].as.integer:(args[i].kind==VAL_BOOL)?(args[i].as.boolean?1:0):(args[i].kind==VAL_FLOAT)?(long long)args[i].as.number:0; if(ai-1<6) ia[ai-1]=iv; }
+            }
+            if(ret=='d'){ double rv=alpha_ffi_call_double((void*)(intptr_t)args[1].as.integer,da[0],da[1],da[2],da[3]); vm->sp-=argc; push(vm,float_val(rv)); return 0; }
+            if(ret=='s'){ const char* rv=alpha_ffi_call_string((void*)(intptr_t)args[1].as.integer, sa?sa:""); vm->sp-=argc; push(vm,str_val(rv?rv:"")); return 0; }
+            { long long rv=alpha_ffi_call_int((void*)(intptr_t)args[1].as.integer,ia[0],ia[1],ia[2],ia[3],ia[4],ia[5]); vm->sp-=argc; if(ret=='v') push(vm,make_nil_v()); else push(vm,int_val(rv)); return 0; }
+        }
         case BC_B_ENV: {
             if (argc != 1 || args[0].kind != VAL_STRING) { VM_BUILTIN_FAIL("env expects string") }
             const char* v = getenv(args[0].as.string ? args[0].as.string : "");

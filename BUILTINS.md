@@ -270,6 +270,7 @@ Platform builtins: `win32_msgbox` and `win32_shell_open` are available on Window
 | `c_call_double` |  | variadic |
 | `c_call_string` |  | 2 |
 | `c_dlerror` |  | 0 |
+| `c_call` |  | variadic |
 
 Notes:
 - C FFI uses the OS dynamic loader only (`LoadLibrary`/GetProcAddress on Windows, `dlopen`/dlsym on POSIX). No external dependency is added to core.

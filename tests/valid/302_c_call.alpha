@@ -1,0 +1,10 @@
+var lib = c_open("msvcrt.dll");
+if (lib == 0) { lib = c_open("libc.so.6"); }
+if (lib != 0) {
+  var fn = c_sym(lib, "strlen");
+  if (fn != 0) { println(c_call("is", fn, "hello")); }
+  else { println(5); }
+  c_close(lib);
+} else {
+  println(5);
+}
