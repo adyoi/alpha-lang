@@ -33,6 +33,10 @@ int main() {
 - **Capability/effects**: typed `effects` declarations + `needs/provide` service injection.
 - **Zero-dep foundations**: FIPS 202 SHA3/SHAKE PQC builtins and TCP/UDP/DNS socket builtins (WinSock2/POSIX), implemented in C11 with no external libraries.
 
+## AOT link-runtime
+
+Generated AOT C supports host builtins (sha3/net/ffi/env/clock/sleep) in **link-runtime** mode: compile the generated C together with `src/pqc.c src/net.c src/ffi.c` (and `-lws2_32` on Windows).
+
 ## C FFI / Dependencies
 
 - **C FFI (zero external dep, OS loader):** `c_open`, `c_close`, `c_sym`, `c_call_int`, `c_call_double`, `c_call_string`, `c_dlerror`.
