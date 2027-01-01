@@ -56,6 +56,12 @@ long long alpha_tcp_recv(long long fd, char *buf, long long len){
 }
 long long alpha_tcp_close(long long fd){ if(fd<0) return -1; return closesocket((sock_t)fd)==0?0:-1; }
 long long alpha_udp_socket(void){ if(alpha_net_init()!=0) return -1; sock_t fd=socket(AF_INET,SOCK_DGRAM,0); return (fd==INVALID_SOCK)?-1:(long long)fd; }
+long long alpha_udp_bind(long long fd, const char *host, const char *port){
+    struct addrinfo hints; memset(&hints,0,sizeof(hints)); hints.ai_socktype=SOCK_DGRAM; hints.ai_family=AF_UNSPEC; hints.ai_flags=AI_PASSIVE;
+    struct addrinfo *res=NULL; if(getaddrinfo(host,port,&hints,&res)!=0) return -2;
+    int rc=-3; for(struct addrinfo *p=res;p;p=p->ai_next){ if(bind((sock_t)fd,p->ai_addr,(int)p->ai_addrlen)==0){ rc=0; break; } }
+    freeaddrinfo(res); return rc;
+}
 long long alpha_udp_sendto(long long fd, const char *host, const char *port, const char *buf, long long len){
     struct addrinfo hints; memset(&hints,0,sizeof(hints)); hints.ai_socktype=SOCK_DGRAM; hints.ai_family=AF_UNSPEC;
     struct addrinfo *res=NULL; if(getaddrinfo(host,port,&hints,&res)!=0) return -2;

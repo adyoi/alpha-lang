@@ -504,7 +504,7 @@ typedef enum {
     B_WIN32_MSGBOX, B_WIN32_SHELL_OPEN, B_CWD,
     B_SHA3_256, B_SHA3_512, B_SHAKE256,
     B_TCP_CONNECT, B_TCP_LISTEN, B_TCP_ACCEPT, B_TCP_SEND, B_TCP_RECV, B_TCP_CLOSE,
-    B_UDP_SOCKET, B_UDP_SENDTO, B_UDP_RECVFROM, B_DNS_RESOLVE,
+    B_UDP_SOCKET, B_UDP_BIND, B_UDP_SENDTO, B_UDP_RECVFROM, B_DNS_RESOLVE,
     B_COUNT
 } BuiltinId;
 
@@ -781,6 +781,7 @@ static const BuiltinDef BUILTINS[] = {
     {"tcp_recv", B_TCP_RECV, 2},
     {"tcp_close", B_TCP_CLOSE, 1},
     {"udp_socket", B_UDP_SOCKET, 0},
+    {"udp_bind", B_UDP_BIND, 3},
     {"udp_sendto", B_UDP_SENDTO, 4},
     {"udp_recvfrom", B_UDP_RECVFROM, 2},
     {"dns_resolve", B_DNS_RESOLVE, 1},
@@ -3140,6 +3141,13 @@ static Value call_builtin(Func *fn, Value *args, size_t n, int line) {
         case B_UDP_SOCKET: {
             check_arity(fn->name, 0, n, line);
             return make_int(alpha_udp_socket());
+        }
+        case B_UDP_BIND: {
+            check_arity(fn->name, 3, n, line);
+            if (args[0].kind != VAL_INT) rt_error(line, "udp_bind() fd must be int");
+            Value host = require_string("udp_bind", args[1], line);
+            Value port = require_string("udp_bind", args[2], line);
+            return make_int(alpha_udp_bind(args[0].as.integer, host.as.string, port.as.string));
         }
         case B_UDP_SENDTO: {
             check_arity(fn->name, 4, n, line);

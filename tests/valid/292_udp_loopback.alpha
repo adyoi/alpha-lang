@@ -1,0 +1,9 @@
+var r = udp_socket();
+println(udp_bind(r, "127.0.0.1", "39192") == 0);
+var s = udp_socket();
+println(udp_sendto(s, "127.0.0.1", "39192", "ping") == 4);
+var msg = udp_recvfrom(r, 64);
+println(msg[0]);
+println(msg[2] != nil);
+tcp_close(s);
+tcp_close(r);

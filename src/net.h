@@ -9,6 +9,7 @@ long long alpha_tcp_send(long long fd, const char *buf, long long len);
 long long alpha_tcp_recv(long long fd, char *buf, long long len);
 long long alpha_tcp_close(long long fd);
 long long alpha_udp_socket(void);
+long long alpha_udp_bind(long long fd, const char *host, const char *port);
 long long alpha_udp_sendto(long long fd, const char *host, const char *port, const char *buf, long long len);
 long long alpha_udp_recvfrom(long long fd, char *buf, long long len, char *host, int host_len, char *port, int port_len);
 long long alpha_resolve(const char *host, char *out, int out_len); /* returns 0 ok */
