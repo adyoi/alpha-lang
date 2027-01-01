@@ -123,7 +123,7 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     F("  (global $pfi (mut i32) (i32.const 0))\n");
     F("  (global $scratch_off i32 (i32.const %zu))\n", O_SCRATCH);
 
-    /* dispatch tables: ops 0..64 at 0..64, builtins 0..105 at 65..170 */
+    /* dispatch tables: ops 0..64 at 0..64, builtins 0..106 at 65..171 */
     F("  (elem (i32.const 0) func");
     for (int i = 0; i <= 64; i++) {
         int used = (i == 0 || i == 1 || i == 2 || i == 3 || i == 4 || i == 5 ||
@@ -139,7 +139,7 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     }
     F(")\n");
     F("  (elem (i32.const 65) func");
-    for (int i = 0; i < 106; i++) F(" $bi_%d", i);
+    for (int i = 0; i < 107; i++) F(" $bi_%d", i);
     F(")\n");
 
     /* ---- core helpers ---- */
@@ -3470,6 +3470,7 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     F("  (func $bi_103 unreachable)\n");
     F("  (func $bi_104 unreachable)\n");
     F("  (func $bi_105 unreachable)\n");
+    F("  (func $bi_106 unreachable)\n");
     /* ---- data segments: bytecode, const table, literal pool ---- */
     if (g_pool_len > POOL_RESERVE) { fclose(f); return -1; }
 

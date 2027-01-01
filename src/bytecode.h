@@ -168,7 +168,8 @@ typedef enum {
     BC_B_C_CALL_INT,
     BC_B_C_CALL_DOUBLE,
     BC_B_C_CALL_STRING,
-    BC_B_C_DLERROR
+    BC_B_C_DLERROR,
+    BC_B_ENV
 } BcBuiltin;
 
 typedef struct {

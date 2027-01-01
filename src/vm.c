@@ -1496,6 +1496,11 @@ static int vm_builtin(VM *vm, uint8_t id, uint8_t argc) {
         case BC_B_C_DLERROR: {
             const char* e = alpha_dl_error(); vm->sp-=argc; push(vm,str_val(e?e:"")); return 0;
         }
+        case BC_B_ENV: {
+            if (argc != 1 || args[0].kind != VAL_STRING) { VM_BUILTIN_FAIL("env expects string") }
+            const char* v = getenv(args[0].as.string ? args[0].as.string : "");
+            vm->sp-=argc; if(!v) push(vm, make_nil_v()); else push(vm, str_val(v)); return 0;
+        }
     }
 }
 

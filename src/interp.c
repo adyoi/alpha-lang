@@ -508,6 +508,7 @@ typedef enum {
     B_UDP_SOCKET, B_UDP_BIND, B_UDP_SENDTO, B_UDP_RECVFROM, B_DNS_RESOLVE,
     B_SLEEP_MS, B_CLOCK_MS,
     B_C_OPEN, B_C_CLOSE, B_C_SYM, B_C_CALL_INT, B_C_CALL_DOUBLE, B_C_CALL_STRING, B_C_DLERROR,
+    B_ENV,
     B_COUNT
 } BuiltinId;
 
@@ -797,6 +798,7 @@ static const BuiltinDef BUILTINS[] = {
     {"c_call_double", B_C_CALL_DOUBLE, -1},
     {"c_call_string", B_C_CALL_STRING, 2},
     {"c_dlerror", B_C_DLERROR, 0},
+    {"env", B_ENV, 1},
     {NULL, 0, 0}
 };
 
@@ -3267,6 +3269,13 @@ static Value call_builtin(Func *fn, Value *args, size_t n, int line) {
             const char* e = alpha_dl_error();
             return make_string(arena_strdup(g_arena, e ? e : ""));
         }
+        case B_ENV: {
+            check_arity(fn->name, 1, n, line);
+            Value name = require_string("env", args[0], line);
+            const char* v = getenv(name.as.string);
+            if (!v) return make_nil();
+            return make_string(arena_strdup(g_arena, v));
+        }
         case B_EXIT: {
             check_arity(fn->name, 1, n, line);
             int code = 0;
@@ -4402,6 +4411,26 @@ static void import_module(const char *import_path, int line) {
             char *full2 = path_normalize_arena(joined3);
             source = slurp_file(full2);
             if (source) { full = full2; joined = joined3; }
+        }
+        /* ALPHA_PATH: semicolon/colon separated search roots */
+        if (!source) {
+            const char *ap = getenv("ALPHA_PATH");
+            if (ap && ap[0]) {
+                char *buf = arena_strdup(g_arena, ap);
+                for (char *p = buf; *p && !source; ) {
+                    char *sep = p;
+                    while (*sep && *sep != ';' && *sep != ':') sep++;
+                    char saved = *sep; *sep = 0;
+                    if (*p) {
+                        char *j2 = path_join_arena(p, import_path);
+                        char *f2 = path_normalize_arena(j2);
+                        source = slurp_file(f2);
+                        if (source) { full = f2; joined = j2; }
+                    }
+                    if (!saved) break;
+                    p = sep + 1;
+                }
+            }
         }
     }
     if (!source) rt_error(line, "cannot import '%s' (resolved to '%s')", import_path, full);

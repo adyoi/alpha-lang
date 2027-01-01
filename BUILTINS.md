@@ -237,6 +237,12 @@ Platform builtins: `win32_msgbox` and `win32_shell_open` are available on Window
 | `udp_recvfrom` |  | 2 |
 | `dns_resolve` |  | 1 |
 
+## System / Config
+
+| Name | Aliases | Arity |
+|---|---|---:|
+| `env` |  | 1 |
+
 ## Time / Concurrency helpers
 
 | Name | Aliases | Arity |

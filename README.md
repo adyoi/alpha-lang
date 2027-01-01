@@ -36,7 +36,7 @@ int main() {
 ## C FFI / Dependencies
 
 - **C FFI (zero external dep, OS loader):** `c_open`, `c_close`, `c_sym`, `c_call_int`, `c_call_double`, `c_call_string`, `c_dlerror`.
-- **Import deps fallback:** `import "x.alpha"` also resolves from `./deps/`, `./libs/`, `cwd/deps/`, `cwd/libs/`.
+- **Import deps fallback:** `import "x.alpha"` also resolves from `./deps/`, `./libs/`, `cwd/deps/`, `cwd/libs/`, then `ALPHA_PATH`.
 - Core remains dependency-free (C11 + libc + OS libs only).
 
 ## Build

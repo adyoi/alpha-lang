@@ -1,0 +1,3 @@
+println(env("__ALPHA_NO_SUCH_VAR_XYZ__") == nil);
+var p = env("PATH");
+println(p == nil || len(p) >= 0);
