@@ -321,7 +321,7 @@ $shellTemplate = @'
 <script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='42' font-weight='700' fill='white'>%CE%B1</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111111'/><text x='32' y='43' text-anchor='middle' font-family='serif' font-size='42' font-weight='700' fill='white'>%CE%B1</text></svg>">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -335,6 +335,9 @@ $shellTemplate = @'
     <span class="ver">__VERSION__</span>
   </a>
   <span class="spacer"></span>
+  <a class="icon-btn github-btn" href="https://github.com/adyoi/alpha-lang" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.59 2 12.253c0 4.515 2.865 8.342 6.839 9.693.5.095.682-.221.682-.492 0-.242-.009-.885-.014-1.737-2.782.62-3.369-1.37-3.369-1.37-.455-1.185-1.11-1.5-1.11-1.5-.908-.637.069-.624.069-.624 1.003.072 1.531 1.056 1.531 1.056.892 1.565 2.341 1.113 2.91.851.091-.662.35-1.113.636-1.369-2.22-.259-4.555-1.139-4.555-5.07 0-1.12.39-2.036 1.03-2.754-.103-.26-.447-1.303.098-2.716 0 0 .84-.275 2.75 1.052A9.38 9.38 0 0 1 12 7.96c.85.004 1.705.118 2.504.346 1.909-1.327 2.748-1.052 2.748-1.052.546 1.413.202 2.456.1 2.716.64.718 1.028 1.634 1.028 2.754 0 3.941-2.339 4.808-4.566 5.062.359.317.679.943.679 1.9 0 1.371-.012 2.477-.012 2.815 0 .273.18.591.688.491C19.138 20.592 22 16.767 22 12.253 22 6.59 17.523 2 12 2Z"/></svg>
+  </a>
   <button type="button" id="theme-toggle" class="icon-btn theme-btn" aria-label="Switch to light theme" title="Toggle theme">
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
   </button>
@@ -450,8 +453,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .logo {
   display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; border-radius: 9px; line-height: 1; padding-bottom: 0.25em;
-  background: linear-gradient(180deg, #5aaeff, #2f7fe0); color: #fff; font-size: 19px; font-weight: 700;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+  background: #111111; color: #ffffff; font-size: 19px; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
 }
 .brand-name { font-weight: 700; }
 .ver { font-size: 11px; font-weight: 600; color: var(--fg-muted); background: var(--bg-muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; letter-spacing: 0.01em; }
@@ -549,7 +552,7 @@ a.nav-link.active, a.nav-link[aria-current="page"] { color: var(--accent); backg
 [data-theme="dark"] .token.atrule, [data-theme="dark"] .token.attr-value, [data-theme="dark"] .token.keyword { color: #d2a8ff; }
 [data-theme="dark"] .token.function, [data-theme="dark"] .token.class-name { color: #ffa657; }
 
-.doc table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.2em 0; font-size: 0.92em; display: block; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+.doc table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.2em 0; font-size: 0.92em; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
 .doc th, .doc td { padding: 10px 14px; text-align: left; vertical-align: top; }
 .doc th { background: var(--bg-muted); font-weight: 650; color: var(--fg); border-bottom: 1px solid var(--border); }
 .doc td { border-bottom: 1px solid var(--border); }
@@ -570,7 +573,7 @@ a.nav-link.active, a.nav-link[aria-current="page"] { color: var(--accent); backg
 .hero .big-logo { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 18px; background: linear-gradient(180deg, #5aaeff, #2f7fe0); color: #fff; font-size: 42px; font-weight: 700; margin-bottom: 20px; line-height: 1; padding-bottom: 0.3em; box-shadow: 0 8px 24px rgba(47,127,224,.25), inset 0 1px 0 rgba(255,255,255,.25); }
 .hero h1 { border: none; margin: 0 0 10px; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.03em; padding-bottom: 0; }
 .hero .tagline { color: var(--fg-muted); font-size: 1.1rem; line-height: 1.7; max-width: 680px; margin: 0 auto 18px; }
-.hero-meta { color: var(--fg-faint); font-size: 0.92rem; line-height: 1.7; margin-left: auto; margin-right: auto; text-align: center; margin-top: 0; margin-bottom: 20px; max-width: 760px; }
+.hero-meta { color: var(--fg-faint); font-size: 0.92rem; line-height: 1.7; margin-left: auto; margin-right: auto; text-align: center; margin-top: 0; margin-bottom: 20px; }
 .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; border: 1px solid var(--border); text-decoration: none; transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease; }
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
@@ -588,12 +591,18 @@ a.nav-link.active, a.nav-link[aria-current="page"] { color: var(--accent); backg
 .card-lead .go { font-weight: 600; font-size: 0.94rem; }
 .card-lead .go::after { content: " \2192"; }
 
-.ref-list { list-style: none; margin: 0.6em 0 1.4em; padding: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-.ref-list li { padding: 14px 16px; background: var(--bg-subtle); border-top: 1px solid var(--border); }
+.ref-list { list-style: none; margin: 0.8em 0 1.6em; padding: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg-subtle); }
+.ref-list li { margin: 0; padding: 0; border-top: 1px solid var(--border); }
 .ref-list li:first-child { border-top: none; }
-.ref-list li:hover { background: var(--bg-muted); }
-.ref-list .ref-name { font-weight: 600; }
-.ref-list .ref-desc { display: block; color: var(--fg-muted); font-size: 0.9rem; margin-top: 4px; line-height: 1.6; }
+.ref-list li a.ref-name { display: inline-block; padding: 14px 18px 0; font-weight: 600; color: var(--accent); text-decoration: none; }
+.ref-list li a.ref-name:hover { text-decoration: underline; }
+.ref-list .ref-desc { display: block; padding: 4px 18px 14px; color: var(--fg-muted); font-size: 0.9rem; line-height: 1.6; }
+.ref-list li:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+@media (min-width: 720px) {
+  .ref-list li { display: grid; grid-template-columns: minmax(160px, 220px) 1fr; align-items: baseline; gap: 8px 16px; padding: 12px 18px; }
+  .ref-list li a.ref-name { padding: 0; }
+  .ref-list .ref-desc { padding: 0; margin: 0; }
+}
 
 .scrim { display: none; }
 @media (max-width: 960px) {

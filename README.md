@@ -1,14 +1,13 @@
+<p align="center"><img src="docs/assets/logo.svg" alt="Alpha logo" width="120" height="120"></p>
+
 # Alpha
 
-> 🎉 Happy New Year 2027 🥳
+<p align="center"><strong>A small, dependency-free C-like language in C11.</strong></p>
 
-**Alpha** is a small, C-like programming language with a tree-walking
-interpreter written in **C11**. It is a working prototype meant to explore a
-tiny, safe, predictable language core: C-familiar syntax with automatic memory,
-bounds-checked access, and explicit runtime errors.
+Alpha is a small, C-like programming language with a tree-walking interpreter written in C11. The core is intentionally dependency-free and portable: C-familiar syntax, automatic memory, bounds-checked access, and explicit runtime errors.
 
-See [`ASSUMPTIONS.md`](ASSUMPTIONS.md) for the design goals and explicit
-assumptions, and [`LANGUAGE.md`](LANGUAGE.md) for the language reference.
+- Reference: [LANGUAGE.md](LANGUAGE.md) · [BUILTINS.md](BUILTINS.md) · [ASSUMPTIONS.md](ASSUMPTIONS.md) · [CHANGELOG.md](CHANGELOG.md)
+- Readiness: [PLATFORM_READINESS.md](PLATFORM_READINESS.md) · [PQC.md](PQC.md) · [SYSTEMS_READINESS.md](SYSTEMS_READINESS.md)
 
 ```c
 int factorial(int n) {
@@ -22,168 +21,112 @@ int main() {
 }
 ```
 
-- **C-like syntax**: `int x = 5;`, `{ }` blocks, `if/else`, `while`, `for`,
-  `return`, `&&` `||` `!`, `//` and `/* */` comments, function calls.
-- **Safe semantics**: no manual memory management, bounds-checked indexing,
-  explicit runtime errors with line numbers, division by zero is an error,
-  strings are immutable. Integer overflow follows the host compiler.
-- **Types**: `int`, `float`, `bool`, `string`, `array`, `func`, `void`,
-  `struct` (record types + receiver methods since v0.1.248).
-- **Memory**: automatic; everything is allocated from an arena freed when the
-  program ends. You never call `free`.
-- **Execution paths**: the tree-walking interpreter is the default. A bytecode
-  VM (`--vm`), an AOT C emitter (`--aot-c`), a disassembler (`--disasm`), and a
-  JIT scaffold (`--jit`) cover a growing subset.
+## Highlights
 
-## Building
+- **C-like syntax**: `int x = 5;`, `{ }` blocks, `if/else`, `while`, `for`, `return`, `&& || !`, `//` and `/* */` comments.
+- **Safe semantics**: no manual memory management, bounds-checked indexing, explicit runtime errors with line numbers, immutable strings.
+- **Types**: `int`, `float`, `bool`, `string`, `array`, `func`, `void`, `struct` (records + receiver methods).
+- **Multiple execution paths**: interpreter (default), bytecode VM (`--vm`), AOT C emitter (`--aot-c`), WASM WAT emitter (`--wasm`), disassembler/verify, JIT scaffold.
+- **Capability/effects**: typed `effects` declarations + `needs/provide` service injection.
+- **Zero-dep foundations**: FIPS 202 SHA3/SHAKE PQC builtins and TCP/UDP/DNS socket builtins (WinSock2/POSIX), implemented in C11 with no external libraries.
 
-You need a **C11 compiler**. Two paths are provided; pick one.
+## Build
 
-### Option A - CMake (recommended)
+Requires a **C11 compiler**.
+
+### CMake (recommended)
 
 ```sh
 cmake -S . -B build
 cmake --build build
-# binary: build/alpha  (Windows: build/alpha.exe)
+# binary: build/alpha (Windows: build/alpha.exe)
 ```
 
-### Option B - direct compiler
+### Direct build
 
-Windows (MinGW-w64 gcc):
+Windows (MinGW-w64):
 
-```bat
-build.ps1
-REM or explicitly:
-gcc -std=c11 -O2 -Wall -Wextra -o alpha.exe src\main.c src\lexer.c src\parser.c src\interp.c src\arena.c src\bytecode.c src\vm.c src\compiler_bc.c src\ir.c src\aot.c src\jit.c -lm -luser32 -lshell32
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
 Unix-like:
 
 ```sh
 sh build.sh
-# or:
-cc -std=c11 -O2 -Wall -Wextra -o alpha src/main.c src/lexer.c src/parser.c src/interp.c src/arena.c src/bytecode.c src/vm.c src/compiler_bc.c src/ir.c src/aot.c src/jit.c -lm
 ```
 
-### Make
+## Run
 
 ```sh
-make            # builds ./alpha
-make test       # runs the test suite
-```
-
-## Running
-
-```sh
-alpha path/to/program.alpha            # run a program (interpreter)
-alpha path/to/program.alpha a b c      # extra args -> args() inside Alpha
-alpha --vm path/to/program.alpha       # bytecode VM (subset; fallback)
+alpha path/to/program.alpha              # interpreter (default)
+alpha --vm path/to/program.alpha         # bytecode VM (subset)
 alpha --aot-c path/to/program.alpha out.c
-alpha --disasm path/to/program.alpha   # disassemble the VM subset
-alpha --verify path/to/program.alpha   # verify bytecode stack balance
-alpha --check path/to/program.alpha    # parse only, no execution
-alpha -e 'println(2 + 3);'             # evaluate source from the command line
-alpha --repl                          # interactive REPL (interpreter)
-alpha --jit path/to/program.alpha      # JIT scaffold (falls back)
+alpha --wasm path/to/program.alpha out.wat
+alpha --disasm path/to/program.alpha
+alpha --verify path/to/program.alpha
+alpha --check path/to/program.alpha
+alpha -e 'println(2 + 3);'
+alpha --repl
 alpha --version
-alpha --help
 ```
 
-Windows binary name is `alpha.exe`. On PowerShell:
-`.\build\alpha.exe examples\hello.alpha`.
+Program exit code: `int main()` may `return N;`; otherwise `0`. Parse/runtime errors print to stderr and exit nonzero.
 
-Program exit code: `int main()` may `return N;` to set it; otherwise `0`.
-Runtime/parse errors print to stderr and exit nonzero.
+## WASM / PQC / Sockets
+
+- **WASM**: `alpha --wasm program.alpha out.wat` emits a self-contained WAT (subset). Demo: `web/index.html`.
+- **PQC (FIPS 202, zero-dep)**: `sha3_256(str)`, `sha3_512(str)`, `shake256(str, out_len)`.
+- **Sockets (zero-dep)**: `tcp_connect/listen/accept/send/recv/close`, `udp_socket/sendto/recvfrom`, `dns_resolve`.
+
+```alpha
+println(sha3_256("abc"));
+var fd = udp_socket();
+println(fd >= 0);
+tcp_close(fd);
+```
 
 ## Examples
 
-See [`examples/`](examples):
-
-- `hello.alpha`, `main.alpha`, `fizzbuzz.alpha`, `factorial.alpha`
-- `arrays.alpha`, `strings.alpha`, `loops.alpha`, `args.alpha`
-- `structs.alpha` - structs, methods, nesting, JSON (v0.1.248)
-- `tour.alpha` - a guided tour of the language (variables, control flow,
-  functions, arrays, strings, pipe, interpolation, range/chunk helpers)
+See [`examples/`](examples) (hello, tour, structs, effects, services, args, etc.).
 
 ```sh
-build/alpha examples/hello.alpha
-build/alpha examples/fizzbuzz.alpha
-build/alpha examples/factorial.alpha
-build/alpha examples/args.alpha foo bar
+./build/alpha examples/hello.alpha
+./build/alpha examples/tour.alpha
 ```
 
 ## Testing
 
-A golden-output test suite lives in `tests/` (`tests/valid/*.alpha` +
-`*.expected`, and `tests/invalid/*.alpha` + `*.expected_msg`).
+Golden-output suite in `tests/` (`tests/valid/*.alpha` + `*.expected`, `tests/invalid/*.alpha` + `*.expected_msg`).
 
-```sh
-# PowerShell (Windows):
-powershell -ExecutionPolicy Bypass -File tests/run_tests.ps1 -Alpha build/alpha.exe
-
-# POSIX sh (needs sh + grep + sed):
-sh tests/run_tests.sh ./alpha
-
-# or via CTest after building with CMake:
-ctest --test-dir build
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/run_tests.ps1 -Alpha .\build\alpha.exe
 ```
 
-Current status: see the latest entry in [`CHANGELOG.md`](CHANGELOG.md) for the
-current version and test count.
-
-## Libraries (scaffold)
-
-See `LIBRARIES.md` and `libs/` for application-library scaffolding
-(web/desktop/network/OS/router). These are API contracts/pure-Alpha helpers;
-OS/network/GUI/crypto capabilities require future runtime bindings.
-
-Security: no hand-rolled crypto; PQC must use validated FIPS 203/204/205
-implementations (ML-KEM, ML-DSA, SLH-DSA).
-
-
-## WASM / PQC / Platform
-
-- **WASM emit**: `alpha --wasm program.alpha out.wat` (self-contained WAT subset). Demo: `web/index.html`.
-- **PQC foundation (zero-dep, C11)**: SHA3-256/512 + SHAKE256 builtins (`sha3_256`, `sha3_512`, `shake256`) backed by FIPS 202 Keccak (`src/pqc.c`).
-- **Socket foundation (zero-dep)**: TCP/UDP/DNS builtins (`tcp_*`, `udp_*`, `dns_resolve`) via `src/net.c` (WinSock2/POSIX).
-- **Readiness docs**: `SYSTEMS_READINESS.md`, `PQC.md`, `PLATFORM_READINESS.md`.
+```sh
+sh tests/run_tests.sh ./build/alpha
+```
 
 ## Documentation
 
-`docs/` holds a **GitBook-style documentation site** (generated HTML/CSS/JS),
-served by GitHub Pages directly from `docs/`:
+The `docs/` directory contains the GitHub Pages site (generated). Source markdown lives at the repo root; regenerate with:
 
 ```sh
 powershell -ExecutionPolicy Bypass -File build_docs.ps1
-# output: docs/  (index.html + pages + assets/)
 ```
-
-Pages: Home, Getting Started, CLI Reference, Language Reference,
-Builtins, Libraries, Roadmap, Testing, Assumptions, Audit, Changelog, 
-with sidebar navigation, in-page anchors, client-side search, and a
-**dark/light theme toggle** (persisted; honours `prefers-color-scheme`).
 
 ## Project layout
 
 ```
-Alpha-Language/
-  README.md         this file (GitHub front page)
-  CONTRIBUTING.md   ground rules + release checklist
-  LICENSE           MIT
-  CMakeLists.txt    plus build.ps1 / build.sh / Makefile
-  .github/          CI workflow (Ubuntu + Windows build and test)
-  src/              lexer, parser, AST, interpreter, bytecode compiler, VM, IR, AOT, JIT
-  tests/            valid/ + invalid/ golden tests + runners (.ps1 / .sh) + fixtures
-  examples/         sample Alpha programs (tour, structs, effects, primes, ...)
-  libs/             pure-Alpha library helpers + scaffolds
-  apps/             example applications
-  benchmarks/       interpreter vs VM vs AOT benchmark programs + runner
-  *.md              reference docs at repo root (LANGUAGE, BUILTINS, AUDIT, ...)
-  build_docs.ps1    static-site generator (embeds handcrafted pages)
-  docs/             documentation site (GitHub Pages serves it):
-                      *.html           generated site pages
-                      assets/          generated css/js (style, app, search)
-  build/            CMake build output (gitignored)
+src/        C11 core (lexer/parser/interp/vm/aot/wasm/jit/pqc/net)
+tests/      golden tests (valid/invalid)
+examples/   sample programs
+libs/       Alpha libraries
+web/        WASM playground demo
+docs/       generated GitHub Pages site
+tools/      format/lint scripts
 ```
 
-Full reference: [`LANGUAGE.md`](LANGUAGE.md). Builtin functions: [`BUILTINS.md`](BUILTINS.md).
+## License
+
+See [LICENSE](LICENSE).

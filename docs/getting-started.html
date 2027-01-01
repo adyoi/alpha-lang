@@ -10,7 +10,7 @@
 <script>(function(){try{var t=localStorage.getItem('alpha-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='42' font-weight='700' fill='white'>%CE%B1</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111111'/><text x='32' y='43' text-anchor='middle' font-family='serif' font-size='42' font-weight='700' fill='white'>%CE%B1</text></svg>">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -24,6 +24,9 @@
     <span class="ver">0.1.253</span>
   </a>
   <span class="spacer"></span>
+  <a class="icon-btn github-btn" href="https://github.com/adyoi/alpha-lang" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.59 2 12.253c0 4.515 2.865 8.342 6.839 9.693.5.095.682-.221.682-.492 0-.242-.009-.885-.014-1.737-2.782.62-3.369-1.37-3.369-1.37-.455-1.185-1.11-1.5-1.11-1.5-.908-.637.069-.624.069-.624 1.003.072 1.531 1.056 1.531 1.056.892 1.565 2.341 1.113 2.91.851.091-.662.35-1.113.636-1.369-2.22-.259-4.555-1.139-4.555-5.07 0-1.12.39-2.036 1.03-2.754-.103-.26-.447-1.303.098-2.716 0 0 .84-.275 2.75 1.052A9.38 9.38 0 0 1 12 7.96c.85.004 1.705.118 2.504.346 1.909-1.327 2.748-1.052 2.748-1.052.546 1.413.202 2.456.1 2.716.64.718 1.028 1.634 1.028 2.754 0 3.941-2.339 4.808-4.566 5.062.359.317.679.943.679 1.9 0 1.371-.012 2.477-.012 2.815 0 .273.18.591.688.491C19.138 20.592 22 16.767 22 12.253 22 6.59 17.523 2 12 2Z"/></svg>
+  </a>
   <button type="button" id="theme-toggle" class="icon-btn theme-btn" aria-label="Switch to light theme" title="Toggle theme">
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
   </button>
@@ -79,17 +82,17 @@
     <section class="toc" aria-labelledby="tochead">
       <p class="nav-head" id="tochead">On this page</p>
       <ul>
-        <li><a class="lv2" href="#building">Building</a></li>
-        <li><a class="lv3" href="#option-a-cmake-recommended">Option A - CMake (recommended)</a></li>
-        <li><a class="lv3" href="#option-b-direct-compiler">Option B - direct compiler</a></li>
-        <li><a class="lv3" href="#make">Make</a></li>
-        <li><a class="lv2" href="#running">Running</a></li>
+        <li><a class="lv2" href="#highlights">Highlights</a></li>
+        <li><a class="lv2" href="#build">Build</a></li>
+        <li><a class="lv3" href="#cmake-recommended">CMake (recommended)</a></li>
+        <li><a class="lv3" href="#direct-build">Direct build</a></li>
+        <li><a class="lv2" href="#run">Run</a></li>
+        <li><a class="lv2" href="#wasm-pqc-sockets">WASM / PQC / Sockets</a></li>
         <li><a class="lv2" href="#examples">Examples</a></li>
         <li><a class="lv2" href="#testing">Testing</a></li>
-        <li><a class="lv2" href="#libraries-scaffold">Libraries (scaffold)</a></li>
-        <li><a class="lv2" href="#wasm-pqc-platform">WASM / PQC / Platform</a></li>
         <li><a class="lv2" href="#documentation">Documentation</a></li>
         <li><a class="lv2" href="#project-layout">Project layout</a></li>
+        <li><a class="lv2" href="#license">License</a></li>
       </ul>
     </section>
 
@@ -97,10 +100,13 @@
   <div class="scrim" id="scrim" aria-hidden="true"></div>
   <main class="content" id="main">
     <article class="doc">
+<p>&lt;p align="center"&gt;&lt;img src="docs/assets/logo.svg" alt="Alpha logo" width="120" height="120"&gt;&lt;/p&gt;</p>
 <h1 id="alpha">Alpha</h1>
-<blockquote><p> 🎉 Happy New Year 2027 🥳</p></blockquote>
-<p><strong>Alpha</strong> is a small, C-like programming language with a tree-walking interpreter written in <strong>C11</strong>. It is a working prototype meant to explore a tiny, safe, predictable language core: C-familiar syntax with automatic memory, bounds-checked access, and explicit runtime errors.</p>
-<p>See [<code>ASSUMPTIONS.md</code>](ASSUMPTIONS.md) for the design goals and explicit assumptions, and [<code>LANGUAGE.md</code>](LANGUAGE.md) for the language reference.</p>
+<p>&lt;p align="center"&gt;&lt;strong&gt;A small, dependency-free C-like language in C11.&lt;/strong&gt;&lt;/p&gt;</p>
+<p>Alpha is a small, C-like programming language with a tree-walking interpreter written in C11. The core is intentionally dependency-free and portable: C-familiar syntax, automatic memory, bounds-checked access, and explicit runtime errors.</p>
+<ul>
+<li>Reference: <a href="language.html">LANGUAGE.md</a> · <a href="builtins.html">BUILTINS.md</a> · <a href="assumptions.html">ASSUMPTIONS.md</a> · <a href="changelog.html">CHANGELOG.md</a></li>
+<li>Readiness: <a href="platform.html">PLATFORM_READINESS.md</a> · <a href="pqc.html">PQC.md</a> · <a href="systems.html">SYSTEMS_READINESS.md</a></li></ul>
 <div class="code-wrap"><div class="code-bar"><span class="code-lang">c</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-c" data-lang="c">int factorial(int n) {
     if (n &lt;= 1) { return 1; }
     return n * factorial(n - 1);
@@ -111,110 +117,77 @@ int main() {
     return 0;
 }
 </code></pre></div>
+<h2 id="highlights">Highlights</h2>
 <ul>
-<li><strong>C-like syntax</strong>: <code>int x = 5;</code>, <code>{ }</code> blocks, <code>if/else</code>, <code>while</code>, <code>for</code>, <code>return</code>, <code>&amp;&amp;</code> <code>||</code> <code>!</code>, <code>//</code> and <code>/* */</code> comments, function calls.</li>
-<li><strong>Safe semantics</strong>: no manual memory management, bounds-checked indexing, explicit runtime errors with line numbers, division by zero is an error, strings are immutable. Integer overflow follows the host compiler.</li>
-<li><strong>Types</strong>: <code>int</code>, <code>float</code>, <code>bool</code>, <code>string</code>, <code>array</code>, <code>func</code>, <code>void</code>, <code>struct</code> (record types + receiver methods since v0.1.248).</li>
-<li><strong>Memory</strong>: automatic; everything is allocated from an arena freed when the program ends. You never call <code>free</code>.</li>
-<li><strong>Execution paths</strong>: the tree-walking interpreter is the default. A bytecode VM (<code>--vm</code>), an AOT C emitter (<code>--aot-c</code>), a disassembler (<code>--disasm</code>), and a JIT scaffold (<code>--jit</code>) cover a growing subset.</li></ul>
-<h2 id="building">Building</h2>
-<p>You need a <strong>C11 compiler</strong>. Two paths are provided; pick one.</p>
-<h3 id="option-a-cmake-recommended">Option A - CMake (recommended)</h3>
+<li><strong>C-like syntax</strong>: <code>int x = 5;</code>, <code>{ }</code> blocks, <code>if/else</code>, <code>while</code>, <code>for</code>, <code>return</code>, <code>&amp;&amp; || !</code>, <code>//</code> and <code>/* */</code> comments.</li>
+<li><strong>Safe semantics</strong>: no manual memory management, bounds-checked indexing, explicit runtime errors with line numbers, immutable strings.</li>
+<li><strong>Types</strong>: <code>int</code>, <code>float</code>, <code>bool</code>, <code>string</code>, <code>array</code>, <code>func</code>, <code>void</code>, <code>struct</code> (records + receiver methods).</li>
+<li><strong>Multiple execution paths</strong>: interpreter (default), bytecode VM (<code>--vm</code>), AOT C emitter (<code>--aot-c</code>), WASM WAT emitter (<code>--wasm</code>), disassembler/verify, JIT scaffold.</li>
+<li><strong>Capability/effects</strong>: typed <code>effects</code> declarations + <code>needs/provide</code> service injection.</li>
+<li><strong>Zero-dep foundations</strong>: FIPS 202 SHA3/SHAKE PQC builtins and TCP/UDP/DNS socket builtins (WinSock2/POSIX), implemented in C11 with no external libraries.</li></ul>
+<h2 id="build">Build</h2>
+<p>Requires a <strong>C11 compiler</strong>.</p>
+<h3 id="cmake-recommended">CMake (recommended)</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">cmake -S . -B build
 cmake --build build
-# binary: build/alpha  (Windows: build/alpha.exe)
+# binary: build/alpha (Windows: build/alpha.exe)
 </code></pre></div>
-<h3 id="option-b-direct-compiler">Option B - direct compiler</h3>
-<p>Windows (MinGW-w64 gcc):</p>
-<div class="code-wrap"><div class="code-bar"><span class="code-lang">bat</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-bat" data-lang="bat">build.ps1
-REM or explicitly:
-gcc -std=c11 -O2 -Wall -Wextra -o alpha.exe src\main.c src\lexer.c src\parser.c src\interp.c src\arena.c src\bytecode.c src\vm.c src\compiler_bc.c src\ir.c src\aot.c src\jit.c -lm -luser32 -lshell32
+<h3 id="direct-build">Direct build</h3>
+<p>Windows (MinGW-w64):</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">powershell</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-powershell" data-lang="powershell">powershell -ExecutionPolicy Bypass -File build.ps1
 </code></pre></div>
 <p>Unix-like:</p>
 <div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">sh build.sh
-# or:
-cc -std=c11 -O2 -Wall -Wextra -o alpha src/main.c src/lexer.c src/parser.c src/interp.c src/arena.c src/bytecode.c src/vm.c src/compiler_bc.c src/ir.c src/aot.c src/jit.c -lm
 </code></pre></div>
-<h3 id="make">Make</h3>
-<div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">make            # builds ./alpha
-make test       # runs the test suite
-</code></pre></div>
-<h2 id="running">Running</h2>
-<div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">alpha path/to/program.alpha            # run a program (interpreter)
-alpha path/to/program.alpha a b c      # extra args -&gt; args() inside Alpha
-alpha --vm path/to/program.alpha       # bytecode VM (subset; fallback)
+<h2 id="run">Run</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">alpha path/to/program.alpha              # interpreter (default)
+alpha --vm path/to/program.alpha         # bytecode VM (subset)
 alpha --aot-c path/to/program.alpha out.c
-alpha --disasm path/to/program.alpha   # disassemble the VM subset
-alpha --verify path/to/program.alpha   # verify bytecode stack balance
-alpha --check path/to/program.alpha    # parse only, no execution
-alpha -e 'println(2 + 3);'             # evaluate source from the command line
-alpha --repl                          # interactive REPL (interpreter)
-alpha --jit path/to/program.alpha      # JIT scaffold (falls back)
+alpha --wasm path/to/program.alpha out.wat
+alpha --disasm path/to/program.alpha
+alpha --verify path/to/program.alpha
+alpha --check path/to/program.alpha
+alpha -e 'println(2 + 3);'
+alpha --repl
 alpha --version
-alpha --help
 </code></pre></div>
-<p>Windows binary name is <code>alpha.exe</code>. On PowerShell: <code>.\build\alpha.exe examples\hello.alpha</code>.</p>
-<p>Program exit code: <code>int main()</code> may <code>return N;</code> to set it; otherwise <code>0</code>. Runtime/parse errors print to stderr and exit nonzero.</p>
-<h2 id="examples">Examples</h2>
-<p>See [<code>examples/</code>](examples):</p>
+<p>Program exit code: <code>int main()</code> may <code>return N;</code>; otherwise <code>0</code>. Parse/runtime errors print to stderr and exit nonzero.</p>
+<h2 id="wasm-pqc-sockets">WASM / PQC / Sockets</h2>
 <ul>
-<li><code>hello.alpha</code>, <code>main.alpha</code>, <code>fizzbuzz.alpha</code>, <code>factorial.alpha</code></li>
-<li><code>arrays.alpha</code>, <code>strings.alpha</code>, <code>loops.alpha</code>, <code>args.alpha</code></li>
-<li><code>structs.alpha</code> - structs, methods, nesting, JSON (v0.1.248)</li>
-<li><code>tour.alpha</code> - a guided tour of the language (variables, control flow, functions, arrays, strings, pipe, interpolation, range/chunk helpers)</li></ul>
-<div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">build/alpha examples/hello.alpha
-build/alpha examples/fizzbuzz.alpha
-build/alpha examples/factorial.alpha
-build/alpha examples/args.alpha foo bar
+<li><strong>WASM</strong>: <code>alpha --wasm program.alpha out.wat</code> emits a self-contained WAT (subset). Demo: <code>web/index.html</code>.</li>
+<li><strong>PQC (FIPS 202, zero-dep)</strong>: <code>sha3_256(str)</code>, <code>sha3_512(str)</code>, <code>shake256(str, out_len)</code>.</li>
+<li><strong>Sockets (zero-dep)</strong>: <code>tcp_connect/listen/accept/send/recv/close</code>, <code>udp_socket/sendto/recvfrom</code>, <code>dns_resolve</code>.</li></ul>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">alpha</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-clike" data-lang="alpha">println(sha3_256("abc"));
+var fd = udp_socket();
+println(fd &gt;= 0);
+tcp_close(fd);
+</code></pre></div>
+<h2 id="examples">Examples</h2>
+<p>See [<code>examples/</code>](examples) (hello, tour, structs, effects, services, args, etc.).</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">./build/alpha examples/hello.alpha
+./build/alpha examples/tour.alpha
 </code></pre></div>
 <h2 id="testing">Testing</h2>
-<p>A golden-output test suite lives in <code>tests/</code> (<code>tests/valid/*.alpha</code> + <code>*.expected</code>, and <code>tests/invalid/*.alpha</code> + <code>*.expected_msg</code>).</p>
-<div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh"># PowerShell (Windows):
-powershell -ExecutionPolicy Bypass -File tests/run_tests.ps1 -Alpha build/alpha.exe
-
-# POSIX sh (needs sh + grep + sed):
-sh tests/run_tests.sh ./alpha
-
-# or via CTest after building with CMake:
-ctest --test-dir build
+<p>Golden-output suite in <code>tests/</code> (<code>tests/valid/*.alpha</code> + <code>*.expected</code>, <code>tests/invalid/*.alpha</code> + <code>*.expected_msg</code>).</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">powershell</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-powershell" data-lang="powershell">powershell -ExecutionPolicy Bypass -File tests/run_tests.ps1 -Alpha .\build\alpha.exe
 </code></pre></div>
-<p>Current status: see the latest entry in [<code>CHANGELOG.md</code>](CHANGELOG.md) for the current version and test count.</p>
-<h2 id="libraries-scaffold">Libraries (scaffold)</h2>
-<p>See <code>LIBRARIES.md</code> and <code>libs/</code> for application-library scaffolding (web/desktop/network/OS/router). These are API contracts/pure-Alpha helpers; OS/network/GUI/crypto capabilities require future runtime bindings.</p>
-<p>Security: no hand-rolled crypto; PQC must use validated FIPS 203/204/205 implementations (ML-KEM, ML-DSA, SLH-DSA).</p>
-<h2 id="wasm-pqc-platform">WASM / PQC / Platform</h2>
-<ul>
-<li><strong>WASM emit</strong>: <code>alpha --wasm program.alpha out.wat</code> (self-contained WAT subset). Demo: <code>web/index.html</code>.</li>
-<li><strong>PQC foundation (zero-dep, C11)</strong>: SHA3-256/512 + SHAKE256 builtins (<code>sha3_256</code>, <code>sha3_512</code>, <code>shake256</code>) backed by FIPS 202 Keccak (<code>src/pqc.c</code>).</li>
-<li><strong>Socket foundation (zero-dep)</strong>: TCP/UDP/DNS builtins (<code>tcp_*</code>, <code>udp_*</code>, <code>dns_resolve</code>) via <code>src/net.c</code> (WinSock2/POSIX).</li>
-<li><strong>Readiness docs</strong>: <code>SYSTEMS_READINESS.md</code>, <code>PQC.md</code>, <code>PLATFORM_READINESS.md</code>.</li></ul>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">sh tests/run_tests.sh ./build/alpha
+</code></pre></div>
 <h2 id="documentation">Documentation</h2>
-<p><code>docs/</code> holds a <strong>GitBook-style documentation site</strong> (generated HTML/CSS/JS), served by GitHub Pages directly from <code>docs/</code>:</p>
+<p>The <code>docs/</code> directory contains the GitHub Pages site (generated). Source markdown lives at the repo root; regenerate with:</p>
 <div class="code-wrap"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre class="code"><code class="language-sh" data-lang="sh">powershell -ExecutionPolicy Bypass -File build_docs.ps1
-# output: docs/  (index.html + pages + assets/)
 </code></pre></div>
-<p>Pages: Home, Getting Started, CLI Reference, Language Reference, Builtins, Libraries, Roadmap, Testing, Assumptions, Audit, Changelog, with sidebar navigation, in-page anchors, client-side search, and a <strong>dark/light theme toggle</strong> (persisted; honours <code>prefers-color-scheme</code>).</p>
 <h2 id="project-layout">Project layout</h2>
-<div class="code-wrap"><pre class="code"><code>Alpha-Language/
-  README.md         this file (GitHub front page)
-  CONTRIBUTING.md   ground rules + release checklist
-  LICENSE           MIT
-  CMakeLists.txt    plus build.ps1 / build.sh / Makefile
-  .github/          CI workflow (Ubuntu + Windows build and test)
-  src/              lexer, parser, AST, interpreter, bytecode compiler, VM, IR, AOT, JIT
-  tests/            valid/ + invalid/ golden tests + runners (.ps1 / .sh) + fixtures
-  examples/         sample Alpha programs (tour, structs, effects, primes, ...)
-  libs/             pure-Alpha library helpers + scaffolds
-  apps/             example applications
-  benchmarks/       interpreter vs VM vs AOT benchmark programs + runner
-  *.md              reference docs at repo root (LANGUAGE, BUILTINS, AUDIT, ...)
-  build_docs.ps1    static-site generator (embeds handcrafted pages)
-  docs/             documentation site (GitHub Pages serves it):
-                      *.html           generated site pages
-                      assets/          generated css/js (style, app, search)
-  build/            CMake build output (gitignored)
+<div class="code-wrap"><pre class="code"><code>src/        C11 core (lexer/parser/interp/vm/aot/wasm/jit/pqc/net)
+tests/      golden tests (valid/invalid)
+examples/   sample programs
+libs/       Alpha libraries
+web/        WASM playground demo
+docs/       generated GitHub Pages site
+tools/      format/lint scripts
 </code></pre></div>
-<p>Full reference: [<code>LANGUAGE.md</code>](LANGUAGE.md). Builtin functions: [<code>BUILTINS.md</code>](BUILTINS.md).</p>
+<h2 id="license">License</h2>
+<p>See <a href="LICENSE">LICENSE</a>.</p>
 
     </article>
     <nav class="prevnext" aria-label="Page pagination">
