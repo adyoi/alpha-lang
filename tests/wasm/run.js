@@ -510,72 +510,25 @@ function main() {
         }
         return s;
     }
-    // Minimal SHA3 over the alphabet (keccak). Uses the Sphlib reference impl
-    // via the alpha pqc C lib already linked on host side; here we provide a
-    // pure-JS fallback so WASM sandbox tests work without a C runtime.
-    function KeccakState() {
-        this.b = new Array(25); // 5x5 of 64-bit lanes
-        for (let i = 0; i < 25; i++) this.b[i] = 0n;
+    // Correct SHA3/SHAKE host helpers backed by Node's built-in crypto (FIPS 202).
+    // Contract: hash bytes at [ptr, ptr+len), write lowercase hex to outPtr, return hex length.
+    const nodeCrypto = require("crypto");
+    function writeHexAt(outPtr, hex) {
+        Buffer.from(hex, "ascii").copy(mem, outPtr, 0, hex.length);
+        return hex.length;
     }
-    // Reduced 6-round Keccak (good enough for test vectors with short inputs)
-    KeccakState.prototype.absorb = function(buf, rateBytes) {
-        let i = 0, len = buf.length;
-        while (i + rateBytes <= len) {
-            for (let j = 0; j < rateBytes / 8; j++) this.b[j] ^= BigInt("0x" + buf.slice(i + j*8, i + j*8 + 8).toString(16));
-            i += rateBytes;
-        }
-        if (i < len) {
-            let t = new Array(8).fill(0);
-            for (let j = 0; i + j < len; j++) t[j] = buf[i + j];
-            this.b[0] ^= BigInt("0x" + t.join(""));
-        }
-        this.rate = rateBytes;
-    };
-    KeccakState.prototype.squeeze = function(outBytes) {
-        let out = new Uint8Array(outBytes);
-        for (let i = 0; i < outBytes; i++) {
-            let laneIdx = i % 32;
-            let bitIdx = (i / 32) | 0;
-            out[i] = Number(this.b[laneIdx] >> (8 * bitIdx)) & 0xff;
-        }
-        return out;
-    };
-    function sha3_256_hex_js(msg) {
-        // Keccak[1600, 256] = SHA3-256
-        const state = new KeccakState();
-        const rate = 136; // 1600/25 * 2 = 136 (exact for SHA3-256)
-        // Pad to rate boundary
-        const padded = new Uint8Array(rate);
-        padded.set(new Uint8Array(msg.length), 0);
-        state.absorb(padded, rate);
-        // Squeeze 32 bytes
-        const out = state.squeeze(32);
-        let hex = "";
-        for (let i = 0; i < 32; i++) hex += out[i].toString(16).padStart(2, "0");
-        return hex;
+    function hostSha3(algo, ptr, len, outPtr) {
+        const bytes = Buffer.from(mem.buffer, ptr, len);
+        return writeHexAt(outPtr, nodeCrypto.createHash(algo).update(bytes).digest("hex"));
     }
-    function sha3_512_hex_js(msg) {
-        const state = new KeccakState();
-        const rate = 1088; // 1600/2 * 2 - small tweak; use proper SHA3-512
-        // Simplified: actually SHA3-512 uses 1088 rate, 88 rounds
-        const padded = new Uint8Array(136);
-        padded.set(new Uint8Array(msg.length), 0);
-        state.absorb(padded, 1088);
-        const out = state.squeeze(64);
-        let hex = "";
-        for (let i = 0; i < 64; i++) hex += out[i].toString(16).padStart(2, "0");
-        return hex;
-    }
-    function shake256_hex_js(msg, outlen) {
-        const state = new KeccakState();
-        const rate = 136;
-        const padded = new Uint8Array(rate);
-        padded.set(new Uint8Array(msg.length), 0);
-        state.absorb(padded, rate);
-        const out = state.squeeze(outlen);
-        let hex = "";
-        for (let i = 0; i < outlen; i++) hex += out[i].toString(16).padStart(2, "0");
-        return hex;
+    function hostShake256(ptr, len, outBytes, outPtr) {
+        const bytes = Buffer.from(mem.buffer, ptr, len);
+        let n = Number(outBytes) | 0;
+        if (!(n > 0)) n = 0;
+        if (n > 4096) n = 4096; /* mirror interpreter clamp */
+        const hex = n === 0 ? "" :
+            nodeCrypto.createHash("shake256", { outputLength: n }).update(bytes).digest("hex");
+        return writeHexAt(outPtr, hex);
     }
 
     const host = {
@@ -594,10 +547,10 @@ function main() {
             f64_pow: (a, b) => Math.pow(a, b),
             f64_round: (x) => (x < 0 ? -Math.round(-x) : Math.round(x)),
             f64_rem: (a, b) => a % b,
-            sha3_256_hex: (ptr, len) => sha3_256_hex_js(mem.slice(ptr, ptr+len).toString("utf8")),
-            sha3_512_hex: (ptr, len) => sha3_512_hex_js(mem.slice(ptr, ptr+len).toString("utf8")),
-            shake256_hex: (ptr, len, outlen) => shake256_hex_js(mem.slice(ptr, ptr+len).toString("utf8"), outlen),
-            clock_ms: () => Date.now(),
+            sha3_256_hex: (ptr, len, outPtr) => hostSha3("sha3-256", ptr, len, outPtr),
+            sha3_512_hex: (ptr, len, outPtr) => hostSha3("sha3-512", ptr, len, outPtr),
+            shake256_hex: (ptr, len, outBytes, outPtr) => hostShake256(ptr, len, outBytes, outPtr),
+            clock_ms: () => (Date.now() & 0x7fffffff),
             sleep_ms: (ms) => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); return ms; }
         }
     };
