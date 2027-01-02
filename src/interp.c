@@ -46,6 +46,9 @@ typedef struct Env {
 
 typedef enum { SIG_NONE = 0, SIG_RETURN, SIG_BREAK, SIG_CONTINUE } Signal;
 
+/* service registry for `provide` / `needs` (typed dependency injection) */
+typedef struct { char *name; Value val; } Service;
+
 /* Runtime state (isolated in one struct; foundation for per-runtime isolation) */
 typedef struct AlphaRuntime {
     Arena *arena;
@@ -70,6 +73,16 @@ typedef struct AlphaRuntime {
     int err_top;             /* number of active frames; innermost = err_top-1 */
     char err_msg[512];
     int err_line;
+
+    /* random state */
+    int g_rand_seeded;
+    char **g_cur_fails;
+    size_t g_cur_fails_count;
+
+    /* services */
+    /* Forward-declared in static Service { char *name; Value val; } typedef below. */
+    Service *g_services;
+    size_t g_services_count, g_services_cap;
 } AlphaRuntime;
 
 static AlphaRuntime g_rt = {0};
@@ -90,6 +103,12 @@ static AlphaRuntime g_rt = {0};
 #define g_import_sources_cap g_rt.import_sources_cap
 #define g_struct_defs g_rt.struct_defs
 #define g_struct_def_count g_rt.struct_def_count
+#define g_rand_seeded g_rt.g_rand_seeded
+#define g_cur_fails g_rt.g_cur_fails
+#define g_cur_fails_count g_rt.g_cur_fails_count
+#define g_services g_rt.g_services
+#define g_services_count g_rt.g_services_count
+#define g_services_cap g_rt.g_services_cap
 #define g_err_jmps g_rt.err_jmps
 #define g_err_top g_rt.err_top
 #define g_err_msg g_rt.err_msg
@@ -139,7 +158,6 @@ static void array_push(Array *a, Value v) {
 
 /* rand() is seeded from the clock on first use unless srand() was called
  * explicitly (deterministic tests/tests seed themselves). */
-static int g_rand_seeded = 0;
 static void ensure_rand_seeded(void) {
     if (!g_rand_seeded) { srand((unsigned int)time(NULL)); g_rand_seeded = 1; }
 }
@@ -191,8 +209,6 @@ static void sb_append_char(StrBuf *sb, char c) { sb_reserve(sb, 1); sb->buf[sb->
 
 /* typed effects: the fails set of the function currently executing, used
  * to check "handled or propagated" at call sites (see EXPR_CALL). */
-static char **g_cur_fails = NULL;
-static size_t g_cur_fails_count = 0;
 
 static int fails_subset(char **needle, size_t nn, char **hay, size_t nh) {
     for (size_t i = 0; i < nn; i++) {
@@ -208,11 +224,6 @@ static char *fails_join(char **names, size_t n) {
     for (size_t i = 0; i < n; i++) { if (i) sb_append(&sb, ", "); sb_append(&sb, names[i]); }
     return sb.buf ? sb.buf : arena_strdup(g_arena, "");
 }
-
-/* service registry for `provide` / `needs` (typed dependency injection) */
-typedef struct { char *name; Value val; } Service;
-static Service *g_services = NULL;
-static size_t g_services_count = 0, g_services_cap = 0;
 
 static void svc_register(const char *name, Value v) {
     for (size_t i = 0; i < g_services_count; i++) {
