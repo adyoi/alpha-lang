@@ -420,8 +420,21 @@ function main() {
     let funcSec = uleb(funcs.length);
     for (let i = 0; i < funcs.length; i++) funcSec.push(...uleb(funcSig[imports.length + i]));
 
+    // Table min = max extent written by elem segments, also honoring an
+    // explicit (table N funcref) directive. Previously hardcoded to 148,
+    // which truncated the 177-entry builtin dispatch table.
+    let tableMin = 0;
+    for (const s of elemSegs) tableMin = Math.max(tableMin, (s.offset | 0) + s.funcnames.length);
+    for (const d of decls) {
+        if (isAtom(d[0]) && atom(d[0]) === "table") {
+            for (const x of d.slice(1)) {
+                if (typeof x === "string" && /^\d+$/.test(x)) tableMin = Math.max(tableMin, parseInt(x, 10));
+            }
+        }
+    }
+    if (tableMin <= 0) tableMin = 1;
     let tableSec = uleb(1);
-    tableSec.push(0x70, 0x00, ...uleb(148));
+    tableSec.push(0x70, 0x00, ...uleb(tableMin));
 
     let memSec = uleb(1);
     memSec.push(0x00, ...uleb(memPages));
@@ -591,8 +604,9 @@ function main() {
         }
     }
 
-    WebAssembly.instantiate(binary, host).then((inst) => {
-        mem = inst.exports.memory;
+    WebAssembly.instantiate(binary, host).then((r) => {
+        const inst = r && r.instance ? r.instance : r;
+        mem = Buffer.from(inst.exports.memory.buffer);
         scratchOff = inst.exports.scratch_off ? inst.exports.scratch_off.value : 0;
         const code = inst.exports.run();
         process.stdout.write(outBuf);
@@ -632,3 +646,4 @@ function main() {
 }
 
 main();
+
