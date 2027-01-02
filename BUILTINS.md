@@ -270,9 +270,24 @@ Platform builtins: `win32_msgbox` and `win32_shell_open` are available on Window
 | `c_call_double` |  | variadic |
 | `c_call_string` |  | 2 |
 | `c_dlerror` |  | 0 |
-| `c_call` |  | variadic |
+| `c_call(sig, sym, ...)` |  | variadic |
 
 Notes:
 - C FFI uses the OS dynamic loader only (`LoadLibrary`/GetProcAddress on Windows, `dlopen`/dlsym on POSIX). No external dependency is added to core.
+- `c_open(path)` resolution order: exact path → `alpha.deps` (cwd) → ext probing (`.dll`/`.so`/`lib*.so`/`.dylib`/`.lib`) → `ALPHA_LIB_PATH`. Import fallback scans `./deps, ./libs, cwd/deps, cwd/libs, ALPHA_PATH`.
 - `c_call_int(sym, ...)` passes up to 6 integer/pointer-ish args; `c_call_double` passes up to 4 numeric args.
+- `c_call(sig, sym, ...)`: generic ABI where `sig` is a string like `"is"` (return `i`, first arg `s`) or `"diii"` (return double, three ints). Supported type chars: `i`=int64, `d`=double, `s`=string/pointer, `v`=void. Arg limit: up to 6 integer args and 4 double args. `ret='v'` returns nil.
 - Networking builtins are available on platforms with WinSock2/POSIX sockets.
+
+## WASM host import (sandbox)
+
+| Name | Aliases | Arity |
+|---|---|---|
+| `sha3_256` |  | 1 |
+| `sha3_512` |  | 1 |
+| `shake256` |  | 2 |
+| `clock_ms` |  | 0 |
+| `sleep_ms` |  | 1 |
+| `env` |  | 1 |
+
+Alpha WASM module (`alpha --wasm`) imports SHA3 primitives from the host sandbox (`host.sha3_256_hex`, `host.sha3_512_hex`, `host.shake256_hex`). A standalone WASM port lives in `web/sha3_port.wat` with JS glue `web/sha3_host.js` for browser/Node runtimes. Socket/FFI/proc host builtins are unavailable inside sandboxed WASM; pure-WAT SHA3 emulation is available via `web/sha3_port.wat`.

@@ -88,6 +88,7 @@
         <li><a class="lv2" href="#time-concurrency-helpers">Time / Concurrency helpers</a></li>
         <li><a class="lv2" href="#process-concurrency-os-processes">Process concurrency (OS processes)</a></li>
         <li><a class="lv2" href="#c-interop-ffi-os-loader">C interop (FFI, OS loader)</a></li>
+        <li><a class="lv2" href="#wasm-host-import-sandbox">WASM host import (sandbox)</a></li>
       </ul>
     </section>
 
@@ -391,14 +392,32 @@
 <tr><td><code>c_call_double</code></td><td></td><td>variadic</td></tr>
 <tr><td><code>c_call_string</code></td><td></td><td>2</td></tr>
 <tr><td><code>c_dlerror</code></td><td></td><td>0</td></tr>
-<tr><td><code>c_call</code></td><td></td><td>variadic</td></tr>
+<tr><td><code>c_call(sig, sym, ...)</code></td><td></td><td>variadic</td></tr>
 </tbody>
 </table>
 <p>Notes:</p>
 <ul>
 <li>C FFI uses the OS dynamic loader only (<code>LoadLibrary</code>/GetProcAddress on Windows, <code>dlopen</code>/dlsym on POSIX). No external dependency is added to core.</li>
+<li><code>c_open(path)</code> resolution order: exact path → <code>alpha.deps</code> (cwd) → ext probing (<code>.dll</code>/<code>.so</code>/<code>lib*.so</code>/<code>.dylib</code>/<code>.lib</code>) → <code>ALPHA_LIB_PATH</code>. Import fallback scans <code>./deps, ./libs, cwd/deps, cwd/libs, ALPHA_PATH</code>.</li>
 <li><code>c_call_int(sym, ...)</code> passes up to 6 integer/pointer-ish args; <code>c_call_double</code> passes up to 4 numeric args.</li>
+<li><code>c_call(sig, sym, ...)</code>: generic ABI where <code>sig</code> is a string like <code>"is"</code> (return <code>i</code>, first arg <code>s</code>) or <code>"diii"</code> (return double, three ints). Supported type chars: <code>i</code>=int64, <code>d</code>=double, <code>s</code>=string/pointer, <code>v</code>=void. Arg limit: up to 6 integer args and 4 double args. <code>ret='v'</code> returns nil.</li>
 <li>Networking builtins are available on platforms with WinSock2/POSIX sockets.</li></ul>
+<h2 id="wasm-host-import-sandbox">WASM host import (sandbox)</h2>
+<table>
+<thead>
+<tr><th>Name</th><th>Aliases</th><th>Arity</th></tr>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>sha3_256</code></td><td></td><td>1</td></tr>
+<tr><td><code>sha3_512</code></td><td></td><td>1</td></tr>
+<tr><td><code>shake256</code></td><td></td><td>2</td></tr>
+<tr><td><code>clock_ms</code></td><td></td><td>0</td></tr>
+<tr><td><code>sleep_ms</code></td><td></td><td>1</td></tr>
+<tr><td><code>env</code></td><td></td><td>1</td></tr>
+</tbody>
+</table>
+<p>Alpha WASM module (<code>alpha --wasm</code>) imports SHA3 primitives from the host sandbox (<code>host.sha3_256_hex</code>, <code>host.sha3_512_hex</code>, <code>host.shake256_hex</code>). A standalone WASM port lives in <code>web/sha3_port.wat</code> with JS glue <code>web/sha3_host.js</code> for browser/Node runtimes. Socket/FFI/proc host builtins are unavailable inside sandboxed WASM; pure-WAT SHA3 emulation is available via <code>web/sha3_port.wat</code>.</p>
 
     </article>
     <nav class="prevnext" aria-label="Page pagination">
