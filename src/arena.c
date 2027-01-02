@@ -9,7 +9,10 @@
 
 static size_t align_up(size_t n, size_t align) {
     size_t rem = n % align;
-    return rem ? n + (align - rem) : n;
+    if (rem == 0) return n;
+    size_t pad = align - rem;
+    if (n > SIZE_MAX - pad) return SIZE_MAX; /* overflow sentinel */
+    return n + pad;
 }
 
 void arena_init(Arena *a) {
@@ -26,10 +29,22 @@ static ArenaBlock *arena_block_new(ArenaBlock *next, size_t cap) {
 }
 
 void *arena_alloc(Arena *a, size_t size) {
+    if (!a) return NULL;
     size_t need = align_up(size ? size : 1, ARENA_ALIGN);
+    if (need == SIZE_MAX) return NULL; /* requested size too large */
 
-    if (!a->head || a->head->used + need > a->head->cap) {
+    int need_new = !a->head;
+    if (!need_new) {
+        if (a->head->used > a->head->cap) {
+            need_new = 1; /* invariant broken; do not underflow cap-used */
+        } else {
+            size_t avail = a->head->cap - a->head->used;
+            if (need > avail) need_new = 1;
+        }
+    }
+    if (need_new) {
         size_t cap = need > ARENA_BLOCK_MIN ? need : ARENA_BLOCK_MIN;
+        if (cap > SIZE_MAX - sizeof(ArenaBlock)) return NULL;
         ArenaBlock *b = arena_block_new(a->head, cap);
         if (!b) return NULL; /* out of memory */
         a->head = b;

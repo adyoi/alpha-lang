@@ -52,17 +52,18 @@ void* alpha_dl_open(const char* path){
     /* search ALPHA_LIB_PATH (semicolon-separated) for bare names */
     const char* lp = getenv("ALPHA_LIB_PATH");
     if(lp && lp[0] && path && !strchr(path,'/') && !strchr(path,'\\')){
-        char buf[1024];
+        size_t pl = strlen(path);
+        char full[2048];
         const char* p = lp;
         while(*p){
             const char* sep=p; while(*sep && *sep!=';') sep++;
             size_t n=(size_t)(sep-p);
-            if(n>0 && n < sizeof(buf)-strlen(path)-2){
-                memcpy(buf,p,n); buf[n]=0;
-                char full[1200]; snprintf(full,sizeof(full),"%s\\%s",buf,path);
+            if(n>0 && pl < sizeof(full)-2 && n < sizeof(full)-pl-2){
+                snprintf(full,sizeof(full),"%.*s\\%s",(int)n,p,path);
                 h = try_open_with_ext(full); if(h) return h;
             }
-            if(!*sep) break; p=sep+1;
+            if(!*sep) break;
+            p=sep+1;
         }
     }
     set_err("LoadLibrary failed"); return NULL;
@@ -95,17 +96,18 @@ void* alpha_dl_open(const char* path){
     }
     const char* lp = getenv("ALPHA_LIB_PATH");
     if(lp && lp[0] && path && !strchr(path,'/')){
-        char buf[1024];
+        size_t pl = strlen(path);
+        char full[2048];
         const char* p = lp;
         while(*p){
             const char* sep=p; while(*sep && *sep!=':' && *sep!=';') sep++;
             size_t n=(size_t)(sep-p);
-            if(n>0 && n < sizeof(buf)-strlen(path)-2){
-                memcpy(buf,p,n); buf[n]=0;
-                char full[1200]; snprintf(full,sizeof(full),"%s/%s",buf,path);
+            if(n>0 && pl < sizeof(full)-2 && n < sizeof(full)-pl-2){
+                snprintf(full,sizeof(full),"%.*s/%s",(int)n,p,path);
                 h = try_open_with_ext(full); if(h) return h;
             }
-            if(!*sep) break; p=sep+1;
+            if(!*sep) break;
+            p=sep+1;
         }
     }
     return NULL;

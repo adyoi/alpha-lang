@@ -12,7 +12,10 @@ static const uint64_t RC[24] = {
     0x8000000080008081ULL,0x8000000000008080ULL,0x0000000080000001ULL,0x8000000080008008ULL
 };
 
-static uint64_t rotl64(uint64_t x, int n) { return (x << n) | (x >> (64 - n)); }
+static uint64_t rotl64(uint64_t x, int n) {
+    if (n == 0) return x; /* avoid shift by 64 (undefined behavior) */
+    return (x << n) | (x >> (64 - n));
+}
 
 static void keccakf(uint64_t st[25]) {
     for (int round = 0; round < 24; round++) {
