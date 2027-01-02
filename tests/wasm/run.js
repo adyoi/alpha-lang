@@ -596,7 +596,9 @@ function main() {
             f64_rem: (a, b) => a % b,
             sha3_256_hex: (ptr, len) => sha3_256_hex_js(mem.slice(ptr, ptr+len).toString("utf8")),
             sha3_512_hex: (ptr, len) => sha3_512_hex_js(mem.slice(ptr, ptr+len).toString("utf8")),
-            shake256_hex: (ptr, len, outlen) => shake256_hex_js(mem.slice(ptr, ptr+len).toString("utf8"), outlen)
+            shake256_hex: (ptr, len, outlen) => shake256_hex_js(mem.slice(ptr, ptr+len).toString("utf8"), outlen),
+            clock_ms: () => Date.now(),
+            sleep_ms: (ms) => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); return ms; }
         }
     };
 
