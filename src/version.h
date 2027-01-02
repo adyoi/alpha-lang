@@ -2,6 +2,6 @@
 #ifndef ALPHA_VERSION_H
 #define ALPHA_VERSION_H
 
-#define ALPHA_VERSION "0.1.253"
+#define ALPHA_VERSION "0.1.254"
 
 #endif /* ALPHA_VERSION_H */
