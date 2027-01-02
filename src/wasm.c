@@ -106,6 +106,9 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     F("  (import \"alpha\" \"f64_pow\" (func $f64_pow (param f64 f64) (result f64)))\n");
     F("  (import \"alpha\" \"f64_round\" (func $f64_round (param f64) (result f64)))\n");
     F("  (import \"alpha\" \"f64_rem\" (func $f64_rem (param f64 f64) (result f64)))\n");
+    F("  (import \"host\" \"sha3_256_hex\" (func $sha3_256_hex (param i32 i32 i32)))\n");
+    F("  (import \"host\" \"sha3_512_hex\" (func $sha3_512_hex (param i32 i32 i32)))\n");
+    F("  (import \"host\" \"shake256_hex\" (func $shake256_hex (param i32 i32 i32 i32)))\n");
     F("  (memory %zu)\n", pages);
     F("  (export \"memory\" (memory 0))\n");
     F("  (table 177 funcref)\n");
@@ -3446,10 +3449,32 @@ int wasm_emit_wat(const Chunk *chunk, const char *out_path) {
     F("  (export \"scratch_off\" (global $scratch_off))\n");
 
 
-    /* bi_83..bi_105 host/pure builtins not yet lowered to WASM (trap) */
-    F("  (func $bi_83 unreachable)\n");
-    F("  (func $bi_84 unreachable)\n");
-    F("  (func $bi_85 unreachable)\n");
+    /* bi_83..bi_105 host/pure builtins lowered to WASM */
+    F("  (func $bi_83\n");
+    F("    (local $x i32) (local $ptr i32) (local $len i32) (local $out i32)\n");
+    F("    i32.const 0\n    call $slot\n    local.set $x\n");
+    F("    local.get $x\n    i32.const 24\n    i32.add\n    i32.load\n    local.set $ptr\n");
+    F("    local.get $x\n    i32.const 28\n    i32.add\n    i32.load\n    local.set $len\n");
+    F("    i32.const 1024\n    local.get $ptr\n    local.get $len\n    call $memcpy\n");
+    F("    i32.const 1024\n    local.get $len\n    i32.const 2048\n    call $sha3_256_hex\n    local.set $out\n");
+    F("    i32.const 0\n    call $slot\n    local.get $out\n    i32.const 2048\n    local.get $out\n    call $mk_str\n  )\n");
+    F("  (func $bi_84\n");
+    F("    (local $x i32) (local $ptr i32) (local $len i32) (local $out i32)\n");
+    F("    i32.const 0\n    call $slot\n    local.set $x\n");
+    F("    local.get $x\n    i32.const 24\n    i32.add\n    i32.load\n    local.set $ptr\n");
+    F("    local.get $x\n    i32.const 28\n    i32.add\n    i32.load\n    local.set $len\n");
+    F("    i32.const 1024\n    local.get $ptr\n    local.get $len\n    call $memcpy\n");
+    F("    i32.const 1024\n    local.get $len\n    i32.const 2048\n    call $sha3_512_hex\n    local.set $out\n");
+    F("    i32.const 0\n    call $slot\n    local.get $out\n    i32.const 2048\n    local.get $out\n    call $mk_str\n  )\n");
+    F("  (func $bi_85\n");
+    F("    (local $x i32) (local $ptr i32) (local $len i32) (local $outlen i32) (local $out i32)\n");
+    F("    i32.const 0\n    call $slot\n    local.set $x\n");
+    F("    local.get $x\n    i32.const 24\n    i32.add\n    i32.load\n    local.set $ptr\n");
+    F("    local.get $x\n    i32.const 28\n    i32.add\n    i32.load\n    local.set $len\n");
+    F("    i32.const 1024\n    local.get $ptr\n    local.get $len\n    call $memcpy\n");
+    F("    i32.const 1024\n    local.get $len\n    i32.const 4096\n    i32.min\n    local.set $outlen\n");
+    F("    i32.const 1024\n    local.get $len\n    i32.const 4096\n    i32.min\n    i32.const 2048\n    call $shake256_hex\n    local.set $out\n");
+    F("    i32.const 0\n    call $slot\n    local.get $out\n    i32.const 2048\n    local.get $out\n    call $mk_str\n  )\n");
     F("  (func $bi_86 unreachable)\n");
     F("  (func $bi_87 unreachable)\n");
     F("  (func $bi_88 unreachable)\n");
