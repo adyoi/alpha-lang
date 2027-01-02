@@ -527,7 +527,7 @@ function main() {
     // Contract: hash bytes at [ptr, ptr+len), write lowercase hex to outPtr, return hex length.
     const nodeCrypto = require("crypto");
     function writeHexAt(outPtr, hex) {
-        Buffer.from(hex, "ascii").copy(mem, outPtr, 0, hex.length);
+        const _hb = Buffer.from(hex, 'ascii'); new Uint8Array(mem.buffer).set(_hb, outPtr);
         return hex.length;
     }
     function hostSha3(algo, ptr, len, outPtr) {
@@ -548,13 +548,13 @@ function main() {
         alpha: {
             prim_int: (x) => { outBuf += String(x); },
             prim_float: (x) => { outBuf += gfmt(x); },
-            prim_str: (p, l) => { outBuf += mem.toString("utf8", p, p + l); },
+            prim_str: (p, l) => { outBuf += Buffer.from(mem.buffer).toString('utf8', p, p + l); },
             prim_nl: () => { outBuf += "\n"; },
-            prim_err: (p, l) => { errBuf += mem.toString("utf8", p, p + l) + "\n"; },
+            prim_err: (p, l) => { errBuf += Buffer.from(mem.buffer).toString('utf8', p, p + l) + '\n'; },
             fmt_float: (x) => {
                 const s = gfmt(x);
                 const b = Buffer.from(s, "utf8");
-                b.copy(mem, scratchOff, 0, b.length);
+                new Uint8Array(mem.buffer).set(b, scratchOff);
                 return b.length;
             },
             f64_pow: (a, b) => Math.pow(a, b),
@@ -606,14 +606,14 @@ function main() {
 
     WebAssembly.instantiate(binary, host).then((r) => {
         const inst = r && r.instance ? r.instance : r;
-        mem = Buffer.from(inst.exports.memory.buffer);
+        mem = inst.exports.memory;
         scratchOff = inst.exports.scratch_off ? inst.exports.scratch_off.value : 0;
         const code = inst.exports.run();
         process.stdout.write(outBuf);
         if (errBuf) process.stderr.write(errBuf);
         process.exit(typeof code === "number" ? code : 0);
     }).catch((e) => {
-        console.error("run.js: " + (e && e.message ? e.message : e));
+        console.error("run.js: " + (e && e.message ? e.message : e)); console.error(e && e.stack ? e.stack : "");
         const m1 = e && e.message ? e.message.match(/function #(\d+)/) : null;
         const m2 = e && e.message ? e.message.match(/@(\+\d+)/) : null;
         if (m1) {
@@ -646,4 +646,5 @@ function main() {
 }
 
 main();
+
 
